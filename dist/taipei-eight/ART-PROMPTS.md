@@ -56,4 +56,3 @@ Use case: precise-object-edit. Edit target: the attached finished Taipei illustr
 ## 正午的局部修正
 
 Use case: precise-object-edit. Edit target: this finished Dihua Street / Yongle Market lunch illustration. Remove ONLY the Taipei 101 tower from the distant skyline at upper right. Fill its silhouette with the same pale blue watercolor sky and a few subtle low neighborhood rooftops; no other tall building. The tower does not belong in this view. Keep all other pixels/composition as unchanged as possible: the red-brick arcade, market, meal, textiles, calico sleeping cat, chairs, trees, paint texture, colors, perspective and 16:9 size. No new objects, text or redesign.
-

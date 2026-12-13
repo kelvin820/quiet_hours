@@ -46,4 +46,3 @@ Use case: illustration-story. Asset: one full-screen landscape 16:9 illustration
 ## evening
 
 19:00–24:00, NIGHT. Sheltered view from a warmly lit Paris café terrace facing the recognizable ornate Palais Garnier opera house, glowing windows and gilded statuary beneath deep indigo-blue sky. Café awning and hanging warm lamp across top 18%; foreground wicker chair and a cup of tea, small plant. A ginger-and-white cat curled on a chair cushion at x67%, y77%. Few tiny distant pedestrians, soft streetlamp glow, atmospheric refined evening, quiet homelike foreground. Pavement mostly dry with subtle reflections, no baked precipitation.
-

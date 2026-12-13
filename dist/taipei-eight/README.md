@@ -10,4 +10,4 @@
 
 八幅完整插畫由內建 imagegen 製作，巴黎早餐圖僅作筆觸與媒材參考。所有 PNG 與完整提示詞保存在本資料夾。視角為藝術化構圖，非實地攝影或實時影像；分時段氛圍不代表當天實際天文晨昏。
 
-驗證：`node --test tests/paris-eight.test.mjs tests/taipei-eight.test.mjs tests/eight-player.test.mjs`。20 項程式檢查涵蓋時段、時區、雙城共同時刻、播放器實際啟動、停留與訊息來源檢查；無桌面測試環境的播放器測試使用 DOM／Canvas 替身，不等於瀏覽器畫面驗收。
+驗證：`node --test tests/*.test.mjs` 全專案 55 項檢查通過，涵蓋時段、時區、雙城共同時刻、播放器啟動、停留與訊息來源檢查。DOM／Canvas 替身測試之外，隔離 Chrome 亦已實測桌面與手機雙城畫面及主要操作，無腳本錯誤或素材載入失敗。
