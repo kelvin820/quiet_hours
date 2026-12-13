@@ -27,3 +27,8 @@
 .embedded #scene-drawer{bottom:80px}.embedded #loading{top:65px}
 @media(max-height:450px){.embedded .scene-story{bottom:19px}.embedded h1{font-size:12px;letter-spacing:1px;margin-bottom:5px}.embedded #clock{font-size:31px}.embedded .clock-row{gap:10px}.embedded .clock-row>div{font-size:8px}.embedded .clock-row small{font-size:7px}.embedded .quick-controls{bottom:21px;right:18px;gap:4px}.quick-controls button{width:30px;height:30px;font-size:17px}.embedded .controls{bottom:65px}.embedded #scene-drawer{bottom:64px}}
 @media(prefers-reduced-motion:reduce){.quick-controls,.embedded .scene-story{transition:none}}
+
+/* Native half-screen paintings: no landscape focus shift or stretching. */
+.portrait-art .world{width:max(100vw,88.888889dvh);height:max(100dvh,112.5vw);left:50%;transform:translate(-50%,-50%)}
+.portrait-art .scene-option img{aspect-ratio:8/9;object-fit:cover}
+.portrait-art .vignette{background:linear-gradient(180deg,#14201d22,transparent 12%,transparent 80%,#101d195c)}
