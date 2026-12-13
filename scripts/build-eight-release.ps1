@@ -1,0 +1,50 @@
+param([string]$OutputDirectory = '.release/eight-scenes')
+$ErrorActionPreference = 'Stop'
+$repoRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+$distRoot = Join-Path $repoRoot 'dist'
+$releasePath = [IO.Path]::GetFullPath((Join-Path $repoRoot $OutputDirectory))
+if (-not $releasePath.StartsWith($repoRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Release output must remain in this repository.' }
+
+Add-Type -AssemblyName System.Drawing
+$encoder = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
+$settings = [System.Drawing.Imaging.EncoderParameters]::new(1)
+$settings.Param[0] = [System.Drawing.Imaging.EncoderParameter]::new([System.Drawing.Imaging.Encoder]::Quality, [long]86)
+$sceneIds = @('midnight','dawn','breakfast','morning','noon','afternoon','sunset','evening')
+$originalBytes = 0L
+$webBytes = 0L
+try {
+  foreach ($city in @('paris','taipei')) {
+    foreach ($scene in $sceneIds) {
+      $sourcePath = Join-Path $distRoot "$city-eight/$scene.png"
+      $webPath = Join-Path $distRoot "$city-eight/$scene.jpg"
+      $originalBytes += (Get-Item -LiteralPath $sourcePath).Length
+      $picture = [System.Drawing.Image]::FromFile($sourcePath)
+      try { $picture.Save($webPath, $encoder, $settings) } finally { $picture.Dispose() }
+      $webBytes += (Get-Item -LiteralPath $webPath).Length
+    }
+  }
+} finally { $settings.Dispose() }
+
+# The root is the real full-viewport player, not a redirect or a landing page.
+$rootHtml = Get-Content -LiteralPath (Join-Path $distRoot 'two-cities/index.html') -Raw
+$rootHtml = $rootHtml.Replace('href="paired.css"','href="two-cities/paired.css"').Replace('src="paired-model.js"','src="two-cities/paired-model.js"').Replace('src="paired.js"','src="two-cities/paired.js"')
+$rootHtml = $rootHtml.Replace('href="../','href="').Replace('src="../','src="')
+[IO.File]::WriteAllText((Join-Path $distRoot 'index.html'), $rootHtml, [Text.UTF8Encoding]::new($false))
+
+New-Item -ItemType Directory -Force -Path $releasePath | Out-Null
+foreach ($folder in @('paris-eight','taipei-eight','two-cities','assets')) { New-Item -ItemType Directory -Force -Path (Join-Path $releasePath $folder) | Out-Null }
+Copy-Item -LiteralPath (Join-Path $distRoot 'index.html') -Destination (Join-Path $releasePath 'index.html')
+foreach ($city in @('paris','taipei')) {
+  foreach ($file in @('index.html','scene-model.js') + ($sceneIds | ForEach-Object { "$_.jpg" })) {
+    Copy-Item -LiteralPath (Join-Path $distRoot "$city-eight/$file") -Destination (Join-Path $releasePath "$city-eight/$file")
+  }
+}
+foreach ($file in @('paris.css','paris.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "paris-eight/$file") -Destination (Join-Path $releasePath "paris-eight/$file") }
+foreach ($file in @('index.html','paired.css','paired-model.js','paired.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
+Copy-Item -LiteralPath (Join-Path $distRoot 'assets/quiet-hours-mark.svg') -Destination (Join-Path $releasePath 'assets/quiet-hours-mark.svg')
+$manifest = Get-ChildItem -LiteralPath $releasePath -Recurse -File | Where-Object Name -ne 'release-manifest.json' | ForEach-Object {
+  @{path=$_.FullName.Substring($releasePath.Length + 1).Replace([IO.Path]::DirectorySeparatorChar,[char]'/');bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
+}
+$releaseInfo = @{schema=1;target='quiet-hours.vercel.app';builtAtUtc=[DateTime]::UtcNow.ToString('o');originalArtworkBytes=$originalBytes;webArtworkBytes=$webBytes;files=@($manifest)}
+[IO.File]::WriteAllText((Join-Path $releasePath 'release-manifest.json'), ($releaseInfo | ConvertTo-Json -Depth 5), [Text.UTF8Encoding]::new($false))
+[PSCustomObject]@{Output=$releasePath;Files=@($manifest).Count;OriginalArtworkBytes=$originalBytes;WebArtworkBytes=$webBytes;ReductionPercent=[Math]::Round((1-$webBytes/$originalBytes)*100,1)} | Format-List

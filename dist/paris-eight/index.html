@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#282e2b"><meta name="description" content="從晨曦到深夜，在巴黎八個生活場景裡，陪一隻貓看光影與天氣流動。">
+  <title>巴黎，一天八景 · 兩地之間</title><link rel="stylesheet" href="paris.css">
+</head>
+<body>
+  <main id="experience" aria-label="巴黎一天八景">
+    <div id="scenery" aria-label="巴黎生活場景"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header><a class="brand" href="../">兩地之間<small>QUIET HOURS</small></a><span class="edition">PARIS · HUIT INSTANTS</span><button id="fullscreen" aria-label="進入瀏覽器全螢幕" title="全螢幕 · F">⛶</button></header>
+    <section class="scene-story" aria-label="目前場景">
+      <p class="chapter"><span id="scene-count">01 / 08</span><span class="line"></span><span id="period">巴黎的一天</span></p>
+      <h1 id="scene-title">走進巴黎的一天</h1><p id="place">八個地方，八個留給自己的時刻。</p>
+      <div class="clock-row"><time id="clock">--:--</time><div><span id="weather-text">氣象示範</span><small id="mode-text">依巴黎當地時間換景</small></div></div>
+      <p id="caption">每個場景，都有一隻貓陪你待一會兒。</p>
+    </section>
+    <div class="next-hint"><span id="cat-note"></span><small id="next-note"></small></div>
+    <nav id="scene-controls" class="controls" aria-label="觀看控制">
+      <button id="next" class="primary">下一景 <span>→</span></button>
+      <button id="hold" aria-pressed="false">♡ 停留此景</button><span class="divider"></span>
+      <button id="tour" aria-pressed="false" title="兩分鐘走過巴黎一天">◷ 一天漫遊</button>
+      <button id="live" title="回到巴黎此刻，恢復依當地時間換景">回到此刻</button>
+      <button id="open-scenes" aria-expanded="false" aria-controls="scene-drawer">八景 <span>▦</span></button>
+      <span class="divider"></span><div class="weather-buttons" role="group" aria-label="示範氣象">
+        <button data-weather="auto" aria-pressed="true" title="依時段演示不同氣象">漫遊</button><button data-weather="sun" aria-pressed="false">☀ 晴</button><button data-weather="cloud" aria-pressed="false">☁ 陰</button><button data-weather="rain" aria-pressed="false">☂ 雨</button>
+      </div><button id="motion" aria-pressed="true" aria-label="暫停環境動畫">Ⅱ</button>
+    </nav>
+    <section id="scene-drawer" hidden aria-label="選擇巴黎場景"><div class="drawer-heading"><span>巴黎的一天，八個停留</span><button id="close-scenes" aria-label="關閉八景選單">✕</button></div><div id="scene-options"></div></section>
+    <div class="quick-controls" aria-label="場景快捷操作"><button id="quick-next" aria-label="下一景" title="下一景">→</button><button id="quick-hold" aria-pressed="false" aria-label="停留此景" title="停留此景">♡</button><button id="scene-settings" aria-expanded="false" aria-controls="scene-controls" aria-label="場景與氣象設定" title="場景與氣象設定">⋯</button></div>
+    <footer><span id="footnote">依巴黎時間換景 · 氣象為示範，非即時觀測</span><span class="keys">→ 下一景 · H 停留 · F 全螢幕</span></footer>
+    <div id="loading" role="status">正在走進巴黎…</div><div id="error" role="alert" hidden><p>這一景暫時未能載入，上一景會繼續保留。</p><button id="retry">重新載入</button></div>
+  </main>
+  <script defer src="scene-model.js"></script><script defer src="paris.js"></script>
+</body></html>

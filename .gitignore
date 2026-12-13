@@ -1,4 +1,6 @@
 node_modules/
+.release/
+.vercel/
 *.tar.gz
 .DS_Store
 
