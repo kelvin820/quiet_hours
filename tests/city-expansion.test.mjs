@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+await import('../dist/two-cities/city-catalog.js');
+await import('../dist/two-cities/city-model.js');
+await import('../dist/two-cities/paired-model.js');
+const C=globalThis.CityCatalog,M=globalThis.PairedDay;
+test('Taipei has sixteen scenes and both other cities have eight, covering every minute once',()=>{
+ assert.equal(C.taipei.scenes.length,16);assert.equal(C.paris.scenes.length,8);assert.equal(C.sf.scenes.length,8);
+ for(const city of Object.keys(C)){const D=makeCityDay(city);assert.equal(new Set(D.scenes.map(s=>s.id)).size,D.scenes.length);for(let n=0;n<1440;n++){assert.equal(D.scenes.filter(s=>n>=s.start&&n<s.end).length,1,city+'/'+n);assert.ok(D.indexAt(n)>=0);}}
+});
+test('Taipei home loop wraps all sixteen scenes and held views still allow next',()=>{
+ const D=makeCityDay('taipei');let state=D.hold(D.create(0));for(let i=0;i<16;i++){assert.equal(state.index,i);state=D.next(state);}assert.equal(state.index,0);assert.equal(state.held,true);assert.equal(D.hold(D.advance(state,1,1200)).held,false);
+});
+test('SF daylight saving and calendar-aware pair differences work in either direction',()=>{
+ const sf=makeCityDay('sf');assert.equal(sf.localMinute(new Date('2026-12-13T12:00:00Z')),240);assert.equal(sf.localMinute(new Date('2026-07-13T12:00:00Z')),300);
+ assert.equal(M.differenceBetween('sf','taipei',Date.parse('2026-12-13T12:00:00Z')),16);assert.equal(M.differenceBetween('sf','taipei',Date.parse('2026-07-13T12:00:00Z')),15);assert.equal(M.differenceBetween('taipei','sf',Date.parse('2026-12-13T12:00:00Z')),-16);
+});
+test('a request for Taipei scene sixteen advances both cities to its shared instant',()=>{
+ const start=Date.parse('2026-12-13T00:00:00Z'),instant=M.nextInstant('taipei',start,15),D=makeCityDay('taipei');assert.equal(D.indexAt(D.localMinute(new Date(instant))),15);assert.throws(()=>M.nextInstant('taipei',start,16),RangeError);
+});
