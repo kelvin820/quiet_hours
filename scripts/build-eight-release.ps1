@@ -21,6 +21,15 @@ try {
       $picture = [System.Drawing.Image]::FromFile($sourcePath)
       try { $picture.Save($webPath, $encoder, $settings) } finally { $picture.Dispose() }
       $webBytes += (Get-Item -LiteralPath $webPath).Length
+      $portraitSource = Join-Path $repoRoot "artwork/portrait-eight/$city/$scene.png"
+      $portraitFolder = Join-Path $distRoot "$city-eight/portrait"
+      New-Item -ItemType Directory -Force -Path $portraitFolder | Out-Null
+      $portraitWeb = Join-Path $portraitFolder "$scene.jpg"
+      $picture = [System.Drawing.Image]::FromFile($portraitSource)
+      try {
+        if ([Math]::Abs($picture.Width / $picture.Height - 8.0/9) -gt .002) { throw "Portrait ratio must be 8:9: $portraitSource" }
+        $picture.Save($portraitWeb, $encoder, $settings)
+      } finally { $picture.Dispose() }
     }
   }
 } finally { $settings.Dispose() }
@@ -35,16 +44,21 @@ New-Item -ItemType Directory -Force -Path $releasePath | Out-Null
 foreach ($folder in @('paris-eight','taipei-eight','two-cities','assets')) { New-Item -ItemType Directory -Force -Path (Join-Path $releasePath $folder) | Out-Null }
 Copy-Item -LiteralPath (Join-Path $distRoot 'index.html') -Destination (Join-Path $releasePath 'index.html')
 foreach ($city in @('paris','taipei')) {
+  New-Item -ItemType Directory -Force -Path (Join-Path $releasePath "$city-eight/portrait") | Out-Null
+  foreach ($scene in $sceneIds) { Copy-Item -LiteralPath (Join-Path $distRoot "$city-eight/portrait/$scene.jpg") -Destination (Join-Path $releasePath "$city-eight/portrait/$scene.jpg") }
   foreach ($file in @('index.html','scene-model.js') + ($sceneIds | ForEach-Object { "$_.jpg" })) {
     Copy-Item -LiteralPath (Join-Path $distRoot "$city-eight/$file") -Destination (Join-Path $releasePath "$city-eight/$file")
   }
 }
-foreach ($file in @('paris.css','paris.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "paris-eight/$file") -Destination (Join-Path $releasePath "paris-eight/$file") }
+foreach ($file in @('paris.css','paris.js','portrait-art.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "paris-eight/$file") -Destination (Join-Path $releasePath "paris-eight/$file") }
+New-Item -ItemType Directory -Force -Path (Join-Path $releasePath 'portrait-gallery') | Out-Null
+foreach ($file in @('index.html','gallery.css')) { Copy-Item -LiteralPath (Join-Path $distRoot "portrait-gallery/$file") -Destination (Join-Path $releasePath "portrait-gallery/$file") }
 foreach ($file in @('index.html','paired.css','paired-model.js','paired.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
 Copy-Item -LiteralPath (Join-Path $distRoot 'assets/quiet-hours-mark.svg') -Destination (Join-Path $releasePath 'assets/quiet-hours-mark.svg')
 $manifest = Get-ChildItem -LiteralPath $releasePath -Recurse -File | Where-Object Name -ne 'release-manifest.json' | ForEach-Object {
   @{path=$_.FullName.Substring($releasePath.Length + 1).Replace([IO.Path]::DirectorySeparatorChar,[char]'/');bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
 }
-$releaseInfo = @{schema=1;target='quiet-hours.vercel.app';builtAtUtc=[DateTime]::UtcNow.ToString('o');originalArtworkBytes=$originalBytes;webArtworkBytes=$webBytes;files=@($manifest)}
+$portraitBytes = (Get-ChildItem (Join-Path $distRoot 'paris-eight/portrait'),(Join-Path $distRoot 'taipei-eight/portrait') -Filter *.jpg | Measure-Object Length -Sum).Sum
+$releaseInfo = @{schema=2;target='quiet-hours.vercel.app';builtAtUtc=[DateTime]::UtcNow.ToString('o');originalArtworkBytes=$originalBytes;webArtworkBytes=$webBytes;portraitArtworkBytes=$portraitBytes;files=@($manifest)}
 [IO.File]::WriteAllText((Join-Path $releasePath 'release-manifest.json'), ($releaseInfo | ConvertTo-Json -Depth 5), [Text.UTF8Encoding]::new($false))
-[PSCustomObject]@{Output=$releasePath;Files=@($manifest).Count;OriginalArtworkBytes=$originalBytes;WebArtworkBytes=$webBytes;ReductionPercent=[Math]::Round((1-$webBytes/$originalBytes)*100,1)} | Format-List
+[PSCustomObject]@{Output=$releasePath;Files=@($manifest).Count;OriginalArtworkBytes=$originalBytes;WebArtworkBytes=$webBytes;PortraitArtworkBytes=$portraitBytes;ReductionPercent=[Math]::Round((1-$webBytes/$originalBytes)*100,1)} | Format-List

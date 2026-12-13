@@ -6,7 +6,9 @@
   document.body.classList.toggle('embedded',embedded);
   const storageKey='quiet-hours.'+cityId+'-eight.v1'+(embedded?'.paired':'');
   let published='',lastActivity=0;
-  const assetExtension='.jpg';
+  const portrait=embedded;
+  const assetExtension='.jpg',assetPath=portrait?'portrait/':'';
+  document.body.classList.toggle('portrait-art',portrait);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let state=D.create(minuteAt()),weatherMode='auto',motion=!reduced.matches,effectTime=0;
   let current=null,old=null,request=0,requestedIndex=null,previousStamp=0,drawBudget=0,idleTimer;
@@ -19,7 +21,7 @@
   const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
   // Each painting has its own exterior / foreground boundary. Rain never falls
   // through an indoor room, the café's sheltered table, or its foreground cat.
-  const masks=D.masks||{
+  const masks=portrait?PortraitArt[cityId]:D.masks||{
     midnight:{rain:[rect(.425,.06,.082,.44),rect(.519,.06,.169,.44),rect(.701,.06,.18,.44),rect(.89,.06,.065,.44),rect(.425,.513,.082,.11),rect(.519,.513,.169,.11),rect(.701,.513,.18,.04)],sky:[rect(.43,.055,.5,.17)],steam:[.114,.625],river:rect(.43,.425,.50,.075)},
     dawn:{rain:[[.534,.587],[.600,.698],[.713,.813],[.826,.866]].flatMap(([a,b])=>[[.088,.227],[.244,.454],[.472,.603]].map(([c,d])=>rect(a,c,b-a,d-c))),sky:[rect(.54,.11,.31,.15)],steam:[.092,.69]},
     breakfast:{rain:[[[.48,.18],[.72,.10],[1,.10],[1,.59],[.71,.59],[.71,.81],[.685,.81],[.685,.57],[.48,.57]]],sky:[rect(.51,.18,.21,.12)],steam:[.255,.66]},
@@ -34,7 +36,7 @@
   const drops=Array.from({length:46},()=>({x:rand(),y:rand(),speed:.002+rand()*.010,size:1+rand()*2}));
   function loadImage(index){
     if(images.has(index))return images.get(index);
-    const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const finish=()=>resolve(image);if(image.decode)image.decode().then(finish,finish);else finish();};image.onerror=()=>{images.delete(index);reject(new Error('Image unavailable: '+scenes[index].id));};image.src=scenes[index].id+assetExtension;});
+    const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const finish=()=>resolve(image);if(image.decode)image.decode().then(finish,finish);else finish();};image.onerror=()=>{images.delete(index);reject(new Error('Image unavailable: '+scenes[index].id));};image.src=assetPath+scenes[index].id+assetExtension;});
     images.set(index,promise);return promise;
   }
   function makeView(index,image){
@@ -48,7 +50,7 @@
   }
   function resizeView(view){
     view.w=view.world.clientWidth;view.h=view.world.clientHeight;
-    const shift=innerWidth<=700?-(view.scene.focus-.5)*view.w:0;view.world.style.setProperty('--portrait-shift',shift+'px');
+    const shift=!portrait&&innerWidth<=700?-(view.scene.focus-.5)*view.w:0;view.world.style.setProperty('--portrait-shift',shift+'px');
     const dpr=Math.min(devicePixelRatio||1,1.5);view.canvas.width=Math.round(view.w*dpr);view.canvas.height=Math.round(view.h*dpr);view.ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   async function show(index){
@@ -116,7 +118,7 @@
   $('next').addEventListener('click',next);$('hold').addEventListener('click',()=>apply(D.hold(state)));$('tour').addEventListener('click',()=>apply(D.tour(state)));$('live').addEventListener('click',()=>apply(D.live(minuteAt())));
   $('fullscreen').addEventListener('click',fullscreen);$('motion').addEventListener('click',()=>{motion=!motion;wake();updateUI();});
   $('open-scenes').addEventListener('click',()=>toggleDrawer($('scene-drawer').hidden));$('close-scenes').addEventListener('click',()=>toggleDrawer(false));
-  $('scene-options').innerHTML=scenes.map((s,i)=>`<button class="scene-option" data-scene="${i}" aria-current="false"><img src="${s.id}${assetExtension}" alt="${s.place}" loading="lazy"><strong>${String(i+1).padStart(2,'0')} ${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small></button>`).join('');
+  $('scene-options').innerHTML=scenes.map((s,i)=>`<button class="scene-option" data-scene="${i}" aria-current="false"><img src="${assetPath}${s.id}${assetExtension}" alt="${s.place}" loading="lazy"><strong>${String(i+1).padStart(2,'0')} ${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small></button>`).join('');
   document.querySelectorAll('button[data-scene]').forEach(b=>b.addEventListener('click',()=>{if(embedded)window.parent.postMessage({type:'quiet-hours:request',command:'next',index:Number(b.dataset.scene)},'*');else apply(D.select(state,Number(b.dataset.scene)));toggleDrawer(false);}));
   document.querySelectorAll('button[data-weather]').forEach(b=>b.addEventListener('click',()=>{weatherMode=b.dataset.weather;save();wake();if(!motion){weather={rain:desiredWeather()==='rain'?1:0,cloud:desiredWeather()==='sun'?0:desiredWeather()==='cloud'?.7:1};if(current)draw(current);}updateUI();}));
   $('retry').addEventListener('click',()=>show(state.index));

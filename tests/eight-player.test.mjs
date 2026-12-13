@@ -6,11 +6,12 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 
 const player=await readFile(new URL('../dist/paris-eight/paris.js',import.meta.url),'utf8');
+const portraitSource=await readFile(new URL('../dist/paris-eight/portrait-art.js',import.meta.url),'utf8');
 const modelSources=Object.fromEntries(await Promise.all(['paris','taipei'].map(async city=>[city,await readFile(new URL(`../dist/${city}-eight/scene-model.js`,import.meta.url),'utf8')])));
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 
 async function boot(city,embedded=true){
-  const ids=new Map(),weatherButtons=[],sceneButtons=[],messages=[],errors=[],windowEvents=new Map();
+  const ids=new Map(),weatherButtons=[],sceneButtons=[],messages=[],errors=[],imageSources=[],windowEvents=new Map();
   function element(id=''){
     const attributes=new Map(),listeners=new Map(),classes=new Set(),node={id,textContent:'',hidden:false,dataset:{},clientWidth:1010,clientHeight:570,children:[],style:{setProperty(){}},classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c,force){const on=force??!classes.has(c);if(on)classes.add(c);else classes.delete(c);return on;}},listeners,
       getAttribute:key=>attributes.get(key)??null,setAttribute:(key,value)=>attributes.set(key,String(value)),addEventListener:(key,fn)=>listeners.set(key,fn),
@@ -27,11 +28,11 @@ async function boot(city,embedded=true){
   const window={addEventListener:(type,fn)=>windowEvents.set(type,fn)};window.parent=embedded?parent:window;
   const document={getElementById:get,createElement:()=>element(),hidden:false,body:element(),documentElement:element(),querySelector:()=>null,
     querySelectorAll:selector=>selector==='button[data-weather]'?weatherButtons:selector==='button[data-scene]'?sceneButtons:[],addEventListener(){}};
-  class Image {constructor(){this.handlers={};}addEventListener(type,fn){this.handlers[type]=fn;}set onload(fn){this.handlers.load=fn;}set onerror(fn){this.handlers.error=fn;}set src(value){this.source=value;queueMicrotask(()=>this.handlers.load?.());}decode(){return Promise.resolve();}cloneNode(){return element();}}
+  class Image {constructor(){this.handlers={};}addEventListener(type,fn){this.handlers[type]=fn;}set onload(fn){this.handlers.load=fn;}set onerror(fn){this.handlers.error=fn;}set src(value){this.source=value;imageSources.push(value);queueMicrotask(()=>this.handlers.load?.());}decode(){return Promise.resolve();}cloneNode(){return element();}}
   const context=vm.createContext({window,document,Image,Intl,Date,URLSearchParams,queueMicrotask,innerWidth:640,devicePixelRatio:1,
     location:{search:embedded?'?embed=1':''},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),requestAnimationFrame(){},setTimeout:()=>1,clearTimeout(){},console:{error:error=>errors.push(error)}});
-  vm.runInContext(modelSources[city],context);vm.runInContext(player,context);await flush();
-  return {get,body:document.body,errors,messages,weatherButtons,sceneButtons,
+  vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(player,context);await flush();
+  return {get,body:document.body,errors,messages,imageSources,weatherButtons,sceneButtons,
     click:id=>get(id).listeners.get('click')(),
     sync:(message,source=parent)=>windowEvents.get('message')({source,data:{type:'quiet-hours:sync',...message}})};
 }
@@ -72,4 +73,12 @@ test('only the paired parent can fade and restore embedded controls',async()=>{
   const app=await boot('paris');app.sync({type:'quiet-hours:ui',idle:true},{});assert.equal(app.body.classList.contains('parent-idle'),false);
   app.sync({type:'quiet-hours:ui',idle:true});assert.ok(app.body.classList.contains('parent-idle'));
   app.sync({type:'quiet-hours:ui',idle:false});assert.equal(app.body.classList.contains('parent-idle'),false);
+});
+test('paired players load native portrait artwork; single-city pages keep landscape artwork',async()=>{
+ for(const city of ['paris','taipei']){
+  const paired=await boot(city),single=await boot(city,false);
+  assert.ok(paired.imageSources.length>0);assert.ok(paired.imageSources.every(s=>s.startsWith('portrait/')));
+  assert.ok(single.imageSources.every(s=>!s.includes('portrait/')));
+  assert.equal(paired.body.classList.contains('portrait-art'),true);
+ }
 });
