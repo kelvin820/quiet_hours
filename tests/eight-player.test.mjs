@@ -7,7 +7,10 @@ import vm from 'node:vm';
 
 const player=await readFile(new URL('../dist/paris-eight/paris.js',import.meta.url),'utf8');
 const portraitSource=await readFile(new URL('../dist/paris-eight/portrait-art.js',import.meta.url),'utf8');
-const modelSources=Object.fromEntries(await Promise.all(['paris','taipei'].map(async city=>[city,await readFile(new URL(`../dist/${city}-eight/scene-model.js`,import.meta.url),'utf8')])));
+const modelPaths={paris:'paris-eight',taipei:'taipei-eight',home:'taipei-sixteen',sf:'sf-eight'};
+const modelSources=Object.fromEntries(await Promise.all(Object.entries(modelPaths).map(async([city,path])=>[city,await readFile(new URL(`../dist/${path}/scene-model.js`,import.meta.url),'utf8')])));
+const catalogSource=await readFile(new URL('../dist/two-cities/city-catalog.js',import.meta.url),'utf8');
+const factorySource=await readFile(new URL('../dist/two-cities/city-model.js',import.meta.url),'utf8');
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 
 async function boot(city,embedded=true){
@@ -31,7 +34,7 @@ async function boot(city,embedded=true){
   class Image {constructor(){this.handlers={};}addEventListener(type,fn){this.handlers[type]=fn;}set onload(fn){this.handlers.load=fn;}set onerror(fn){this.handlers.error=fn;}set src(value){this.source=value;imageSources.push(value);queueMicrotask(()=>this.handlers.load?.());}decode(){return Promise.resolve();}cloneNode(){return element();}}
   const context=vm.createContext({window,document,Image,Intl,Date,URLSearchParams,queueMicrotask,innerWidth:640,devicePixelRatio:1,
     location:{search:embedded?'?embed=1':''},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),requestAnimationFrame(){},setTimeout:()=>1,clearTimeout(){},console:{error:error=>errors.push(error)}});
-  vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(player,context);await flush();
+  vm.runInContext(catalogSource,context);vm.runInContext(factorySource,context);vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(player,context);await flush();
   return {get,body:document.body,errors,messages,imageSources,weatherButtons,sceneButtons,
     click:id=>get(id).listeners.get('click')(),
     sync:(message,source=parent)=>windowEvents.get('message')({source,data:{type:'quiet-hours:sync',...message}})};
@@ -81,4 +84,13 @@ test('paired players load native portrait artwork; single-city pages keep landsc
   assert.ok(single.imageSources.every(s=>!s.includes('portrait/')));
   assert.equal(paired.body.classList.contains('portrait-art'),true);
  }
+});
+
+test('new SF player and sixteen-scene Taipei player boot using their own artwork',async()=>{
+ for(const [city,count] of [['sf',8],['home',16]]){const app=await boot(city);assert.deepEqual(app.errors,[]);assert.equal(app.sceneButtons.length,count);assert.ok(app.imageSources.length>0);assert.ok(app.body.classList.contains('portrait-art'));}
+});
+test('standalone Taipei home player visits and wraps all sixteen scenes',async()=>{
+ const app=await boot('home',false);app.sceneButtons[0].listeners.get('click')();await flush();
+ const seen=new Set();for(let i=0;i<16;i++){seen.add(app.get('experience').dataset.scene);app.click('next');await flush();}
+ assert.equal(seen.size,16);assert.equal(app.get('experience').dataset.scene,'midnight');assert.deepEqual(app.errors,[]);
 });

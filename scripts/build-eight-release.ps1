@@ -32,11 +32,23 @@ try {
       } finally { $picture.Dispose() }
     }
   }
+  foreach ($city in @('sf','taipei')) {
+    $destinationFolder = if ($city -eq 'sf') { 'sf-eight/portrait' } else { 'taipei-sixteen/portrait' }
+    New-Item -ItemType Directory -Force -Path (Join-Path $distRoot $destinationFolder) | Out-Null
+    foreach ($source in (Get-ChildItem -LiteralPath (Join-Path $repoRoot "artwork/city-expansion/$city") -Filter *.png)) {
+      $picture = [System.Drawing.Image]::FromFile($source.FullName)
+      try {
+        if ([Math]::Abs($picture.Width / $picture.Height - 8.0/9) -gt .002) { throw "New artwork must be 8:9: $($source.FullName)" }
+        $picture.Save((Join-Path $distRoot "$destinationFolder/$($source.BaseName).jpg"), $encoder, $settings)
+      } finally { $picture.Dispose() }
+    }
+  }
 } finally { $settings.Dispose() }
 
 # The root is the real full-viewport player, not a redirect or a landing page.
 $rootHtml = Get-Content -LiteralPath (Join-Path $distRoot 'two-cities/index.html') -Raw
 $rootHtml = $rootHtml.Replace('href="paired.css"','href="two-cities/paired.css"').Replace('src="paired-model.js"','src="two-cities/paired-model.js"').Replace('src="paired.js"','src="two-cities/paired.js"')
+$rootHtml = $rootHtml.Replace('src="city-catalog.js"','src="two-cities/city-catalog.js"').Replace('data-base="../"','data-base="./"')
 $rootHtml = $rootHtml.Replace('href="../','href="').Replace('src="../','src="')
 [IO.File]::WriteAllText((Join-Path $distRoot 'index.html'), $rootHtml, [Text.UTF8Encoding]::new($false))
 
@@ -53,12 +65,22 @@ foreach ($city in @('paris','taipei')) {
 foreach ($file in @('paris.css','paris.js','portrait-art.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "paris-eight/$file") -Destination (Join-Path $releasePath "paris-eight/$file") }
 New-Item -ItemType Directory -Force -Path (Join-Path $releasePath 'portrait-gallery') | Out-Null
 foreach ($file in @('index.html','gallery.css')) { Copy-Item -LiteralPath (Join-Path $distRoot "portrait-gallery/$file") -Destination (Join-Path $releasePath "portrait-gallery/$file") }
-foreach ($file in @('index.html','paired.css','paired-model.js','paired.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
+foreach ($file in @('index.html','paired.css','paired-model.js','paired.js','city-catalog.js','city-model.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
 Copy-Item -LiteralPath (Join-Path $distRoot 'assets/quiet-hours-mark.svg') -Destination (Join-Path $releasePath 'assets/quiet-hours-mark.svg')
+foreach ($folder in @('sf-eight','taipei-sixteen')) {
+  New-Item -ItemType Directory -Force -Path (Join-Path $releasePath "$folder/portrait") | Out-Null
+  foreach ($file in @('index.html','scene-model.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "$folder/$file") -Destination (Join-Path $releasePath "$folder/$file") }
+  Get-ChildItem -LiteralPath (Join-Path $distRoot "$folder/portrait") -File -Filter *.jpg | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $releasePath "$folder/portrait/$($_.Name)") }
+}
+# Match the LF text bytes stored in Git and checked out on Vercel Linux builds.
+Get-ChildItem -LiteralPath $releasePath -Recurse -File | Where-Object Extension -in @('.html','.css','.js','.svg') | ForEach-Object {
+ $canonicalText = [IO.File]::ReadAllText($_.FullName).Replace("`r`n","`n")
+ [IO.File]::WriteAllText($_.FullName, $canonicalText, [Text.UTF8Encoding]::new($false))
+}
 $manifest = Get-ChildItem -LiteralPath $releasePath -Recurse -File | Where-Object Name -ne 'release-manifest.json' | ForEach-Object {
   @{path=$_.FullName.Substring($releasePath.Length + 1).Replace([IO.Path]::DirectorySeparatorChar,[char]'/');bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
 }
-$portraitBytes = (Get-ChildItem (Join-Path $distRoot 'paris-eight/portrait'),(Join-Path $distRoot 'taipei-eight/portrait') -Filter *.jpg | Measure-Object Length -Sum).Sum
+$portraitBytes = (Get-ChildItem (Join-Path $distRoot 'paris-eight/portrait'),(Join-Path $distRoot 'taipei-eight/portrait'),(Join-Path $distRoot 'sf-eight/portrait'),(Join-Path $distRoot 'taipei-sixteen/portrait') -Filter *.jpg | Measure-Object Length -Sum).Sum
 $releaseInfo = @{schema=2;target='quiet-hours.vercel.app';builtAtUtc=[DateTime]::UtcNow.ToString('o');originalArtworkBytes=$originalBytes;webArtworkBytes=$webBytes;portraitArtworkBytes=$portraitBytes;files=@($manifest)}
 [IO.File]::WriteAllText((Join-Path $releasePath 'release-manifest.json'), ($releaseInfo | ConvertTo-Json -Depth 5), [Text.UTF8Encoding]::new($false))
 [PSCustomObject]@{Output=$releasePath;Files=@($manifest).Count;OriginalArtworkBytes=$originalBytes;WebArtworkBytes=$webBytes;PortraitArtworkBytes=$portraitBytes;ReductionPercent=[Math]::Round((1-$webBytes/$originalBytes)*100,1)} | Format-List
