@@ -4,6 +4,6 @@
 .care-dim #cities,.care-dim #experience{filter:brightness(.72)}
 #cities,#experience{transition:filter 2s}
 body.care-rest::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#000;pointer-events:auto}
-@keyframes care-scene{0%,100%{transform:translate(-50%,-50%) scale(1.02) translate(-4px,-3px)}25%{transform:translate(-50%,-50%) scale(1.02) translate(4px,-3px)}50%{transform:translate(-50%,-50%) scale(1.02) translate(5px,3px)}75%{transform:translate(-50%,-50%) scale(1.02) translate(-3px,4px)}}
+@keyframes care-scene{0%,100%{transform:translate(-50%,-50%) scale(1.02) translate(-.3%,-.3%)}25%{transform:translate(-50%,-50%) scale(1.02) translate(.3%,-.3%)}50%{transform:translate(-50%,-50%) scale(1.02) translate(.45%,.3%)}75%{transform:translate(-50%,-50%) scale(1.02) translate(-.3%,.35%)}}
 @keyframes care-text{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-3px)}50%{transform:translate(2px,3px)}75%{transform:translate(-3px,1px)}}
 @media(prefers-reduced-motion:reduce){.care-enabled .world,.care-enabled .scene-story,.care-enabled .city-tag{animation:none}.care-enabled .world{transform:translate(-50%,-50%) translate(var(--care-x,0px),var(--care-y,0px)) scale(1.02)}.care-enabled .scene-story,.care-enabled .city-tag{transform:translate(var(--care-x,0px),var(--care-y,0px))}#cities,#experience{transition:none}}
