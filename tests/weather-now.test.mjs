@@ -22,3 +22,10 @@ test('a fresh response replaces stale cache and cities never share weather',asyn
  const newer=await W.load('sf',{storage,now:()=>now,fetcher:async()=>({ok:true,json:async()=>({current:{...body(63).current,time:now/1000}})})});assert.equal(newer.code,63);assert.equal(newer.stale,false);
  const paris=await W.load('paris',{storage,now:()=>now,fetcher:async()=>({ok:true,json:async()=>({current:{...body(3).current,time:now/1000}})})});assert.equal(paris.code,3);assert.throws(()=>W.url('unknown'));
 });
+
+test('weather icons distinguish day/night, drizzle, storms, snow and missing data',()=>{
+ const groups={sun:[0],'partly-day':[1,2],cloud:[3],fog:[45,48],drizzle:[51,53,55,56,57],rain:[61,63,65,66,67,80,81,82],thunder:[95,96,99],snow:[71,73,75,77,85,86]};
+ for(const [icon,codes] of Object.entries(groups))for(const code of codes){assert.equal(W.describe(code,true).icon,icon);assert.match(W.icon(icon),new RegExp('data-icon="'+icon+'"'));}
+ assert.equal(W.describe(0,false).icon,'moon');for(const code of [1,2])assert.equal(W.describe(code,false).icon,'partly-night');
+ assert.match(W.icon('<script>'),/data-icon="unavailable"/);assert.doesNotMatch(W.icon('<script>'),/<script>/);
+});
