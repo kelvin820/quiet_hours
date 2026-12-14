@@ -1,5 +1,13 @@
 # 兩地之間 · Quiet Hours
 
+## 倫敦八景
+
+新增倫敦 8 張 8:9 原圖，全站為臺北 16 景及巴黎、舊金山、倫敦各 8 景，共 40 景。倫敦包含聖保羅座堂窗邊書房、塔橋晨曦、Notting Hill 早餐、西敏河畔、Borough Market 午餐、Covent Garden 午後、London Eye 暮色與 Trafalgar Square 夜景。每景的貓使用不同姿勢，既有三城原圖保留。
+
+首頁預設倫敦／臺北；既有保存的城市選擇仍有效，也可用 `?left=london&right=taipei` 直接觀看。支援 Europe/London 的 GMT／BST、目前天氣及全部既有控制與護屏功能。總覽可直接開啟 `/portrait-gallery/#london`。原始 PNG 與內建 imagegen 完整提示詞在 `artwork/london-eight/`，網站 JPEG 在 `dist/london-eight/portrait/`。
+
+驗證：77 項測試通過；獨立 Chrome 逐張確認八景在 1920×1080、2560×1080、1920×1200、390×844 的地標與貓完整可見，另測試真實天氣、冬季時差、城市切換、停留／即時、交換位置、氣象示範、自動收起及 40 景總覽。
+
 ## 即時天氣、安靜設定與 OLED 護屏
 
 「停留此景」只固定插畫；時鐘依目前模式繼續前進，天氣也持續更新。全域與各城設定面板採用更透光的玻璃背景，閒置 8 秒自動收起，操作時重新計時。

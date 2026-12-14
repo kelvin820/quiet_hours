@@ -42,3 +42,5 @@
 .quick-controls button[aria-pressed=true]{color:#26392e}
 
 .controls{flex-wrap:wrap;max-width:calc(100vw - 42px)}
+
+.portrait-art .world{top:calc(50% + var(--portrait-shift-y,0px))}

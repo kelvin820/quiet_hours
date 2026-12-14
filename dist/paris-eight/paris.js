@@ -55,6 +55,7 @@
   function resizeView(view){
     view.w=view.world.clientWidth;view.h=view.world.clientHeight;
     const shift=!portrait&&innerWidth<=700?-(view.scene.focus-.5)*view.w:0;view.world.style.setProperty('--portrait-shift',shift+'px');
+    const shiftY=portrait?(0.5-(view.scene.portraitFocusY??.5))*Math.max(0,view.h-$('experience').clientHeight):0;view.world.style.setProperty('--portrait-shift-y',shiftY+'px');
     const dpr=Math.min(devicePixelRatio||1,1.5);view.canvas.width=Math.round(view.w*dpr);view.canvas.height=Math.round(view.h*dpr);view.ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   async function show(index){

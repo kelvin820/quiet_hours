@@ -14,7 +14,7 @@ test('both cities have eight independently composed portrait originals and web f
  }
 });
 test('portrait rain regions remain outside each painted cat and coordinates are valid',()=>{
- for(const city of ['paris','taipei','sf'])for(const id of Object.keys(art[city])){const cfg=art[city][id],label=city+'/'+id;
+ for(const city of ['paris','taipei','sf','london'])for(const id of Object.keys(art[city])){const cfg=art[city][id],label=city+'/'+id;
   assert.ok(cfg.rain.length&&cfg.sky.length,label);for(const polygon of [...cfg.rain,...cfg.sky]){assert.ok(polygon.length>=3,label);for(const p of polygon)assert.ok(p.every(n=>Number.isFinite(n)&&n>=0&&n<=1),label);}
   const [x0,y0,x1,y1]=cfg.cat;
   for(let xi=0;xi<=20;xi++)for(let yi=0;yi<=20;yi++){const point=[x0+(x1-x0)*xi/20,y0+(y1-y0)*yi/20];assert.equal(cfg.rain.some(p=>inside(point,p)),false,`${label}: rain intersects cat at ${point}`);}
@@ -26,4 +26,8 @@ test('new originals and website files exist at native 8:9 without replacing appr
   const {readdir}=await import('node:fs/promises');const files=(await readdir(new URL('../artwork/city-expansion/'+city+'/',import.meta.url))).filter(f=>f.endsWith('.png'));assert.equal(files.length,8);
   for(const file of files){const png=await readFile(new URL('../artwork/city-expansion/'+city+'/'+file,import.meta.url));assert.ok(Math.abs(png.readUInt32BE(16)/png.readUInt32BE(20)-8/9)<.002);const jpg=await readFile(new URL('../dist/'+folder+'/portrait/'+file.replace('.png','.jpg'),import.meta.url));assert.equal(jpg[0],255);assert.equal(jpg[1],216);}
  }
+});
+
+test('London has eight new native portrait originals and web files',async()=>{
+ for(const id of ids){const png=await readFile(new URL('../artwork/london-eight/'+id+'.png',import.meta.url));assert.ok(Math.abs(png.readUInt32BE(16)/png.readUInt32BE(20)-8/9)<.002);const jpg=await readFile(new URL('../dist/london-eight/portrait/'+id+'.jpg',import.meta.url));assert.equal(jpg[0],255);assert.equal(jpg[1],216);}
 });

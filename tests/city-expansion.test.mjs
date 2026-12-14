@@ -4,8 +4,8 @@ await import('../dist/two-cities/city-catalog.js');
 await import('../dist/two-cities/city-model.js');
 await import('../dist/two-cities/paired-model.js');
 const C=globalThis.CityCatalog,M=globalThis.PairedDay;
-test('Taipei has sixteen scenes and both other cities have eight, covering every minute once',()=>{
- assert.equal(C.taipei.scenes.length,16);assert.equal(C.paris.scenes.length,8);assert.equal(C.sf.scenes.length,8);
+test('Taipei has sixteen scenes and the other cities have eight, covering every minute once',()=>{
+ assert.equal(C.taipei.scenes.length,16);assert.equal(C.paris.scenes.length,8);assert.equal(C.sf.scenes.length,8);assert.equal(C.london.scenes.length,8);
  for(const city of Object.keys(C)){const D=makeCityDay(city);assert.equal(new Set(D.scenes.map(s=>s.id)).size,D.scenes.length);for(let n=0;n<1440;n++){assert.equal(D.scenes.filter(s=>n>=s.start&&n<s.end).length,1,city+'/'+n);assert.ok(D.indexAt(n)>=0);}}
 });
 test('Taipei home loop wraps all sixteen scenes and held views still allow next',()=>{
@@ -17,4 +17,12 @@ test('SF daylight saving and calendar-aware pair differences work in either dire
 });
 test('a request for Taipei scene sixteen advances both cities to its shared instant',()=>{
  const start=Date.parse('2026-12-13T00:00:00Z'),instant=M.nextInstant('taipei',start,15),D=makeCityDay('taipei');assert.equal(D.indexAt(D.localMinute(new Date(instant))),15);assert.throws(()=>M.nextInstant('taipei',start,16),RangeError);
+});
+
+test('London follows GMT and BST including repeated autumn local time',()=>{
+ const L=makeCityDay('london');assert.equal(L.localMinute(new Date('2026-12-14T09:00:00Z')),540);assert.equal(L.localMinute(new Date('2026-07-14T09:00:00Z')),600);
+ assert.equal(L.localMinute(new Date('2026-03-29T00:59:00Z')),59);assert.equal(L.localMinute(new Date('2026-03-29T01:00:00Z')),120);
+ assert.equal(L.localMinute(new Date('2026-10-25T00:30:00Z')),90);assert.equal(L.localMinute(new Date('2026-10-25T01:30:00Z')),90);
+ assert.equal(M.differenceBetween('london','taipei',Date.parse('2026-12-14T09:00:00Z')),8);assert.equal(M.differenceBetween('london','taipei',Date.parse('2026-07-14T09:00:00Z')),7);
+ const instant=M.nextInstant('london',Date.parse('2026-12-14T09:00:00Z'),7);assert.equal(L.indexAt(L.localMinute(new Date(instant))),7);
 });
