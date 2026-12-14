@@ -1,6 +1,6 @@
 /* Current model weather from Open-Meteo; city coordinates, no geolocation. */
 globalThis.WeatherNow=(()=>{
- const points={paris:[48.8566,2.3522],taipei:[25.033,121.5654],sf:[37.7749,-122.4194],london:[51.5074,-.1278]},TTL=900000,MAX_AGE=21600000,inflight=new Map();
+ const points={paris:[48.8566,2.3522],taipei:[25.033,121.5654],sf:[37.7749,-122.4194],london:[51.5074,-.1278],nyc:[40.7128,-74.0060]},TTL=900000,MAX_AGE=21600000,inflight=new Map();
  const rainy=new Set([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]),snowy=new Set([71,73,75,77,85,86]);
  function describe(code,isDay=true){
   if(code===0)return {effect:'sun',label:isDay?'晴天':'晴夜'};
