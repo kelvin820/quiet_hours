@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#282e2b"><meta name="description" content="從晨曦到深夜，在臺北八個生活場景裡，陪一隻貓看光影與天氣流動。">
   <title>臺北，一天八景 · 兩地之間</title><link rel="stylesheet" href="../paris-eight/paris.css">
-</head>
+<link rel="stylesheet" href="../two-cities/screen-care.css"></head>
 <body>
   <main id="experience" aria-label="臺北一天八景">
     <div id="scenery" aria-label="臺北生活場景"></div>
@@ -23,14 +23,14 @@
       <button id="tour" aria-pressed="false" title="兩分鐘走過臺北一天">◷ 一天漫遊</button>
       <button id="live" title="回到臺北此刻，恢復依當地時間換景">回到此刻</button>
       <button id="open-scenes" aria-expanded="false" aria-controls="scene-drawer">八景 <span>▦</span></button>
-      <span class="divider"></span><div class="weather-buttons" role="group" aria-label="示範氣象">
-        <button data-weather="auto" aria-pressed="true" title="依時段演示不同氣象">漫遊</button><button data-weather="sun" aria-pressed="false">☀ 晴</button><button data-weather="cloud" aria-pressed="false">☁ 陰</button><button data-weather="rain" aria-pressed="false">☂ 雨</button>
+      <span class="divider"></span><div class="weather-buttons" role="group" aria-label="目前天氣與手動示範">
+        <button data-weather="auto" aria-pressed="true" title="跟隨 Open-Meteo 目前天氣">即時</button><button data-weather="sun" aria-pressed="false">☀ 晴</button><button data-weather="cloud" aria-pressed="false">☁ 陰</button><button data-weather="rain" aria-pressed="false">☂ 雨</button>
       </div><button id="motion" aria-pressed="true" aria-label="暫停環境動畫">Ⅱ</button>
-    </nav>
+    <small class="panel-note">停留只固定風景，時間照走。天氣 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>；預覽仍為目前天氣。閒置 8 秒收起。</small></nav>
     <section id="scene-drawer" hidden aria-label="選擇臺北場景"><div class="drawer-heading"><span>臺北的一天，八個停留</span><button id="close-scenes" aria-label="關閉八景選單">✕</button></div><div id="scene-options"></div></section>
-    <div class="quick-controls" aria-label="場景快捷操作"><button id="quick-next" aria-label="下一景" title="下一景">→</button><button id="quick-hold" aria-pressed="false" aria-label="停留此景" title="停留此景">♡</button><button id="scene-settings" aria-expanded="false" aria-controls="scene-controls" aria-label="場景與氣象設定" title="場景與氣象設定">⋯</button></div>
-    <footer><span id="footnote">依臺北時間換景 · 氣象為示範，非即時觀測</span><span class="keys">→ 下一景 · H 停留 · F 全螢幕</span></footer>
+    <div class="quick-controls" aria-label="場景快捷操作"><button id="quick-next" aria-label="下一景" title="下一景">→</button><button id="quick-hold" aria-pressed="false" aria-label="停留此景" title="固定風景，時間與氣象繼續">♡</button><button id="scene-settings" aria-expanded="false" aria-controls="scene-controls" aria-label="場景與氣象設定" title="場景與氣象設定">⋯</button></div>
+    <footer><span id="footnote">依臺北時間換景 · 目前天氣：Open-Meteo；手動選項為示範</span><span class="keys">→ 下一景 · H 停留 · F 全螢幕</span></footer>
     <div id="loading" role="status">正在走進臺北…</div><div id="error" role="alert" hidden><p>這一景暫時未能載入，上一景會繼續保留。</p><button id="retry">重新載入</button></div>
   </main>
-  <script defer src="scene-model.js"></script><script defer src="../paris-eight/portrait-art.js"></script><script defer src="../paris-eight/paris.js"></script>
+  <script defer src="scene-model.js"></script><script defer src="../paris-eight/portrait-art.js"></script><script defer src="../two-cities/weather-now.js"></script><script defer src="../two-cities/screen-care.js"></script><script defer src="../paris-eight/paris.js"></script>
 </body></html>

@@ -12,8 +12,11 @@ const modelSources=Object.fromEntries(await Promise.all(Object.entries(modelPath
 const catalogSource=await readFile(new URL('../dist/two-cities/city-catalog.js',import.meta.url),'utf8');
 const factorySource=await readFile(new URL('../dist/two-cities/city-model.js',import.meta.url),'utf8');
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
+const weatherSource=await readFile(new URL('../dist/two-cities/weather-now.js',import.meta.url),'utf8');
+const careSource=await readFile(new URL('../dist/two-cities/screen-care.js',import.meta.url),'utf8');
 
-async function boot(city,embedded=true){
+async function boot(city,embedded=true,options={}){
+  let timerId=0,clock=0;const timers=new Map(),documentEvents=new Map();
   const ids=new Map(),weatherButtons=[],sceneButtons=[],messages=[],errors=[],imageSources=[],windowEvents=new Map();
   function element(id=''){
     const attributes=new Map(),listeners=new Map(),classes=new Set(),node={id,textContent:'',hidden:false,dataset:{},clientWidth:1010,clientHeight:570,children:[],style:{setProperty(){}},classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c,force){const on=force??!classes.has(c);if(on)classes.add(c);else classes.delete(c);return on;}},listeners,
@@ -30,12 +33,13 @@ async function boot(city,embedded=true){
   const parent={postMessage:message=>messages.push(message)};
   const window={addEventListener:(type,fn)=>windowEvents.set(type,fn)};window.parent=embedded?parent:window;
   const document={getElementById:get,createElement:()=>element(),hidden:false,body:element(),documentElement:element(),querySelector:()=>null,
-    querySelectorAll:selector=>selector==='button[data-weather]'?weatherButtons:selector==='button[data-scene]'?sceneButtons:[],addEventListener(){}};
+    querySelectorAll:selector=>selector==='button[data-weather]'?weatherButtons:selector==='button[data-scene]'?sceneButtons:[],addEventListener:(name,fn)=>documentEvents.set(name,fn)};
   class Image {constructor(){this.handlers={};}addEventListener(type,fn){this.handlers[type]=fn;}set onload(fn){this.handlers.load=fn;}set onerror(fn){this.handlers.error=fn;}set src(value){this.source=value;imageSources.push(value);queueMicrotask(()=>this.handlers.load?.());}decode(){return Promise.resolve();}cloneNode(){return element();}}
-  const context=vm.createContext({window,document,Image,Intl,Date,URLSearchParams,queueMicrotask,innerWidth:640,devicePixelRatio:1,
-    location:{search:embedded?'?embed=1':''},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),requestAnimationFrame(){},setTimeout:()=>1,clearTimeout(){},console:{error:error=>errors.push(error)}});
-  vm.runInContext(catalogSource,context);vm.runInContext(factorySource,context);vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(player,context);await flush();
-  return {get,body:document.body,errors,messages,imageSources,weatherButtons,sceneButtons,
+  const fetcher=options.fetcher||(async()=>({ok:!options.weatherError,status:503,json:async()=>({current:{time:Math.floor(Date.now()/1000),temperature_2m:18.5,weather_code:options.weatherCode??3,cloud_cover:80,is_day:1}})}));
+  const context=vm.createContext({window,document,Image,Intl,Date,URLSearchParams,AbortController,fetch:fetcher,queueMicrotask,innerWidth:640,devicePixelRatio:1,
+    location:{search:embedded?'?embed=1':''},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),requestAnimationFrame(){},setTimeout(fn,ms){timers.set(++timerId,{fn,due:clock+ms});return timerId;},clearTimeout:id=>timers.delete(id),console:{error:error=>errors.push(error)}});
+  vm.runInContext(catalogSource,context);vm.runInContext(factorySource,context);vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(weatherSource,context);vm.runInContext(careSource,context);vm.runInContext(player,context);await flush();
+  return {get,elapse(ms){const end=clock+ms;for(;;){const next=[...timers.entries()].filter(([,t])=>t.due<=end).sort((a,b)=>a[1].due-b[1].due)[0];if(!next)break;clock=next[1].due;timers.delete(next[0]);next[1].fn();}clock=end;},body:document.body,errors,messages,imageSources,weatherButtons,sceneButtons,
     click:id=>get(id).listeners.get('click')(),
     sync:(message,source=parent)=>windowEvents.get('message')({source,data:{type:'quiet-hours:sync',...message}})};
 }
@@ -93,4 +97,17 @@ test('standalone Taipei home player visits and wraps all sixteen scenes',async()
  const app=await boot('home',false);app.sceneButtons[0].listeners.get('click')();await flush();
  const seen=new Set();for(let i=0;i<16;i++){seen.add(app.get('experience').dataset.scene);app.click('next');await flush();}
  assert.equal(seen.size,16);assert.equal(app.get('experience').dataset.scene,'midnight');assert.deepEqual(app.errors,[]);
+});
+
+test('settings auto-close after eight idle seconds and interactions restart the timer',async()=>{
+ const app=await boot('sf');app.click('scene-settings');app.elapse(7000);assert.ok(app.body.classList.contains('panel-open'));
+ app.weatherButtons.find(b=>b.dataset.weather==='rain').listeners.get('click')();app.elapse(2000);assert.ok(app.body.classList.contains('panel-open'));
+ app.elapse(6001);assert.equal(app.body.classList.contains('panel-open'),false);assert.equal(app.get('scene-settings').getAttribute('aria-expanded'),'false');
+});
+test('actual weather updates labels and manual mode remains an explicit simulation',async()=>{
+ const app=await boot('sf',true,{weatherCode:61});assert.match(app.get('weather-text').textContent,/目前.*19°.*下雨/);assert.equal(app.get('experience').dataset.weather,'rain');
+ app.weatherButtons.find(b=>b.dataset.weather==='sun').listeners.get('click')();assert.match(app.get('weather-text').textContent,/示範/);assert.equal(app.get('experience').dataset.weather,'sun');
+});
+test('unavailable weather is labelled and does not invent automatic rain',async()=>{
+ const app=await boot('sf',true,{weatherError:true});assert.equal(app.get('weather-text').textContent,'天氣暫不可用');assert.equal(app.get('experience').dataset.weather,'cloud');assert.deepEqual(app.errors,[]);
 });

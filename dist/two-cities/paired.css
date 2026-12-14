@@ -6,3 +6,6 @@
 @media(prefers-reduced-motion:reduce){.global-controls{transition:none}}
 
 .city-selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.city-selectors label{font-size:10px;color:#dce3d4;line-height:2}.city-selectors select{display:block;width:100%;padding:9px;border:1px solid #fff4d638;border-radius:9px;background:#24352a55;color:#fff8e9;font:11px system-ui}.city-selectors option{background:#283d30}.single-links{flex-wrap:wrap;gap:12px 20px}
+
+#about{background:rgba(27,43,34,.48);max-height:calc(100dvh - 40px);overflow:auto;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#about a{color:inherit}.care-options{border:1px solid #fff4d629;border-radius:10px;padding:12px;margin:17px 0}.care-options legend{font-size:10px;letter-spacing:1px;padding:0 5px}.care-options label{display:flex;align-items:flex-start;gap:7px;font-size:10px;line-height:1.8;margin:5px 0}.care-options input{margin:4px 0 0;accent-color:#d4dbbe}.care-options small{display:block;font-size:9px;line-height:1.7;opacity:.76;margin-top:9px}
