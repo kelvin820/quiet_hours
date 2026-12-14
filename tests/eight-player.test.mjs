@@ -7,7 +7,7 @@ import vm from 'node:vm';
 
 const player=await readFile(new URL('../dist/paris-eight/paris.js',import.meta.url),'utf8');
 const portraitSource=await readFile(new URL('../dist/paris-eight/portrait-art.js',import.meta.url),'utf8');
-const modelPaths={paris:'paris-eight',taipei:'taipei-eight',home:'taipei-sixteen',sf:'sf-eight',london:'london-eight',nyc:'nyc-eight'};
+const modelPaths={paris:'paris-eight',taipei:'taipei-eight',home:'taipei-sixteen',sf:'sf-eight',london:'london-eight',nyc:'nyc-eight',kyoto:'kyoto-eight'};
 const modelSources=Object.fromEntries(await Promise.all(Object.entries(modelPaths).map(async([city,path])=>[city,await readFile(new URL(`../dist/${path}/scene-model.js`,import.meta.url),'utf8')])));
 const catalogSource=await readFile(new URL('../dist/two-cities/city-catalog.js',import.meta.url),'utf8');
 const factorySource=await readFile(new URL('../dist/two-cities/city-model.js',import.meta.url),'utf8');
@@ -35,7 +35,7 @@ async function boot(city,embedded=true,options={}){
   const document={getElementById:get,createElement:()=>element(),hidden:false,body:element(),documentElement:element(),querySelector:()=>null,
     querySelectorAll:selector=>selector==='button[data-weather]'?weatherButtons:selector==='button[data-scene]'?sceneButtons:[],addEventListener:(name,fn)=>documentEvents.set(name,fn)};
   class Image {constructor(){this.handlers={};}addEventListener(type,fn){this.handlers[type]=fn;}set onload(fn){this.handlers.load=fn;}set onerror(fn){this.handlers.error=fn;}set src(value){this.source=value;imageSources.push(value);queueMicrotask(()=>this.handlers.load?.());}decode(){return Promise.resolve();}cloneNode(){return element();}}
-  const fetcher=options.fetcher||(async()=>({ok:!options.weatherError,status:503,json:async()=>({current:{time:Math.floor(Date.now()/1000),temperature_2m:18.5,weather_code:options.weatherCode??3,cloud_cover:80,is_day:1}})}));
+  const fetcher=options.fetcher||(async()=>({ok:!options.weatherError,status:503,json:async()=>({current:{time:Math.floor(Date.now()/1000),temperature_2m:18.5,weather_code:options.weatherCode??3,cloud_cover:80,is_day:options.isDay===false?0:1}})}));
   const context=vm.createContext({window,document,Image,Intl,Date,URLSearchParams,AbortController,fetch:fetcher,queueMicrotask,innerWidth:640,devicePixelRatio:1,
     location:{search:embedded?'?embed=1':''},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),requestAnimationFrame(){},setTimeout(fn,ms){timers.set(++timerId,{fn,due:clock+ms});return timerId;},clearTimeout:id=>timers.delete(id),console:{error:error=>errors.push(error)}});
   vm.runInContext(catalogSource,context);vm.runInContext(factorySource,context);vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(weatherSource,context);vm.runInContext(careSource,context);vm.runInContext(player,context);await flush();
@@ -91,7 +91,7 @@ test('paired players load native portrait artwork; single-city pages keep landsc
 });
 
 test('new SF player and sixteen-scene Taipei player boot using their own artwork',async()=>{
- for(const [city,count] of [['sf',8],['home',16],['london',8],['nyc',8]]){const app=await boot(city);assert.deepEqual(app.errors,[]);assert.equal(app.sceneButtons.length,count);assert.ok(app.imageSources.length>0);assert.ok(app.body.classList.contains('portrait-art'));}
+ for(const [city,count] of [['sf',8],['home',16],['london',8],['nyc',8],['kyoto',8]]){const app=await boot(city);assert.deepEqual(app.errors,[]);assert.equal(app.sceneButtons.length,count);assert.ok(app.imageSources.length>0);assert.ok(app.body.classList.contains('portrait-art'));}
 });
 test('standalone Taipei home player visits and wraps all sixteen scenes',async()=>{
  const app=await boot('home',false);app.sceneButtons[0].listeners.get('click')();await flush();
@@ -105,9 +105,18 @@ test('settings auto-close after eight idle seconds and interactions restart the 
  app.elapse(6001);assert.equal(app.body.classList.contains('panel-open'),false);assert.equal(app.get('scene-settings').getAttribute('aria-expanded'),'false');
 });
 test('actual weather updates labels and manual mode remains an explicit simulation',async()=>{
- const app=await boot('sf',true,{weatherCode:61});assert.match(app.get('weather-text').textContent,/目前.*19°.*下雨/);assert.equal(app.get('experience').dataset.weather,'rain');
+ const app=await boot('sf',true,{weatherCode:61});assert.match(app.get('weather-text').textContent,/目前.*19°.*下雨/);assert.equal(app.get('experience').dataset.weather,'rain');assert.equal(app.get('weather-icon').dataset.icon,'rain');
  app.weatherButtons.find(b=>b.dataset.weather==='sun').listeners.get('click')();assert.match(app.get('weather-text').textContent,/示範/);assert.equal(app.get('experience').dataset.weather,'sun');
 });
 test('unavailable weather is labelled and does not invent automatic rain',async()=>{
- const app=await boot('sf',true,{weatherError:true});assert.equal(app.get('weather-text').textContent,'天氣暫不可用');assert.equal(app.get('experience').dataset.weather,'cloud');assert.deepEqual(app.errors,[]);
+ const app=await boot('sf',true,{weatherError:true});assert.equal(app.get('weather-text').textContent,'天氣暫不可用');assert.equal(app.get('weather-icon').dataset.icon,'unavailable');assert.equal(app.get('experience').dataset.weather,'cloud');assert.deepEqual(app.errors,[]);
+});
+
+test('automatic icons follow observed day/night while manual sun follows the preview scene',async()=>{
+ const app=await boot('nyc',true,{weatherCode:0,isDay:false});
+ app.sync({instant:Date.parse('2026-12-14T18:00:00Z'),mode:'preview'});await flush();
+ assert.equal(app.get('weather-icon').dataset.icon,'moon');assert.match(app.get('weather-text').textContent,/晴夜/);
+ app.weatherButtons.find(b=>b.dataset.weather==='sun').listeners.get('click')();assert.equal(app.get('weather-icon').dataset.icon,'sun');assert.match(app.get('weather-text').textContent,/示範/);
+ app.sync({instant:Date.parse('2026-12-15T06:00:00Z'),mode:'preview'});await flush();assert.equal(app.get('weather-icon').dataset.icon,'moon');
+ app.weatherButtons.find(b=>b.dataset.weather==='auto').listeners.get('click')();await flush();assert.equal(app.get('weather-icon').dataset.icon,'moon');assert.doesNotMatch(app.get('weather-text').textContent,/示範/);
 });

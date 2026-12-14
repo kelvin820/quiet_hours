@@ -5,7 +5,7 @@ await import('../dist/two-cities/city-model.js');
 await import('../dist/two-cities/paired-model.js');
 const C=globalThis.CityCatalog,M=globalThis.PairedDay;
 test('Taipei has sixteen scenes and the other cities have eight, covering every minute once',()=>{
- assert.equal(C.taipei.scenes.length,16);assert.equal(C.paris.scenes.length,8);assert.equal(C.sf.scenes.length,8);assert.equal(C.london.scenes.length,8);assert.equal(C.nyc.scenes.length,8);
+ assert.equal(C.taipei.scenes.length,16);assert.equal(C.paris.scenes.length,8);assert.equal(C.sf.scenes.length,8);assert.equal(C.london.scenes.length,8);assert.equal(C.nyc.scenes.length,8);assert.equal(C.kyoto.scenes.length,8);
  for(const city of Object.keys(C)){const D=makeCityDay(city);assert.equal(new Set(D.scenes.map(s=>s.id)).size,D.scenes.length);for(let n=0;n<1440;n++){assert.equal(D.scenes.filter(s=>n>=s.start&&n<s.end).length,1,city+'/'+n);assert.ok(D.indexAt(n)>=0);}}
 });
 test('Taipei home loop wraps all sixteen scenes and held views still allow next',()=>{
@@ -33,4 +33,9 @@ test('New York follows EST and EDT and keeps Taipei on the shared next-day insta
  assert.equal(N.localMinute(new Date('2026-11-01T05:30:00Z')),90);assert.equal(N.localMinute(new Date('2026-11-01T06:30:00Z')),90);
  assert.equal(M.differenceBetween('nyc','taipei',Date.parse('2026-12-14T12:00:00Z')),13);assert.equal(M.differenceBetween('nyc','taipei',Date.parse('2026-07-14T12:00:00Z')),12);
  const instant=M.nextInstant('nyc',Date.parse('2026-12-14T12:00:00Z'),4);assert.equal(instant,Date.parse('2026-12-14T18:00:00Z'));assert.equal(makeCityDay('taipei').localMinute(new Date(instant)),120);
+});
+
+test('Kyoto keeps JST year-round and shares midnight preview with Taipei',()=>{
+ const K=makeCityDay('kyoto');for(const month of ['07','12']){const stamp=Date.parse('2026-'+month+'-14T12:00:00Z');assert.equal(K.localMinute(new Date(stamp)),1260);assert.equal(M.differenceBetween('kyoto','taipei',stamp),-1);}
+ const instant=M.nextInstant('kyoto',Date.parse('2026-12-14T12:00:00Z'),0);assert.equal(new Date(instant).toISOString(),'2026-12-14T17:30:00.000Z');assert.equal(K.localMinute(new Date(instant)),150);assert.equal(M.minute('taipei',instant),90);
 });

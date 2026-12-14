@@ -108,6 +108,9 @@
     setText('scene-count',String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0'));setText('period',scene.period+' · '+D.clock(scene.start)+'–'+(scene.end===1440?'24:00':D.clock(scene.end)));
     setText('scene-title',scene.title);setText('place',scene.place);setText('caption',scene.caption);setText('cat-note',scene.cat);
     setText('clock',D.clock(state.minute));
+    const condition=weatherMode==='auto'?(weatherReading?WeatherNow.describe(weatherReading.code,weatherReading.isDay):null):{icon:weatherMode==='sun'?(scene.light==='night'?'moon':'sun'):weatherMode};
+    const iconName=condition?.icon||'unavailable',iconNode=$('weather-icon');
+    if(iconNode.dataset.icon!==iconName){iconNode.dataset.icon=iconName;iconNode.innerHTML=WeatherNow.icon(iconName);}
     const description=weatherMode!=='auto'?'示範 · '+{sun:scene.light==='night'?'晴夜':'晴天',cloud:'多雲',rain:'下雨'}[weatherMode]:weatherReading?(weatherReading.stale?'舊資料 · ':'目前 · ')+Math.round(weatherReading.temperature)+'° · '+WeatherNow.describe(weatherReading.code,weatherReading.isDay).label:weatherFailed?'天氣暫不可用':'天氣連線中…';
     setText('weather-text',description);
     setAttr($('weather-text'),'title',weatherMode!=='auto'?'手動氣象示範':weatherTitle);
@@ -135,6 +138,7 @@
   $('open-scenes').addEventListener('click',()=>toggleDrawer($('scene-drawer').hidden));$('close-scenes').addEventListener('click',()=>toggleDrawer(false));
   $('scene-options').innerHTML=scenes.map((s,i)=>`<button class="scene-option" data-scene="${i}" aria-current="false"><img src="${assetFor(i)}" alt="${s.place}" loading="lazy"><strong>${String(i+1).padStart(2,'0')} ${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small></button>`).join('');
   document.querySelectorAll('button[data-scene]').forEach(b=>b.addEventListener('click',()=>{if(embedded)window.parent.postMessage({type:'quiet-hours:request',command:'next',index:Number(b.dataset.scene)},'*');else apply(D.select(state,Number(b.dataset.scene)));toggleDrawer(false);}));
+  document.querySelectorAll('button[data-weather]').forEach(b=>{const kind=b.dataset.weather;if(kind!=='auto')b.innerHTML=WeatherNow.icon(kind)+'<span>'+{sun:'晴',cloud:'陰',rain:'雨'}[kind]+'</span>';});
   document.querySelectorAll('button[data-weather]').forEach(b=>b.addEventListener('click',()=>{weatherMode=b.dataset.weather;save();wake();if(weatherMode==='auto'&&globalThis.WeatherNow)refreshWeather();if(!motion){weather={rain:desiredWeather()==='rain'?1:0,cloud:cloudTarget()};if(current)draw(current);}updateUI();}));
   $('retry').addEventListener('click',()=>show(state.index));
   document.addEventListener('keydown',e=>{wake();if(e.key==='Escape'&&document.body.classList.contains('panel-open')){closeSettings();wake();return;}if(e.key==='Escape'&&!$('scene-drawer').hidden){toggleDrawer(false);return;}if(e.target.closest('button,a,input,select'))return;if(e.key==='ArrowRight'){e.preventDefault();next();}if(e.key.toLowerCase()==='h')apply(D.hold(state));if(e.key.toLowerCase()==='f'&&!embedded)fullscreen();});
