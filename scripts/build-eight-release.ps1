@@ -48,7 +48,7 @@ try {
 # The root is the real full-viewport player, not a redirect or a landing page.
 $rootHtml = Get-Content -LiteralPath (Join-Path $distRoot 'two-cities/index.html') -Raw
 $rootHtml = $rootHtml.Replace('href="paired.css"','href="two-cities/paired.css"').Replace('src="paired-model.js"','src="two-cities/paired-model.js"').Replace('src="paired.js"','src="two-cities/paired.js"')
-$rootHtml = $rootHtml.Replace('src="city-catalog.js"','src="two-cities/city-catalog.js"').Replace('data-base="../"','data-base="./"')
+$rootHtml = $rootHtml.Replace('src="city-catalog.js"','src="two-cities/city-catalog.js"').Replace('data-base="../"','data-base="./"').Replace('href="screen-care.css"','href="two-cities/screen-care.css"').Replace('src="screen-care.js"','src="two-cities/screen-care.js"')
 $rootHtml = $rootHtml.Replace('href="../','href="').Replace('src="../','src="')
 [IO.File]::WriteAllText((Join-Path $distRoot 'index.html'), $rootHtml, [Text.UTF8Encoding]::new($false))
 
@@ -65,7 +65,7 @@ foreach ($city in @('paris','taipei')) {
 foreach ($file in @('paris.css','paris.js','portrait-art.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "paris-eight/$file") -Destination (Join-Path $releasePath "paris-eight/$file") }
 New-Item -ItemType Directory -Force -Path (Join-Path $releasePath 'portrait-gallery') | Out-Null
 foreach ($file in @('index.html','gallery.css')) { Copy-Item -LiteralPath (Join-Path $distRoot "portrait-gallery/$file") -Destination (Join-Path $releasePath "portrait-gallery/$file") }
-foreach ($file in @('index.html','paired.css','paired-model.js','paired.js','city-catalog.js','city-model.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
+foreach ($file in @('index.html','paired.css','paired-model.js','paired.js','city-catalog.js','city-model.js','screen-care.js','screen-care.css','weather-now.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
 Copy-Item -LiteralPath (Join-Path $distRoot 'assets/quiet-hours-mark.svg') -Destination (Join-Path $releasePath 'assets/quiet-hours-mark.svg')
 foreach ($folder in @('sf-eight','taipei-sixteen')) {
   New-Item -ItemType Directory -Force -Path (Join-Path $releasePath "$folder/portrait") | Out-Null
