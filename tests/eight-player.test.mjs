@@ -7,7 +7,7 @@ import vm from 'node:vm';
 
 const player=await readFile(new URL('../dist/paris-eight/paris.js',import.meta.url),'utf8');
 const portraitSource=await readFile(new URL('../dist/paris-eight/portrait-art.js',import.meta.url),'utf8');
-const modelPaths={paris:'paris-eight',taipei:'taipei-eight',home:'taipei-sixteen',sf:'sf-eight',london:'london-eight',nyc:'nyc-eight',kyoto:'kyoto-eight',venice:'venice-eight'};
+const modelPaths={paris:'paris-eight',taipei:'taipei-eight',home:'taipei-sixteen',sf:'sf-eight',london:'london-eight',nyc:'nyc-eight',kyoto:'kyoto-eight',venice:'venice-eight',istanbul:'istanbul-eight'};
 const modelSources=Object.fromEntries(await Promise.all(Object.entries(modelPaths).map(async([city,path])=>[city,await readFile(new URL(`../dist/${path}/scene-model.js`,import.meta.url),'utf8')])));
 const catalogSource=await readFile(new URL('../dist/two-cities/city-catalog.js',import.meta.url),'utf8');
 const factorySource=await readFile(new URL('../dist/two-cities/city-model.js',import.meta.url),'utf8');
@@ -91,7 +91,7 @@ test('paired players load native portrait artwork; single-city pages keep landsc
 });
 
 test('new SF player and sixteen-scene Taipei player boot using their own artwork',async()=>{
- for(const [city,count] of [['sf',8],['home',16],['london',8],['nyc',8],['kyoto',8],['venice',8]]){const app=await boot(city);assert.deepEqual(app.errors,[]);assert.equal(app.sceneButtons.length,count);assert.ok(app.imageSources.length>0);assert.ok(app.body.classList.contains('portrait-art'));}
+ for(const [city,count] of [['sf',8],['home',16],['london',8],['nyc',8],['kyoto',8],['venice',8],['istanbul',8]]){const app=await boot(city);assert.deepEqual(app.errors,[]);assert.equal(app.sceneButtons.length,count);assert.ok(app.imageSources.length>0);assert.ok(app.body.classList.contains('portrait-art'));}
 });
 test('standalone Taipei home player visits and wraps all sixteen scenes',async()=>{
  const app=await boot('home',false);app.sceneButtons[0].listeners.get('click')();await flush();
