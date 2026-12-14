@@ -5,7 +5,7 @@ await import('../dist/two-cities/city-model.js');
 await import('../dist/two-cities/paired-model.js');
 const C=globalThis.CityCatalog,M=globalThis.PairedDay;
 test('Taipei has sixteen scenes and the other cities have eight, covering every minute once',()=>{
- assert.equal(C.taipei.scenes.length,16);assert.equal(C.paris.scenes.length,8);assert.equal(C.sf.scenes.length,8);assert.equal(C.london.scenes.length,8);assert.equal(C.nyc.scenes.length,8);assert.equal(C.kyoto.scenes.length,8);assert.equal(C.venice.scenes.length,8);
+ assert.equal(C.taipei.scenes.length,16);assert.equal(C.paris.scenes.length,8);assert.equal(C.sf.scenes.length,8);assert.equal(C.london.scenes.length,8);assert.equal(C.nyc.scenes.length,8);assert.equal(C.kyoto.scenes.length,8);assert.equal(C.venice.scenes.length,8);assert.equal(C.istanbul.scenes.length,8);
  for(const city of Object.keys(C)){const D=makeCityDay(city);assert.equal(new Set(D.scenes.map(s=>s.id)).size,D.scenes.length);for(let n=0;n<1440;n++){assert.equal(D.scenes.filter(s=>n>=s.start&&n<s.end).length,1,city+'/'+n);assert.ok(D.indexAt(n)>=0);}}
 });
 test('Taipei home loop wraps all sixteen scenes and held views still allow next',()=>{
@@ -46,4 +46,11 @@ test('Venice follows CET and CEST and keeps Taipei on the same preview instant',
  assert.equal(V.localMinute(new Date('2026-10-25T00:30:00Z')),150);assert.equal(V.localMinute(new Date('2026-10-25T01:30:00Z')),150);
  assert.equal(M.differenceBetween('venice','taipei',Date.parse('2026-12-14T12:00:00Z')),7);assert.equal(M.differenceBetween('venice','taipei',Date.parse('2026-07-14T12:00:00Z')),6);
  const instant=M.nextInstant('venice',Date.parse('2026-12-14T12:00:00Z'),7);assert.equal(new Date(instant).toISOString(),'2026-12-14T20:30:00.000Z');assert.equal(M.minute('taipei',instant),270);
+});
+
+test('Istanbul stays UTC+3 in winter and summer and synchronizes Taipei across midnight',()=>{
+ const I=makeCityDay('istanbul');for(const month of ['07','12']){const stamp=Date.parse('2026-'+month+'-14T12:00:00Z');assert.equal(I.localMinute(new Date(stamp)),900);assert.equal(M.differenceBetween('istanbul','taipei',stamp),5);}
+ assert.equal(I.localMinute(new Date('2026-03-29T00:59:00Z')),239);assert.equal(I.localMinute(new Date('2026-03-29T01:00:00Z')),240);
+ assert.equal(I.localMinute(new Date('2026-10-25T00:30:00Z')),210);assert.equal(I.localMinute(new Date('2026-10-25T01:30:00Z')),270);
+ const instant=M.nextInstant('istanbul',Date.parse('2026-12-14T12:00:00Z'),7);assert.equal(new Date(instant).toISOString(),'2026-12-14T18:30:00.000Z');assert.equal(M.minute('taipei',instant),150);
 });
