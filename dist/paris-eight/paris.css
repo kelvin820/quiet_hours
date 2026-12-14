@@ -54,3 +54,38 @@
 .weather-buttons button{display:inline-flex;align-items:center;gap:4px}
 .weather-buttons button svg{width:20px;height:20px;flex:0 0 auto;filter:drop-shadow(0 1px 1px #13231b33)}
 @media(max-height:450px){.embedded #weather-icon{width:24px;height:24px}.embedded .weather-reading{gap:5px}}
+
+/* Single-city study: a complete portrait painting inside a full-viewport wash. */
+.scene-ambient{position:absolute;inset:-75px;overflow:hidden;pointer-events:none;background:#26352d}
+.scene-ambient img{width:100%;height:100%;object-fit:cover;filter:blur(clamp(36px,6vw,90px)) saturate(.75) brightness(.78);transform:scale(1.08)}
+.scene-ambient::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#19261e44,transparent 35%,transparent 65%,#19261e44)}
+.portrait-single{--single-inset:max(12px,1.5vmin)}
+.portrait-single .world{width:min(calc(100vw - 2 * var(--single-inset)),calc((100dvh - 2 * var(--single-inset)) * .888888889));height:min(calc(100dvh - 2 * var(--single-inset)),calc((100vw - 2 * var(--single-inset)) * 1.125))}
+.portrait-single .vignette{background:linear-gradient(180deg,#14201d18,transparent 14%,transparent 78%,#101d1966)}
+.portrait-single .chapter,.portrait-single #caption,.portrait-single .next-hint,.portrait-single footer{display:none}
+.portrait-single .scene-story{left:28px;bottom:27px;max-width:calc(100% - 175px);pointer-events:none}
+.portrait-single h1{font-size:18px;letter-spacing:1.5px;margin-bottom:7px}
+.portrait-single #place{font-size:10px;letter-spacing:.8px;margin-bottom:12px}
+.portrait-single #clock{font-size:54px}
+.portrait-single .clock-row{gap:14px}
+.portrait-single .clock-row>div{font-size:10px}
+.portrait-single .controls{display:none;left:auto;right:20px;bottom:80px;width:max-content;max-width:calc(100vw - 40px);justify-content:flex-start;transform:none}
+.portrait-single.panel-open .controls{display:flex;opacity:1}
+.portrait-single .quick-controls{display:flex;position:absolute;right:25px;bottom:30px;z-index:12;gap:6px;transition:opacity .6s}
+.portrait-single.idle .quick-controls{opacity:0;pointer-events:none}
+.portrait-single .quick-controls:focus-within,.portrait-single.panel-open .quick-controls{opacity:1;pointer-events:auto}
+.portrait-single #scene-drawer{right:20px;bottom:85px;max-height:calc(100dvh - 165px)}
+@media(min-aspect-ratio:1/1){.portrait-single .scene-story{max-width:max(170px,calc((100vw - 86.222222dvh)/2 - 52px))}}
+@media(max-width:700px){
+ .portrait-single .scene-story{left:24px;bottom:24px;max-width:calc(100vw - 48px)}
+ .portrait-single h1{font-size:14px;letter-spacing:1px;line-height:1.5;margin-bottom:8px}
+ .portrait-single #place{display:none}
+ .portrait-single #clock{font-size:36px}
+ .portrait-single .clock-row{flex-direction:column;align-items:flex-start;gap:4px}
+ .portrait-single .clock-row>div{font-size:9px;gap:3px}
+ .portrait-single #weather-icon{width:24px;height:24px}
+ .portrait-single .quick-controls{right:22px;bottom:26px}
+ .portrait-single .controls{left:20px;right:20px;width:auto;max-width:none;bottom:80px}
+ .portrait-single #scene-drawer{left:20px;right:20px;bottom:80px;max-height:calc(100dvh - 160px)}
+}
+@media(max-height:500px) and (min-width:701px){.portrait-single h1{font-size:14px}.portrait-single #place{font-size:8px;margin-bottom:6px}.portrait-single #clock{font-size:38px}.portrait-single .scene-story{bottom:20px}.portrait-single .clock-row{gap:9px}.portrait-single .clock-row>div{font-size:8px}}
