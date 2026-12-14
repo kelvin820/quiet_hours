@@ -1,6 +1,6 @@
 /* Current model weather from Open-Meteo; city coordinates, no geolocation. */
 globalThis.WeatherNow=(()=>{
- const points={paris:[48.8566,2.3522],taipei:[25.033,121.5654],sf:[37.7749,-122.4194],london:[51.5074,-.1278],nyc:[40.7128,-74.0060],kyoto:[35.02107,135.75385]},TTL=900000,MAX_AGE=21600000,inflight=new Map();
+ const points={paris:[48.8566,2.3522],taipei:[25.033,121.5654],sf:[37.7749,-122.4194],london:[51.5074,-.1278],nyc:[40.7128,-74.0060],kyoto:[35.02107,135.75385],venice:[45.43713,12.33265]},TTL=900000,MAX_AGE=21600000,inflight=new Map();
  const rainy=new Set([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]),snowy=new Set([71,73,75,77,85,86]);
  // A small local SVG family: rounded silhouettes, warm light and soft blue rain.
  const sun='<circle cx="24" cy="24" r="8" fill="#f7cc76"/><path d="M24 9v-4m0 38v-4M9 24H5m38 0h-4M13.4 13.4l-2.8-2.8m26.8 26.8-2.8-2.8m0-21.2 2.8-2.8M10.6 37.4l2.8-2.8" stroke="#f7cc76"/>';
