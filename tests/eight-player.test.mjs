@@ -81,11 +81,11 @@ test('only the paired parent can fade and restore embedded controls',async()=>{
   app.sync({type:'quiet-hours:ui',idle:true});assert.ok(app.body.classList.contains('parent-idle'));
   app.sync({type:'quiet-hours:ui',idle:false});assert.equal(app.body.classList.contains('parent-idle'),false);
 });
-test('paired players load native portrait artwork; single-city pages keep landscape artwork',async()=>{
+test('paired and standalone players share the approved native portrait artwork',async()=>{
  for(const city of ['paris','taipei']){
   const paired=await boot(city),single=await boot(city,false);
   assert.ok(paired.imageSources.length>0);assert.ok(paired.imageSources.every(s=>s.startsWith('portrait/')));
-  assert.ok(single.imageSources.every(s=>!s.includes('portrait/')));
+  assert.ok(single.imageSources.every(s=>s.startsWith('portrait/')));assert.equal(single.body.classList.contains('portrait-single'),true);
   assert.equal(paired.body.classList.contains('portrait-art'),true);
  }
 });
