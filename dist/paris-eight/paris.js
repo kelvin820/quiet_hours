@@ -6,7 +6,7 @@
   document.body.classList.toggle('embedded',embedded);
   const storageKey='quiet-hours.'+cityId+'-eight.v2'+(embedded?'.paired':'');
   let published='',lastActivity=0;
-  const portrait=embedded||D.nativePortrait===true;
+  const portrait=true; // Use the approved native 8:9 paintings in both layouts.
   const assetExtension='.jpg',assetPath=portrait?'portrait/':'';
   const assetFor=index=>scenes[index].asset||assetPath+scenes[index].id+assetExtension;
   document.body.classList.toggle('portrait-art',portrait);
@@ -49,6 +49,10 @@
     const art=image.cloneNode();art.alt=scene.place+'，'+scene.cat;art.draggable=false;
     const shade=document.createElement('div');shade.className='atmosphere';shade.setAttribute('aria-hidden','true');
     const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
+    if(!embedded){
+      const ambient=document.createElement('div');ambient.className='scene-ambient';ambient.setAttribute('aria-hidden','true');
+      const backdrop=image.cloneNode();backdrop.alt='';backdrop.draggable=false;ambient.append(backdrop);node.append(ambient);
+    }
     world.append(art,shade,canvas);node.append(world);$('scenery').append(node);
     const view={node,world,shade,canvas,ctx:canvas.getContext('2d'),index,scene,w:0,h:0};resizeView(view);return view;
   }
