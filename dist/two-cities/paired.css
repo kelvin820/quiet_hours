@@ -9,3 +9,7 @@
 
 #about{background:rgba(27,43,34,.48);max-height:calc(100dvh - 40px);overflow:auto;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 #about a{color:inherit}.care-options{border:1px solid #fff4d629;border-radius:10px;padding:12px;margin:17px 0}.care-options legend{font-size:10px;letter-spacing:1px;padding:0 5px}.care-options label{display:flex;align-items:flex-start;gap:7px;font-size:10px;line-height:1.8;margin:5px 0}.care-options input{margin:4px 0 0;accent-color:#d4dbbe}.care-options small{display:block;font-size:9px;line-height:1.7;opacity:.76;margin-top:9px}
+
+.care-options small:empty{display:none}.care-options input[type=range]{flex:1;min-width:0;margin:3px 0 0 6px}
+#daily-offer{position:absolute;z-index:35;left:50%;top:calc(50% + 40px);transform:translateX(-50%);width:min(340px,calc(100vw - 32px));padding:18px 20px;border:1px solid #fff3d62b;border-radius:17px;background:rgba(27,43,34,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 50px #0e221c55;text-align:center}
+#daily-offer p{margin:0 0 14px;font-size:14px;line-height:1.7;letter-spacing:.5px}#daily-offer div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#daily-offer button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff3d640;font-size:13px}#offer-daily{background:#e7e3d0;color:#2d4234}

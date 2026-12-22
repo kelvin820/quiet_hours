@@ -10,6 +10,7 @@ const portraitSource=await readFile(new URL('../dist/paris-eight/portrait-art.js
 const modelPaths={paris:'paris-eight',taipei:'taipei-eight',home:'taipei-sixteen',sf:'sf-eight',london:'london-eight',nyc:'nyc-eight',kyoto:'kyoto-eight',venice:'venice-eight',istanbul:'istanbul-eight',sydney:'sydney-eight',shanghai:'shanghai-eight'};
 const modelSources=Object.fromEntries(await Promise.all(Object.entries(modelPaths).map(async([city,path])=>[city,await readFile(new URL(`../dist/${path}/scene-model.js`,import.meta.url),'utf8')])));
 const catalogSource=await readFile(new URL('../dist/two-cities/city-catalog.js',import.meta.url),'utf8');
+const planSource=await readFile(new URL('../dist/two-cities/day-plan.js',import.meta.url),'utf8');
 const factorySource=await readFile(new URL('../dist/two-cities/city-model.js',import.meta.url),'utf8');
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 const weatherSource=await readFile(new URL('../dist/two-cities/weather-now.js',import.meta.url),'utf8');
@@ -37,8 +38,8 @@ async function boot(city,embedded=true,options={}){
   class Image {constructor(){this.handlers={};}addEventListener(type,fn){this.handlers[type]=fn;}set onload(fn){this.handlers.load=fn;}set onerror(fn){this.handlers.error=fn;}set src(value){this.source=value;imageSources.push(value);queueMicrotask(()=>this.handlers.load?.());}decode(){return Promise.resolve();}cloneNode(){return element();}}
   const fetcher=options.fetcher||(async()=>({ok:!options.weatherError,status:503,json:async()=>({current:{time:Math.floor(Date.now()/1000),temperature_2m:18.5,weather_code:options.weatherCode??3,cloud_cover:80,is_day:options.isDay===false?0:1}})}));
   const context=vm.createContext({window,document,Image,Intl,Date,URLSearchParams,AbortController,fetch:fetcher,queueMicrotask,innerWidth:640,devicePixelRatio:1,
-    location:{search:embedded?'?embed=1':''},localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),requestAnimationFrame(){},setTimeout(fn,ms){timers.set(++timerId,{fn,due:clock+ms});return timerId;},clearTimeout:id=>timers.delete(id),console:{error:error=>errors.push(error)}});
-  vm.runInContext(catalogSource,context);vm.runInContext(factorySource,context);vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(weatherSource,context);vm.runInContext(careSource,context);vm.runInContext(player,context);await flush();
+    location:{search:embedded?'?embed=1'+(options.daily?'&daily=1':''):''},localStorage:{getItem:k=>options.store?.get(k)??null,setItem:(k,v)=>options.store?.set(k,v)},matchMedia:()=>({matches:false,addEventListener(){}}),requestAnimationFrame(){},setTimeout(fn,ms){timers.set(++timerId,{fn,due:clock+ms});return timerId;},clearTimeout:id=>timers.delete(id),console:{error:error=>errors.push(error)}});
+  vm.runInContext(catalogSource,context);if(options.plan)vm.runInContext(planSource,context);vm.runInContext(factorySource,context);vm.runInContext(modelSources[city],context);vm.runInContext(portraitSource,context);vm.runInContext(weatherSource,context);vm.runInContext(careSource,context);vm.runInContext(player,context);await flush();
   return {get,elapse(ms){const end=clock+ms;for(;;){const next=[...timers.entries()].filter(([,t])=>t.due<=end).sort((a,b)=>a[1].due-b[1].due)[0];if(!next)break;clock=next[1].due;timers.delete(next[0]);next[1].fn();}clock=end;},body:document.body,errors,messages,imageSources,weatherButtons,sceneButtons,
     click:id=>get(id).listeners.get('click')(),
     sync:(message,source=parent)=>windowEvents.get('message')({source,data:{type:'quiet-hours:sync',...message}})};
@@ -119,4 +120,26 @@ test('automatic icons follow observed day/night while manual sun follows the pre
  app.weatherButtons.find(b=>b.dataset.weather==='sun').listeners.get('click')();assert.equal(app.get('weather-icon').dataset.icon,'sun');assert.match(app.get('weather-text').textContent,/示範/);
  app.sync({instant:Date.parse('2026-12-15T06:00:00Z'),mode:'preview'});await flush();assert.equal(app.get('weather-icon').dataset.icon,'moon');
  app.weatherButtons.find(b=>b.dataset.weather==='auto').listeners.get('click')();await flush();assert.equal(app.get('weather-icon').dataset.icon,'moon');assert.doesNotMatch(app.get('weather-text').textContent,/示範/);
+});
+
+test('with real daylight the embedded player follows the parent plan in every city',async()=>{
+ for(const [model,path] of [['london','london'],['paris','paris'],['home','taipei']]){const app=await boot(model,true,{plan:true});
+  await import('../dist/two-cities/city-catalog.js');await import('../dist/two-cities/day-plan.js');
+  for(const iso of ['2026-12-22T15:50:00Z','2026-06-21T20:20:00Z','2026-12-23T01:10:00Z']){const instant=Date.parse(iso);app.sync({instant,mode:'preview'});await flush();const plan=DayPlan.at(path,instant);assert.equal(app.get('experience').dataset.scene,CityCatalog[path].scenes[plan.index].id,path+' '+iso);
+   app.click('quick-next');const order=DayPlan.segments(path,instant),want=order[(order.findIndex(s=>s.index===plan.index)+1)%order.length].index;assert.equal(app.messages.filter(m=>m.command==='next').at(-1).index,want);}
+  assert.deepEqual(app.errors,[]);}
+});
+test('standalone daylight pages still visit all sixteen Taipei scenes',async()=>{
+ const app=await boot('home',false,{plan:true});const seen=new Set();for(let i=0;i<16;i++){app.click('next');await flush();seen.add(app.get('experience').dataset.scene);}assert.equal(seen.size,16);
+ app.elapse(60001);assert.equal(app.get('experience').dataset.mode,'live');assert.deepEqual(app.errors,[]);
+});
+test('a held scene survives reload in a pinned window, resets with return-live, and is not kept in the daily window',async()=>{
+ const store=new Map(),first=await boot('sf',true,{store});first.sync({instant:Date.parse('2026-12-13T18:00:00Z'),mode:'live'});await flush();const scene=first.get('experience').dataset.scene;first.click('quick-hold');
+ const second=await boot('sf',true,{store});second.sync({instant:Date.parse('2026-12-13T08:30:00Z'),mode:'live'});await flush();assert.equal(second.get('experience').dataset.scene,scene);assert.equal(second.get('experience').dataset.held,'true');
+ const today=await boot('sf',true,{store,daily:true});assert.equal(today.get('experience').dataset.held,'false');
+ second.sync({instant:Date.parse('2026-12-13T08:30:00Z'),mode:'live',resetHold:true});await flush();const third=await boot('sf',true,{store});assert.equal(third.get('experience').dataset.held,'false');
+ const legacy=new Map([['quiet-hours.sf-eight.v2.paired',JSON.stringify({held:true,index:2,weatherMode:'auto'})]]);assert.equal((await boot('sf',true,{store:legacy})).get('experience').dataset.held,'false');
+});
+test('snow and fog have their own effects',async()=>{
+ for(const [code,effect] of [[75,'snow'],[45,'fog']]){const app=await boot('nyc',true,{weatherCode:code});assert.equal(app.get('experience').dataset.weather,effect);assert.deepEqual(app.errors,[]);}
 });
