@@ -29,6 +29,9 @@
   const weatherTimeFormat=new Intl.DateTimeFormat('zh-TW',{timeZone:D.timeZone||'Europe/Paris',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
   let weather={rain:0,cloud:0,snow:0,fog:0},loading=true;
   const images=new Map();
+  // On the home page each window labels itself, so the city, date, clock and weather stay together.
+  const windowCity=document.createElement('b'),windowDate=document.createElement('span'),dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone:D.timeZone||'Europe/Paris',month:'long',day:'numeric',weekday:'short'});
+  if(embedded){const line=document.createElement('div');line.className='window-line';line.setAttribute?.('aria-hidden','true');windowCity.textContent=cityName;line.append(windowCity,windowDate);$('mode-text').before?.(line);}
   const setText=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
   const setAttr=(node,name,value)=>{value=String(value);if(node.getAttribute(name)!==value)node.setAttribute(name,value);};
   try { const saved=JSON.parse(localStorage.getItem(storageKey));if((!embedded||(!daily&&saved?.keep===1))&&saved?.held&&Number.isInteger(saved.index)&&scenes[saved.index])state={...state,held:true,index:saved.index};if(['auto','sun','cloud','rain'].includes(saved?.weatherMode))weatherMode=saved.weatherMode; }catch{}
@@ -71,6 +74,17 @@
     const shiftX=portrait?(0.5-(view.scene.portraitFocusX??.5))*Math.max(0,view.w-$('experience').clientWidth):0;view.world.style.setProperty('--portrait-shift-x',shiftX+'px');
     const dpr=Math.min(devicePixelRatio||1,1.5);view.canvas.width=Math.round(view.w*dpr);view.canvas.height=Math.round(view.h*dpr);view.ctx.setTransform(dpr,0,0,dpr,0,0);view.haze=null;
   }
+  // Read the painting behind the label: dark ink on bright skies, cream on dark ones,
+  // with only as much soft veil as the text needs.
+  function label(view){
+    let found={ink:false,veil:.5};
+    try{
+      const box=$('clock').closest('.scene-story').getBoundingClientRect(),art=view.world.getBoundingClientRect(),image=view.node.querySelector('img'),sample=document.createElement('canvas'),ctx=sample.getContext('2d',{willReadFrequently:true});sample.width=60;sample.height=20;
+      const kx=image.naturalWidth/art.width,ky=image.naturalHeight/art.height;ctx.drawImage(image,(box.left-art.left)*kx,(box.top-art.top)*ky,Math.max(260,box.width)*kx,Math.max(56,box.height)*ky,0,0,60,20);
+      found=WindowLabel.choose(ctx.getImageData(0,0,60,20).data);
+    }catch{}
+    $('experience').classList?.toggle('ink',found.ink);$('experience').style?.setProperty('--veil',found.veil.toFixed(2));
+  }
   // Fog is painted once per size. Window glass keeps crisp frame edges; open air is feathered.
   function haze(view){
     if(view.haze)return view.haze;
@@ -89,7 +103,7 @@
       if(old){old.node.remove();old=null;}
       const incoming=makeView(index,image);old=current;current=incoming;
       // Ensure the new image is fully decoded and painted before fading.
-      incoming.node.getBoundingClientRect();incoming.node.classList.add('visible');if(old)old.node.classList.remove('visible');
+      incoming.node.getBoundingClientRect();incoming.node.classList.add('visible');if(embedded)label(incoming);if(old)old.node.classList.remove('visible');
       if(old){const outgoing=old;setTimeout(()=>{outgoing.node.remove();if(old===outgoing)old=null;},reduced.matches?0:1800);}
       loading=false;$('loading').hidden=true;updateUI();draw(current);if(old)draw(old);
       loadImage(nextIndex(index)).catch(()=>{});
@@ -142,7 +156,8 @@
     const condition=weatherMode==='auto'?(weatherReading?WeatherNow.describe(weatherReading.code,weatherReading.isDay):null):{icon:weatherMode==='sun'?(scene.light==='night'?'moon':'sun'):weatherMode};
     const iconName=condition?.icon||'unavailable',iconNode=$('weather-icon');
     if(iconNode.dataset.icon!==iconName){iconNode.dataset.icon=iconName;iconNode.innerHTML=WeatherNow.icon(iconName);}
-    const description=weatherMode!=='auto'?'示範 · '+{sun:scene.light==='night'?'晴夜':'晴天',cloud:'多雲',rain:'下雨'}[weatherMode]:weatherReading?(weatherReading.stale?'舊資料 · ':'目前 · ')+Math.round(weatherReading.temperature)+'° · '+WeatherNow.describe(weatherReading.code,weatherReading.isDay).label:weatherFailed?'天氣暫不可用':'天氣連線中…';
+    if(embedded){const line=dateFormat.format(new Date(sharedInstant))+(daily?' · 今天的窗':'')+(state.held?' · 固定風景':'');if(windowDate.textContent!==line)windowDate.textContent=line;}
+    const description=weatherMode!=='auto'?'示範 · '+{sun:scene.light==='night'?'晴夜':'晴天',cloud:'多雲',rain:'下雨'}[weatherMode]:weatherReading?(weatherReading.stale?'舊資料 · ':embedded?'':'目前 · ')+Math.round(weatherReading.temperature)+'° · '+WeatherNow.describe(weatherReading.code,weatherReading.isDay).label:weatherFailed?'天氣暫不可用':'天氣連線中…';
     setText('weather-text',description);
     setAttr($('weather-text'),'title',weatherMode!=='auto'?'手動氣象示範':weatherTitle);
     const mode=embedded?(state.mode==='pairedLive'?'同一時刻 · '+cityName+'此刻':state.mode==='pairedTour'?'同一時刻 · 兩地漫遊':'同一時刻 · 場景預覽'):(state.mode==='live'?cityName+'此刻':state.mode==='tour'?'兩分鐘一天漫遊':'時段預覽');setText('mode-text',mode+(state.held?' · 固定風景，時間照走':''));
@@ -153,7 +168,7 @@
     document.querySelectorAll('button[data-weather]').forEach(b=>setAttr(b,'aria-pressed',b.dataset.weather===weatherMode));
     document.querySelectorAll('button[data-scene]').forEach(b=>setAttr(b,'aria-current',Number(b.dataset.scene)===index));
     $('experience').dataset.scene=scene.id;$('experience').dataset.mode=state.mode;$('experience').dataset.held=String(state.held);$('experience').dataset.weather=desiredWeather();
-    if(embedded){const signature=[index,state.held].join(':');if(signature!==published){published=signature;window.parent.postMessage({type:'quiet-hours:status',city:cityId,index,held:state.held},'*');}}
+    if(embedded){const w=weatherReading&&!weatherReading.stale?{t:Math.round(weatherReading.temperature),code:weatherReading.code,day:weatherReading.isDay}:null,signature=[index,state.held,w?.t,w?.code,w?.day].join(':');if(current&&signature!==published){published=signature;window.parent.postMessage({type:'quiet-hours:status',city:cityId,index,held:state.held,weather:w},'*');}}
   }
   function apply(nextState){state=nextState.mode==='preview'?nextState:fit(nextState);save();wake();if(requestedIndex!==state.index)show(state.index);updateUI();}
   function next(){if(embedded){window.parent.postMessage({type:'quiet-hours:request',command:'next',index:nextIndex(state.index)},'*');wake();}else apply(choose(nextIndex(state.index)));}
@@ -165,7 +180,7 @@
   function wake(){armSettings();armReturn();document.body.classList.remove('idle');document.body.classList.remove('parent-idle');if(embedded&&Date.now()-lastActivity>800){lastActivity=Date.now();window.parent.postMessage({type:'quiet-hours:activity'},'*');}clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if($('scene-drawer').hidden&&!document.querySelector('button:focus-visible'))document.body.classList.add('idle');},8000);}
   async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else setText('footnote','目前已填滿頁面 · 氣象為示範');}catch{setText('footnote','已使用頁面滿版 · 瀏覽器未允許隱藏工具列');}}
   $('quick-next').addEventListener('click',next);$('quick-hold').addEventListener('click',()=>apply(D.hold(state)));
-  $('scene-settings').addEventListener('click',()=>{const open=document.body.classList.toggle('panel-open');setAttr($('scene-settings'),'aria-expanded',open);wake();});
+  const togglePanel=()=>{const open=document.body.classList.toggle('panel-open');setAttr($('scene-settings'),'aria-expanded',open);wake();};$('scene-settings').addEventListener('click',togglePanel);
   $('next').addEventListener('click',next);$('hold').addEventListener('click',()=>apply(D.hold(state)));$('tour').addEventListener('click',()=>apply(D.tour(state)));$('live').addEventListener('click',()=>apply(D.live(minuteAt())));
   $('fullscreen').addEventListener('click',fullscreen);$('motion').addEventListener('click',()=>{motion=!motion;wake();updateUI();});
   $('open-scenes').addEventListener('click',()=>toggleDrawer($('scene-drawer').hidden));$('close-scenes').addEventListener('click',()=>toggleDrawer(false));
@@ -178,7 +193,7 @@
   document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'↙':'⛶';$('fullscreen').setAttribute('aria-label',document.fullscreenElement?'退出瀏覽器全螢幕':'進入瀏覽器全螢幕');});
   document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('pointerdown',wake,{passive:true});document.addEventListener('focusin',wake);
   window.addEventListener('online',()=>{if(globalThis.WeatherNow)refreshWeather();});
-  document.addEventListener('visibilitychange',()=>{previousStamp=0;if(!document.hidden&&globalThis.WeatherNow)refreshWeather();});window.addEventListener('resize',()=>{if(current)resizeView(current);if(old)resizeView(old);if(current)draw(current);});
+  document.addEventListener('visibilitychange',()=>{previousStamp=0;if(!document.hidden&&globalThis.WeatherNow)refreshWeather();});window.addEventListener('resize',()=>{if(current)resizeView(current);if(old)resizeView(old);if(current)draw(current);if(current&&embedded)label(current);});
   reduced.addEventListener('change',e=>{if(e.matches){motion=false;updateUI();}});
   function frame(stamp){
     requestAnimationFrame(frame);if(document.hidden){previousStamp=0;return;}if(!previousStamp)previousStamp=stamp;
@@ -190,6 +205,7 @@
   if(embedded)window.addEventListener('message',event=>{
     if(event.source!==window.parent)return;const message=event.data;
     if(message?.type==='quiet-hours:ui'&&typeof message.idle==='boolean'){document.body.classList.toggle('parent-idle',message.idle);return;}
+    if(message?.type==='quiet-hours:command'){if(message.command==='next')next();else if(message.command==='hold')apply(D.hold(state));else if(message.command==='panel')togglePanel();return;}
     if(message?.type==='quiet-hours:care'){ScreenCare.apply(message.state);return;}
     if(message?.type!=='quiet-hours:sync'||!Number.isFinite(message.instant)||Math.abs(message.instant)>8.64e15||!['live','tour','preview'].includes(message.mode))return;
     sharedInstant=message.instant;const minute=minuteAt(new Date(message.instant)),chosen=Number.isInteger(message.selectIndex)&&scenes[message.selectIndex]?message.selectIndex:null;

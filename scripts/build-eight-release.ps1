@@ -92,6 +92,29 @@ try {
       } finally { $picture.Dispose() }
     }
   }
+  # One sheet of the 88 cats, loaded only when the album is opened.
+  $faces = @(& node (Join-Path $PSScriptRoot 'cat-faces.mjs'))
+  if ($LASTEXITCODE -ne 0 -or $faces.Count -ne 88) { throw "Expected 88 cats, found $($faces.Count)." }
+  $tile = 144
+  $sheet = [System.Drawing.Bitmap]::new($tile * 11, $tile * 8)
+  $canvas = [System.Drawing.Graphics]::FromImage($sheet)
+  try {
+    $canvas.InterpolationMode = 'HighQualityBicubic'
+    $canvas.PixelOffsetMode = 'HighQuality'
+    for ($i = 0; $i -lt $faces.Count; $i++) {
+      $part = $faces[$i].Split('|')
+      $box = $part[1..4] | ForEach-Object { [double]::Parse($_, [Globalization.CultureInfo]::InvariantCulture) }
+      $picture = [System.Drawing.Image]::FromFile((Join-Path $distRoot $part[0]))
+      try {
+        $side = [Math]::Min($picture.Width, 1.12 * [Math]::Max(($box[2] - $box[0]) * $picture.Width, ($box[3] - $box[1]) * $picture.Height))
+        $left = [Math]::Max(0, [Math]::Min($picture.Width - $side, ($box[0] + $box[2]) / 2 * $picture.Width - $side / 2))
+        $top = [Math]::Max(0, [Math]::Min($picture.Height - $side, ($box[1] + $box[3]) / 2 * $picture.Height - $side / 2))
+        $target = [System.Drawing.Rectangle]::new(($i % 11) * $tile, [Math]::Floor($i / 11) * $tile, $tile, $tile)
+        $canvas.DrawImage($picture, $target, [single]$left, [single]$top, [single]$side, [single]$side, [System.Drawing.GraphicsUnit]::Pixel)
+      } finally { $picture.Dispose() }
+    }
+    $sheet.Save((Join-Path $distRoot 'assets/cats.jpg'), $encoder, $settings)
+  } finally { $canvas.Dispose(); $sheet.Dispose() }
 } finally { $settings.Dispose() }
 
 # The root is the real full-viewport player, not a redirect or a landing page.
@@ -113,9 +136,9 @@ foreach ($city in @('paris','taipei')) {
 foreach ($file in @('paris.css','paris.js','portrait-art.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "paris-eight/$file") -Destination (Join-Path $releasePath "paris-eight/$file") }
 New-Item -ItemType Directory -Force -Path (Join-Path $releasePath 'portrait-gallery') | Out-Null
 foreach ($file in @('index.html','gallery.css')) { Copy-Item -LiteralPath (Join-Path $distRoot "portrait-gallery/$file") -Destination (Join-Path $releasePath "portrait-gallery/$file") }
-foreach ($file in @('index.html','paired.css','paired-model.js','paired.js','city-catalog.js','city-model.js','day-plan.js','ambience.js','visit.js','screen-care.js','screen-care.css','weather-now.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
+foreach ($file in @('index.html','paired.css','paired-model.js','paired.js','city-catalog.js','city-model.js','day-plan.js','window-label.js','album.js','postcard.js','ambience.js','visit.js','screen-care.js','screen-care.css','weather-now.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "two-cities/$file") -Destination (Join-Path $releasePath "two-cities/$file") }
 New-Item -ItemType Directory -Force -Path (Join-Path $releasePath 'assets/music') | Out-Null
-foreach ($file in @('manifest.webmanifest','assets/quiet-hours-mark.svg','assets/share-card.jpg','assets/icon-180.png','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png','assets/music/paris-afternoon-seine.mp3','assets/music/taipei-riverside-dusk.mp3')) { Copy-Item -LiteralPath (Join-Path $distRoot $file) -Destination (Join-Path $releasePath $file) }
+foreach ($file in @('manifest.webmanifest','assets/quiet-hours-mark.svg','assets/share-card.jpg','assets/cats.jpg','assets/icon-180.png','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png','assets/music/paris-afternoon-seine.mp3','assets/music/taipei-riverside-dusk.mp3')) { Copy-Item -LiteralPath (Join-Path $distRoot $file) -Destination (Join-Path $releasePath $file) }
 foreach ($folder in @('sf-eight','taipei-sixteen','london-eight','nyc-eight','kyoto-eight','venice-eight','istanbul-eight','sydney-eight','shanghai-eight')) {
   New-Item -ItemType Directory -Force -Path (Join-Path $releasePath "$folder/portrait") | Out-Null
   foreach ($file in @('index.html','scene-model.js')) { Copy-Item -LiteralPath (Join-Path $distRoot "$folder/$file") -Destination (Join-Path $releasePath "$folder/$file") }
