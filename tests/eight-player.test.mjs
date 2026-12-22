@@ -106,7 +106,7 @@ test('settings auto-close after eight idle seconds and interactions restart the 
  app.elapse(6001);assert.equal(app.body.classList.contains('panel-open'),false);assert.equal(app.get('scene-settings').getAttribute('aria-expanded'),'false');
 });
 test('actual weather updates labels and manual mode remains an explicit simulation',async()=>{
- const app=await boot('sf',true,{weatherCode:61});assert.match(app.get('weather-text').textContent,/目前.*19°.*下雨/);assert.equal(app.get('experience').dataset.weather,'rain');assert.equal(app.get('weather-icon').dataset.icon,'rain');
+ const app=await boot('sf',true,{weatherCode:61});assert.match(app.get('weather-text').textContent,/^19°.*下雨/);assert.equal(app.get('experience').dataset.weather,'rain');assert.equal(app.get('weather-icon').dataset.icon,'rain');
  app.weatherButtons.find(b=>b.dataset.weather==='sun').listeners.get('click')();assert.match(app.get('weather-text').textContent,/示範/);assert.equal(app.get('experience').dataset.weather,'sun');
 });
 test('unavailable weather is labelled and does not invent automatic rain',async()=>{

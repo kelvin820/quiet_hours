@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-const sources=await Promise.all(['city-catalog.js','day-plan.js','paired-model.js','ambience.js','visit.js','paired.js'].map(f=>readFile(new URL('../dist/two-cities/'+f,import.meta.url),'utf8')));
+const sources=await Promise.all(['city-catalog.js','day-plan.js','paired-model.js','weather-now.js','album.js','postcard.js','ambience.js','visit.js','paired.js'].map(f=>readFile(new URL('../dist/two-cities/'+f,import.meta.url),'utf8')));
 function boot({search='',stored={},zone='Asia/Taipei',date='2026-12-22T21:36:00+08:00'}={}){
   const store=new Map(Object.entries(stored).map(([k,v])=>[k,JSON.stringify(v)]));let now=Date.parse(date);const frames=[];
   class Clock extends Date{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}}
   const zoned={DateTimeFormat:function(...a){return a.length?new Intl.DateTimeFormat(...a):{resolvedOptions:()=>({timeZone:zone})};}};
   const nodes=new Map(),events=new Map(),timers=new Map(),sent={left:[],right:[]};let timer=0,url='https://quiet-hours.vercel.app/'+search;
-  function get(id){if(!nodes.has(id)){const classes=new Set(),attrs=new Map(),listeners=new Map();nodes.set(id,{id,dataset:{base:'../'},value:'',textContent:'',hidden:id==='about'||id==='daily-offer',checked:false,disabled:false,listeners,addEventListener:(k,v)=>listeners.set(k,v),focus(){},getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>attrs.set(k,String(v)),classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c){if(classes.has(c)){classes.delete(c);return false;}classes.add(c);return true;}}});}return nodes.get(id);}
+  function get(id){if(!nodes.has(id)){const classes=new Set(),attrs=new Map(),listeners=new Map();nodes.set(id,{id,dataset:{base:'../'},value:'',textContent:'',hidden:['about','daily-offer','postcards','card-notice'].includes(id),checked:false,disabled:false,listeners,addEventListener:(k,v)=>listeners.set(k,v),focus(){},getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>attrs.set(k,String(v)),classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c){if(classes.has(c)){classes.delete(c);return false;}classes.add(c);return true;}}});}return nodes.get(id);}
   for(const city of ['left','right'])get(city).contentWindow={postMessage:m=>sent[city].push(m)};
   const document={getElementById:get,body:get('body'),documentElement:get('html'),querySelector:()=>null,addEventListener:(k,v)=>events.set(k,v)};
   const windowEvents=new Map(),window={addEventListener:(k,v)=>windowEvents.set(k,v)};
@@ -34,7 +34,7 @@ test('idle parent fades both players; child activity restores controls; swap kee
 
 test('global settings close automatically and report their collapsed state',()=>{
  const app=boot();app.click('about-button');assert.equal(app.get('about').hidden,false);
- const timeout=Array.from(app.timers.values()).find(t=>t.ms===8000);assert.ok(timeout);timeout.fn();assert.equal(app.get('about').hidden,true);assert.equal(app.get('about-button').getAttribute('aria-expanded'),'false');
+ const timeout=Array.from(app.timers.values()).find(t=>t.ms===20000);assert.ok(timeout);timeout.fn();assert.equal(app.get('about').hidden,true);assert.equal(app.get('about-button').getAttribute('aria-expanded'),'false');
 });
 
 const PREF='quiet-hours.pair.v3',V2='quiet-hours.pair.v2',city=(app,slot)=>/\/([a-z]+)-(?:eight|sixteen)\//.exec(app.get(slot).src)[1];
@@ -80,4 +80,21 @@ test('a shared link shows its pair without overwriting a saved choice',()=>{
 });
 test('damaged saved choices fall back to the daily window',()=>{
  for(const bad of [{mode:'pinned',left:'mars',right:'taipei'},{mode:'daily',host:'mars'},[],7,{mode:'pinned',left:'paris',right:'paris'}]){const app=boot({stored:{[PREF]:bad}});assert.equal(app.get('left-city').value,'daily');assert.equal(city(app,'right'),'taipei');}
+});
+test('the panel commands the window shown on that side, also after swapping',()=>{
+ const app=boot(),last=slot=>app.sent[slot].filter(m=>m.type==='quiet-hours:command').at(-1)?.command;app.click('left-hold');assert.equal(last('left'),'hold');assert.equal(last('right'),undefined);
+ app.click('swap');app.click('left-next');assert.equal(last('right'),'next');app.click('about-button');app.click('right-scenes');assert.equal(last('left'),'panel');assert.equal(app.get('about').hidden,true);
+});
+test('dragging the time previews both windows and offers the way back',()=>{
+ const app=boot();assert.equal(app.get('live').hidden,true);app.get('scrub').value='360';app.get('scrub').listeners.get('input')();
+ const last=slot=>app.sent[slot].filter(m=>m.type==='quiet-hours:sync').at(-1);assert.equal(last('left').mode,'preview');assert.equal(last('left').instant,last('right').instant);assert.equal(new Date(last('left').instant).getHours(),6);assert.equal(app.get('live').hidden,false);assert.equal(app.get('scrub-time').textContent,'06:00');
+ app.click('live');assert.equal(app.get('live').hidden,true);assert.equal(app.get('scrub-time').textContent,'此刻');
+});
+test('looking at now collects one card and the cats; previews and held scenes collect no cats',()=>{
+ const app=boot(),album=()=>app.saved('quiet-hours.album.v1');let stamp=1;const look=s=>{for(let i=0;i<s*8;i++)app.frame(stamp+=125);};
+ const status=(slot,index,held=false)=>app.message(slot,{type:'quiet-hours:status',city:city(app,slot).replace('taipei','taipei'),index,held,weather:{t:18,code:0,day:false}});
+ status('left',1);status('right',14,true);app.message('left',{type:'quiet-hours:request',command:'next',index:2});look(70);assert.equal(album(),null);
+ app.click('live');look(12);assert.equal(Object.keys(album().cats).length,1);assert.match(Object.keys(album().cats)[0],new RegExp('^'+city(app,'left')+'/'));look(60);
+ assert.equal(album().cards.length,1);assert.equal(album().cards[0].right.city,'taipei');assert.deepEqual(album().cards[0].right.weather,{t:18,code:0,day:false});assert.equal(app.get('card-notice').hidden,false);assert.match(app.get('cards-button').getAttribute('aria-label'),/今天的明信片到了/);
+ app.message('left',{type:'quiet-hours:status',city:'mars',index:1});app.message('left',{type:'quiet-hours:status',city:city(app,'left'),index:99});look(1);
 });

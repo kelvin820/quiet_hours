@@ -1,1 +1,1 @@
-{"name":"quiet-hours","private":true,"type":"module","scripts":{"dev":"node server.mjs","check":"node --check dist/paris-eight/paris.js && node --check dist/two-cities/paired.js","test":"node --test tests/*.test.mjs"}}
+{"name":"quiet-hours","private":true,"type":"module","scripts":{"dev":"node server.mjs","check":"node --check dist/paris-eight/paris.js && node --check dist/two-cities/paired.js && node --check dist/two-cities/album.js && node --check dist/two-cities/postcard.js && node --check dist/two-cities/window-label.js","test":"node --test tests/*.test.mjs"}}
