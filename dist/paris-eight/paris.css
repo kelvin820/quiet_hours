@@ -43,7 +43,7 @@
 
 .controls{flex-wrap:wrap;max-width:calc(100vw - 42px)}
 
-.portrait-art .world{top:calc(50% + var(--portrait-shift-y,0px))}
+.portrait-art .world{top:calc(50% + var(--portrait-shift-y,0px));left:calc(50% + var(--portrait-shift-x,0px))}
 
 /* One soft, rounded icon family beside the weather, shared by every city. */
 .weather-reading{display:flex;align-items:center;gap:7px;min-width:0}
