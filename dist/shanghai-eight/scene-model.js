@@ -1,0 +1,1 @@
+globalThis.CityDay=makeCityDay('shanghai');

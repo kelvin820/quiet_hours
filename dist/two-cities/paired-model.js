@@ -1,5 +1,5 @@
 globalThis.PairedDay=(()=>{
-  const zones={paris:'Europe/Paris',taipei:'Asia/Taipei',sf:'America/Los_Angeles',london:'Europe/London',nyc:'America/New_York',kyoto:'Asia/Tokyo',venice:'Europe/Rome',istanbul:'Europe/Istanbul',sydney:'Australia/Sydney'};
+  const zones={paris:'Europe/Paris',taipei:'Asia/Taipei',sf:'America/Los_Angeles',london:'Europe/London',nyc:'America/New_York',kyoto:'Asia/Tokyo',venice:'Europe/Rome',istanbul:'Europe/Istanbul',sydney:'Australia/Sydney',shanghai:'Asia/Shanghai'};
   const starts=[0,300,420,540,720,840,1020,1140],ends=[300,420,540,720,840,1020,1140,1440];
   const formatters=Object.fromEntries(Object.entries(zones).map(([city,timeZone])=>[city,new Intl.DateTimeFormat('en-GB',{timeZone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})]));
   function minute(city,instant){const p=formatters[city].formatToParts(new Date(instant)),n=k=>Number(p.find(x=>x.type===k).value);return n('hour')*60+n('minute')+n('second')/60;}

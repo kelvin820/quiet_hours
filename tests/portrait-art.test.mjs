@@ -14,7 +14,7 @@ test('both cities have eight independently composed portrait originals and web f
  }
 });
 test('portrait rain regions remain outside each painted cat and coordinates are valid',()=>{
- for(const city of ['paris','taipei','sf','london','nyc','kyoto','venice','istanbul','sydney'])for(const id of Object.keys(art[city])){const cfg=art[city][id],label=city+'/'+id;
+ for(const city of ['paris','taipei','sf','london','nyc','kyoto','venice','istanbul','sydney','shanghai'])for(const id of Object.keys(art[city])){const cfg=art[city][id],label=city+'/'+id;
   assert.ok(cfg.rain.length&&cfg.sky.length,label);for(const polygon of [...cfg.rain,...cfg.sky]){assert.ok(polygon.length>=3,label);for(const p of polygon)assert.ok(p.every(n=>Number.isFinite(n)&&n>=0&&n<=1),label);}
   const [x0,y0,x1,y1]=cfg.cat;
   for(let xi=0;xi<=20;xi++)for(let yi=0;yi<=20;yi++){const point=[x0+(x1-x0)*xi/20,y0+(y1-y0)*yi/20];assert.equal(cfg.rain.some(p=>inside(point,p)),false,`${label}: rain intersects cat at ${point}`);}
@@ -50,4 +50,21 @@ test('Istanbul has eight new native portrait originals and web files',async()=>{
 
 test('Sydney has eight new native portrait originals and web files',async()=>{
  for(const id of ids){const png=await readFile(new URL('../artwork/sydney-eight/'+id+'.png',import.meta.url));assert.ok(Math.abs(png.readUInt32BE(16)/png.readUInt32BE(20)-8/9)<.002);const jpg=await readFile(new URL('../dist/sydney-eight/portrait/'+id+'.jpg',import.meta.url));assert.equal(jpg[0],255);assert.equal(jpg[1],216);}
+});
+
+test('Shanghai has eight new native portrait originals and web files',async()=>{
+ for(const id of ids){const png=await readFile(new URL('../artwork/shanghai-eight/'+id+'.png',import.meta.url));assert.ok(Math.abs(png.readUInt32BE(16)/png.readUInt32BE(20)-8/9)<.002);const jpg=await readFile(new URL('../dist/shanghai-eight/portrait/'+id+'.jpg',import.meta.url));assert.equal(jpg[0],255);assert.equal(jpg[1],216);assert.ok(jpg.length>100000);}
+});
+
+test('Shanghai framing keeps the whole cat and landmark on ultrawide and 16:10 halves',async()=>{
+ await import('../dist/two-cities/city-catalog.js');
+ // Same arithmetic as paris.js, including the 1.02 screen-care scale and its drift of up to 0.45%.
+ for(const scene of globalThis.CityCatalog.shanghai.scenes)for(const [vw,vh] of [[960,1080],[1280,1080],[960,1200],[390,422]]){
+  const w=Math.max(vw,vh*8/9),h=Math.max(vh,vw*9/8),fx=scene.portraitFocusX??.5,fy=scene.portraitFocusY??.5;
+  const cx=vw/2+(.5-fx)*Math.max(0,w-vw),cy=vh/2+(.5-fy)*Math.max(0,h-vh);
+  for(const [name,[x0,y0,x1,y1]] of Object.entries({cat:art.shanghai[scene.id].cat,landmark:scene.landmarkBounds})){
+   const left=cx+(x0-.5)*w*1.02,right=cx+(x1-.5)*w*1.02,top=cy+(y0-.5)*h*1.02,bottom=cy+(y1-.5)*h*1.02,label=[scene.id,name,vw,vh].join(' ');
+   assert.ok(left>=.0046*w&&right<=vw-.0046*w,label+' horizontal');assert.ok(top>=.0036*h&&bottom<=vh-.0036*h,label+' vertical');
+  }
+ }
 });
