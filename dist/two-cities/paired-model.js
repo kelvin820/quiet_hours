@@ -5,15 +5,15 @@ globalThis.PairedDay=(()=>{
   function minute(city,instant){const p=formatters[city].formatToParts(new Date(instant)),n=k=>Number(p.find(x=>x.type===k).value);return n('hour')*60+n('minute')+n('second')/60;}
   const indexAt=n=>starts.findIndex((s,i)=>n>=s&&n<ends[i]);
   function nextInstant(city,instant,index){
-    const periods=globalThis.CityCatalog?.[city]?.scenes||starts.map((start,i)=>({start,end:ends[i]}));
+    const plan=globalThis.DayPlan,periods=globalThis.CityCatalog?.[city]?.scenes||starts.map((start,i)=>({start,end:ends[i]}));
     if(!zones[city]||!Number.isInteger(index)||index<0||index>=periods.length)throw new RangeError('Invalid city or scene');
-    const target=(periods[index].start+periods[index].end)/2,base=Math.ceil(instant/60000)*60000;
+    const base=Math.ceil(instant/60000)*60000;
     let best=null,distance=Infinity,entered=false;
     // Search the next occurrence in actual UTC minutes. This also handles
     // nonexistent/repeated local times on the Paris clock-change day.
-    for(let step=0;step<=1800;step++){
-      const candidate=base+step*60000,local=minute(city,candidate);
-      if(local>=periods[index].start&&local<periods[index].end){entered=true;const delta=Math.abs(local-target);if(delta<distance){distance=delta;best=candidate;}if(delta===0)return candidate;}
+    for(let step=0;step<=2880;step++){
+      const candidate=base+step*60000,found=plan?plan.at(city,candidate):{...periods[index],index,minute:minute(city,candidate)};
+      if(found.index===index&&found.minute>=found.start&&found.minute<found.end){entered=true;const delta=Math.abs(found.minute-(found.start+found.end)/2);if(delta<distance){distance=delta;best=candidate;}if(delta===0)return candidate;}
       else if(entered)break;
     }
     if(best===null)throw new RangeError('Scene not found');return best;

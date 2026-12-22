@@ -1,0 +1,29 @@
+{
+ "name": "兩地之間 · 生活窗景",
+ "short_name": "兩地之間",
+ "description": "看見另一座城市此刻的天色、天氣，和一隻貓。",
+ "lang": "zh-Hant",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#26372e",
+ "theme_color": "#26372e",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

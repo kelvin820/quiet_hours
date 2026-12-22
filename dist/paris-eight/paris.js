@@ -2,9 +2,11 @@
   'use strict';
   const $=id=>document.getElementById(id),D=globalThis.CityDay||ParisDay,scenes=D.scenes;
   const cityId=D.cityId||'paris',cityName=D.cityName||'巴黎',minuteAt=D.localMinute||D.parisMinute;
-  const embedded=new URLSearchParams(location.search).get('embed')==='1'&&window.parent!==window;
+  const query=new URLSearchParams(location.search),embedded=query.get('embed')==='1'&&window.parent!==window;
+  // Today's window changes daily, so its hold lasts for the visit only.
+  const daily=embedded&&query.get('daily')==='1';
   document.body.classList.toggle('embedded',embedded);
-  const storageKey='quiet-hours.'+cityId+'-eight.v2'+(embedded?'.paired':'');
+  const storageKey='quiet-hours.'+cityId+'-eight.v2'+(daily?'.daily':embedded?'.paired':'');
   let published='',lastActivity=0;
   const portrait=embedded||D.nativePortrait===true;
   const assetExtension='.jpg',assetPath=portrait?'portrait/':'';
@@ -12,16 +14,25 @@
   document.body.classList.toggle('portrait-art',portrait);
   document.body.classList.toggle('portrait-single',portrait&&!embedded);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let state=D.create(minuteAt()),weatherMode='auto',motion=!reduced.matches,effectTime=0;
-  let current=null,old=null,request=0,requestedIndex=null,previousStamp=0,drawBudget=0,idleTimer,panelTimer,weatherTimer;
+  // Real daylight decides when each scene starts; without a plan the fixed hours remain.
+  let sharedInstant=Date.now();
+  const segments=()=>globalThis.DayPlan?.has(cityId,scenes.length)?DayPlan.segments(cityId,embedded?sharedInstant:Date.now()):null;
+  const slotOf=index=>segments()?.find(s=>s.index===index)||scenes[index];
+  const indexFor=minute=>{const plan=segments();return plan?plan.find(s=>minute>=s.start&&minute<s.end).index:D.indexAt(minute);};
+  const nextIndex=index=>{const plan=segments();return plan?plan[(plan.findIndex(s=>s.index===index)+1)%plan.length].index:(index+1)%scenes.length;};
+  const fit=value=>value.held?value:{...value,index:indexFor(value.minute)};
+  const choose=index=>{const slot=slotOf(index);return {...D.select(state,index),minute:(slot.start+slot.end)/2};};
+  const periodName=scene=>scene.light==='night'&&state.minute>=300&&state.minute<720?'天亮前':scene.period;
+  let state=fit(D.create(minuteAt())),weatherMode='auto',motion=!reduced.matches,effectTime=0;
+  let current=null,old=null,request=0,requestedIndex=null,previousStamp=0,drawBudget=0,idleTimer,panelTimer,weatherTimer,returnTimer;
   let weatherReading=null,weatherFailed=false,weatherBusy=false,weatherTitle='Open-Meteo 目前天氣';
   const weatherTimeFormat=new Intl.DateTimeFormat('zh-TW',{timeZone:D.timeZone||'Europe/Paris',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  let weather={rain:0,cloud:0},loading=true;
+  let weather={rain:0,cloud:0,snow:0,fog:0},loading=true;
   const images=new Map();
   const setText=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
   const setAttr=(node,name,value)=>{value=String(value);if(node.getAttribute(name)!==value)node.setAttribute(name,value);};
-  try { const saved=JSON.parse(localStorage.getItem(storageKey));if(!embedded&&saved?.held&&Number.isInteger(saved.index)&&scenes[saved.index])state={...state,held:true,index:saved.index};if(['auto','sun','cloud','rain'].includes(saved?.weatherMode))weatherMode=saved.weatherMode; }catch{}
-  function save(){try{localStorage.setItem(storageKey,JSON.stringify({held:state.held,index:state.index,weatherMode}));}catch{}}
+  try { const saved=JSON.parse(localStorage.getItem(storageKey));if((!embedded||(!daily&&saved?.keep===1))&&saved?.held&&Number.isInteger(saved.index)&&scenes[saved.index])state={...state,held:true,index:saved.index};if(['auto','sun','cloud','rain'].includes(saved?.weatherMode))weatherMode=saved.weatherMode; }catch{}
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify({held:state.held,index:state.index,weatherMode,keep:1}));}catch{}}
   const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
   // Each painting has its own exterior / foreground boundary. Rain never falls
   // through an indoor room, the café's sheltered table, or its foreground cat.
@@ -38,6 +49,7 @@
   let seed=71;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
   const rain=Array.from({length:155},()=>({x:rand(),y:rand(),speed:.22+rand()*.27,length:.008+rand()*.018,alpha:.13+rand()*.36}));
   const drops=Array.from({length:46},()=>({x:rand(),y:rand(),speed:.002+rand()*.010,size:1+rand()*2}));
+  const flakes=Array.from({length:190},()=>({x:rand(),y:rand(),speed:.035+rand()*.05,size:1.1+rand()*2.3,sway:rand()*6.28,alpha:.4+rand()*.45}));
   function loadImage(index){
     if(images.has(index))return images.get(index);
     const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const finish=()=>resolve(image);if(image.decode)image.decode().then(finish,finish);else finish();};image.onerror=()=>{images.delete(index);reject(new Error('Image unavailable: '+scenes[index].id));};image.src=assetFor(index);});
@@ -57,7 +69,17 @@
     const shift=!portrait&&innerWidth<=700?-(view.scene.focus-.5)*view.w:0;view.world.style.setProperty('--portrait-shift',shift+'px');
     const shiftY=portrait?(0.5-(view.scene.portraitFocusY??.5))*Math.max(0,view.h-$('experience').clientHeight):0;view.world.style.setProperty('--portrait-shift-y',shiftY+'px');
     const shiftX=portrait?(0.5-(view.scene.portraitFocusX??.5))*Math.max(0,view.w-$('experience').clientWidth):0;view.world.style.setProperty('--portrait-shift-x',shiftX+'px');
-    const dpr=Math.min(devicePixelRatio||1,1.5);view.canvas.width=Math.round(view.w*dpr);view.canvas.height=Math.round(view.h*dpr);view.ctx.setTransform(dpr,0,0,dpr,0,0);
+    const dpr=Math.min(devicePixelRatio||1,1.5);view.canvas.width=Math.round(view.w*dpr);view.canvas.height=Math.round(view.h*dpr);view.ctx.setTransform(dpr,0,0,dpr,0,0);view.haze=null;
+  }
+  // Fog is painted once per size. Window glass keeps crisp frame edges; open air is feathered.
+  function haze(view){
+    if(view.haze)return view.haze;
+    const {w,h,scene}=view,k=.5,layer=document.createElement('canvas'),ctx=layer.getContext('2d');layer.width=Math.max(1,Math.round(w*k));layer.height=Math.max(1,Math.round(h*k));
+    const far=layer.width*2,soft=scene.kind==='window'?0:layer.width*.05;ctx.shadowColor='#000';ctx.shadowBlur=soft;ctx.shadowOffsetX=soft?far:0;
+    for(const points of masks[scene.id].rain){ctx.beginPath();polygon(ctx,points.map(([x,y])=>[x-(soft?far/layer.width:0),y]),layer.width,layer.height);ctx.fill();}
+    ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.globalCompositeOperation='source-in';
+    const tone=scene.light==='night'?'126,142,160':'214,220,219',g=ctx.createLinearGradient(0,0,0,layer.height);g.addColorStop(0,'rgba('+tone+',.42)');g.addColorStop(.42,'rgba('+tone+',.6)');g.addColorStop(.72,'rgba('+tone+',.22)');g.addColorStop(1,'rgba('+tone+',.06)');ctx.fillStyle=g;ctx.fillRect(0,0,layer.width,layer.height);
+    return view.haze=layer;
   }
   async function show(index){
     requestedIndex=index;loading=true;const token=++request;$('loading').hidden=false;$('error').hidden=true;
@@ -70,17 +92,19 @@
       incoming.node.getBoundingClientRect();incoming.node.classList.add('visible');if(old)old.node.classList.remove('visible');
       if(old){const outgoing=old;setTimeout(()=>{outgoing.node.remove();if(old===outgoing)old=null;},reduced.matches?0:1800);}
       loading=false;$('loading').hidden=true;updateUI();draw(current);if(old)draw(old);
-      loadImage((index+1)%scenes.length).catch(()=>{});
-      // Keep the viewed scene and its two neighbours; original artwork remains on disk.
-      for(const key of images.keys())if(![index,(index+1)%scenes.length,(index+scenes.length-1)%scenes.length].includes(key))images.delete(key);
+      loadImage(nextIndex(index)).catch(()=>{});
+      // Keep the viewed scene and its neighbours in time; original artwork remains on disk.
+      for(const key of images.keys())if(![index,nextIndex(index),old?.index].includes(key))images.delete(key);
     }catch(error){if(token!==request)return;loading=false;$('loading').hidden=true;$('error').hidden=false;if(!current)setText('scene-title',cityName+'正在等你');console.error(error);}
   }
   function desiredWeather(){return weatherMode==='auto'?(weatherReading?WeatherNow.describe(weatherReading.code,weatherReading.isDay).effect:'cloud'):weatherMode;}
   function cloudTarget(){return weatherMode==='auto'&&weatherReading?Math.max(weatherReading.code===3?.75:0,weatherReading.cloudCover/100):desiredWeather()==='sun'?0:desiredWeather()==='cloud'?.7:1;}
   async function refreshWeather(){
     if(weatherBusy||document.hidden)return;weatherBusy=true;
-    try{weatherReading=await WeatherNow.load(cityId);weatherTitle='Open-Meteo · '+weatherTimeFormat.format(new Date(weatherReading.observedAt))+' · 預覽時仍顯示目前天氣';weatherFailed=false;}catch{weatherReading=null;weatherTitle='Open-Meteo 天氣暫不可用';weatherFailed=true;}finally{weatherBusy=false;clearTimeout(weatherTimer);weatherTimer=setTimeout(refreshWeather,WeatherNow.TTL);if(!motion){weather={rain:desiredWeather()==='rain'?1:0,cloud:cloudTarget()};if(current)draw(current);}updateUI();}
+    try{weatherReading=await WeatherNow.load(cityId);weatherTitle='Open-Meteo · '+weatherTimeFormat.format(new Date(weatherReading.observedAt))+' · 預覽時仍顯示目前天氣';weatherFailed=false;}catch{weatherReading=null;weatherTitle='Open-Meteo 天氣暫不可用';weatherFailed=true;}finally{weatherBusy=false;clearTimeout(weatherTimer);weatherTimer=setTimeout(refreshWeather,WeatherNow.TTL);if(!motion)settleWeather();updateUI();}
   }
+  const effectTarget=kind=>desiredWeather()===kind?1:0;
+  function settleWeather(){weather={rain:effectTarget('rain'),cloud:cloudTarget(),snow:effectTarget('snow'),fog:effectTarget('fog')};if(current)draw(current);}
   function polygon(ctx,points,w,h){ctx.moveTo(points[0][0]*w,points[0][1]*h);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0]*w,points[i][1]*h);ctx.closePath();}
   function clip(ctx,regions,w,h){ctx.beginPath();for(const points of regions)polygon(ctx,points,w,h);ctx.clip();}
   function draw(view){
@@ -97,6 +121,12 @@
     }
     if(cfg.river){ctx.save();clip(ctx,typeof cfg.river[0][0]==='number'?[cfg.river]:cfg.river,w,h);if(scene.kind==='window')clip(ctx,cfg.rain,w,h);ctx.lineWidth=Math.max(.6,w/1800);for(let i=0;i<27;i++){const x=w*(.40+((i*.087+effectTime*.009)% .61)),y=h*(.43+(i*.031)% .44);ctx.strokeStyle=`rgba(255,218,157,${.04+.035*Math.sin(effectTime*.8+i)})`;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w*(.01+(i%3)*.005),y);ctx.stroke();}ctx.restore();}
     if(cfg.steam){const [sx,sy]=cfg.steam;ctx.save();ctx.lineWidth=Math.max(1,w*.0009);for(let i=0;i<3;i++){const phase=(effectTime*.19+i*.3)%1;ctx.strokeStyle=`rgba(255,246,222,${Math.sin(phase*Math.PI)*.15})`;ctx.beginPath();ctx.moveTo(w*(sx+i*.008),h*(sy-phase*.035));ctx.bezierCurveTo(w*(sx-.008),h*(sy-.025-phase*.04),w*(sx+.014),h*(sy-.04-phase*.04),w*sx,h*(sy-.065-phase*.035));ctx.stroke();}ctx.restore();}
+    if(weather.fog>.005){ctx.save();ctx.globalAlpha=weather.fog;ctx.drawImage(haze(view),0,0,w,h);ctx.restore();}
+    if(weather.snow>.005){
+      ctx.save();clip(ctx,cfg.rain,w,h);
+      for(const f of flakes){const y=(f.y+effectTime*f.speed)%1,x=f.x+Math.sin(effectTime*.5+f.sway)*.012;ctx.fillStyle=`rgba(246,249,250,${f.alpha*weather.snow})`;ctx.beginPath();ctx.arc(x*w,y*h,f.size*Math.max(1,w/900),0,6.283);ctx.fill();}
+      ctx.restore();
+    }
     if(weather.rain>.005){
       ctx.save();clip(ctx,cfg.rain,w,h);ctx.lineWidth=Math.max(.7,w/1900);ctx.lineCap='round';
       for(const r of rain){const y=(r.y+effectTime*r.speed)%1;ctx.strokeStyle=`rgba(210,226,236,${r.alpha*weather.rain})`;ctx.beginPath();ctx.moveTo(r.x*w,y*h);ctx.lineTo((r.x-.006)*w,(y+r.length)*h);ctx.stroke();}
@@ -105,8 +135,8 @@
     }
   }
   function updateUI(){
-    const index=current?.index??state.index,scene=scenes[index];
-    setText('scene-count',String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0'));setText('period',scene.period+' · '+D.clock(scene.start)+'–'+(scene.end===1440?'24:00':D.clock(scene.end)));
+    const index=current?.index??state.index,scene=scenes[index],slot=slotOf(index);
+    setText('scene-count',String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0'));setText('period',periodName(scene)+' · '+D.clock(slot.start)+'–'+(slot.end===1440?'24:00':D.clock(slot.end)));
     setText('scene-title',scene.title);setText('place',scene.place);setText('caption',scene.caption);setText('cat-note',scene.cat);
     setText('clock',D.clock(state.minute));
     const condition=weatherMode==='auto'?(weatherReading?WeatherNow.describe(weatherReading.code,weatherReading.isDay):null):{icon:weatherMode==='sun'?(scene.light==='night'?'moon':'sun'):weatherMode};
@@ -116,7 +146,7 @@
     setText('weather-text',description);
     setAttr($('weather-text'),'title',weatherMode!=='auto'?'手動氣象示範':weatherTitle);
     const mode=embedded?(state.mode==='pairedLive'?'同一時刻 · '+cityName+'此刻':state.mode==='pairedTour'?'同一時刻 · 兩地漫遊':'同一時刻 · 場景預覽'):(state.mode==='live'?cityName+'此刻':state.mode==='tour'?'兩分鐘一天漫遊':'時段預覽');setText('mode-text',mode+(state.held?' · 固定風景，時間照走':''));
-    setText('next-note',(state.held?'已停留 · 仍可手動前往：':'下一站：')+scenes[(index+1)%scenes.length].place.split(' · ')[0]);
+    setText('next-note',(state.held?'已停留 · 仍可手動前往：':'下一站：')+scenes[nextIndex(index)].place.split(' · ')[0]);
     setAttr($('quick-hold'),'aria-pressed',state.held);setText('quick-hold',state.held?'♥':'♡');setAttr($('quick-hold'),'aria-label',state.held?'恢復自動換景':'固定風景，時間繼續');
     setAttr($('quick-hold'),'title',state.held?'已固定風景；時間與氣象繼續':'固定風景，時間與氣象繼續');setAttr($('hold'),'title','只固定風景，時間與氣象繼續');setAttr($('hold'),'aria-pressed',state.held);setText('hold',state.held?'♥ 繼續換景':'♡ 停留此景');setAttr($('tour'),'aria-pressed',state.mode==='tour');
     setText('tour',state.mode==='tour'?'Ⅱ 停止漫遊':'◷ 一天漫遊');setAttr($('motion'),'aria-pressed',motion);setText('motion',motion?'Ⅱ':'▷');setAttr($('motion'),'aria-label',motion?'暫停環境動畫':'繼續環境動畫');
@@ -125,12 +155,14 @@
     $('experience').dataset.scene=scene.id;$('experience').dataset.mode=state.mode;$('experience').dataset.held=String(state.held);$('experience').dataset.weather=desiredWeather();
     if(embedded){const signature=[index,state.held].join(':');if(signature!==published){published=signature;window.parent.postMessage({type:'quiet-hours:status',city:cityId,index,held:state.held},'*');}}
   }
-  function apply(nextState){state=nextState;save();wake();if(requestedIndex!==state.index)show(state.index);updateUI();}
-  function next(){if(embedded){window.parent.postMessage({type:'quiet-hours:request',command:'next',index:(state.index+1)%scenes.length},'*');wake();}else apply(D.next(state));}
+  function apply(nextState){state=nextState.mode==='preview'?nextState:fit(nextState);save();wake();if(requestedIndex!==state.index)show(state.index);updateUI();}
+  function next(){if(embedded){window.parent.postMessage({type:'quiet-hours:request',command:'next',index:nextIndex(state.index)},'*');wake();}else apply(choose(nextIndex(state.index)));}
   function closeSettings(){const hadFocus=$('scene-controls').contains?.(document.activeElement)||$('scene-drawer').contains?.(document.activeElement);document.body.classList.remove('panel-open');setAttr($('scene-settings'),'aria-expanded',false);if(!$('scene-drawer').hidden){$('scene-drawer').hidden=true;setAttr($('open-scenes'),'aria-expanded',false);}clearTimeout(panelTimer);if(hadFocus)$('scene-settings').focus({preventScroll:true});}
   function armSettings(){clearTimeout(panelTimer);if(document.body.classList.contains('panel-open')||!$('scene-drawer').hidden)panelTimer=setTimeout(()=>{closeSettings();wake();},8000);}
   function toggleDrawer(open){$('scene-drawer').hidden=!open;$('open-scenes').setAttribute('aria-expanded',String(open));if(open)$('close-scenes').focus();else $('open-scenes').focus();wake();}
-  function wake(){armSettings();document.body.classList.remove('idle');document.body.classList.remove('parent-idle');if(embedded&&Date.now()-lastActivity>800){lastActivity=Date.now();window.parent.postMessage({type:'quiet-hours:activity'},'*');}clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if($('scene-drawer').hidden&&!document.querySelector('button:focus-visible'))document.body.classList.add('idle');},8000);}
+  // A preview is a glance: after a quiet minute the single-city page returns to now.
+  function armReturn(){clearTimeout(returnTimer);if(!embedded&&state.mode==='preview')returnTimer=setTimeout(()=>{if(state.mode==='preview'){state=fit({...D.live(minuteAt()),held:state.held,index:state.index});updateUI();}},60000);}
+  function wake(){armSettings();armReturn();document.body.classList.remove('idle');document.body.classList.remove('parent-idle');if(embedded&&Date.now()-lastActivity>800){lastActivity=Date.now();window.parent.postMessage({type:'quiet-hours:activity'},'*');}clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if($('scene-drawer').hidden&&!document.querySelector('button:focus-visible'))document.body.classList.add('idle');},8000);}
   async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else setText('footnote','目前已填滿頁面 · 氣象為示範');}catch{setText('footnote','已使用頁面滿版 · 瀏覽器未允許隱藏工具列');}}
   $('quick-next').addEventListener('click',next);$('quick-hold').addEventListener('click',()=>apply(D.hold(state)));
   $('scene-settings').addEventListener('click',()=>{const open=document.body.classList.toggle('panel-open');setAttr($('scene-settings'),'aria-expanded',open);wake();});
@@ -138,9 +170,9 @@
   $('fullscreen').addEventListener('click',fullscreen);$('motion').addEventListener('click',()=>{motion=!motion;wake();updateUI();});
   $('open-scenes').addEventListener('click',()=>toggleDrawer($('scene-drawer').hidden));$('close-scenes').addEventListener('click',()=>toggleDrawer(false));
   $('scene-options').innerHTML=scenes.map((s,i)=>`<button class="scene-option" data-scene="${i}" aria-current="false"><img src="${assetFor(i)}" alt="${s.place}" loading="lazy"><strong>${String(i+1).padStart(2,'0')} ${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small></button>`).join('');
-  document.querySelectorAll('button[data-scene]').forEach(b=>b.addEventListener('click',()=>{if(embedded)window.parent.postMessage({type:'quiet-hours:request',command:'next',index:Number(b.dataset.scene)},'*');else apply(D.select(state,Number(b.dataset.scene)));toggleDrawer(false);}));
+  document.querySelectorAll('button[data-scene]').forEach(b=>b.addEventListener('click',()=>{if(embedded)window.parent.postMessage({type:'quiet-hours:request',command:'next',index:Number(b.dataset.scene)},'*');else apply(choose(Number(b.dataset.scene)));toggleDrawer(false);}));
   document.querySelectorAll('button[data-weather]').forEach(b=>{const kind=b.dataset.weather;if(kind!=='auto')b.innerHTML=WeatherNow.icon(kind)+'<span>'+{sun:'晴',cloud:'陰',rain:'雨'}[kind]+'</span>';});
-  document.querySelectorAll('button[data-weather]').forEach(b=>b.addEventListener('click',()=>{weatherMode=b.dataset.weather;save();wake();if(weatherMode==='auto'&&globalThis.WeatherNow)refreshWeather();if(!motion){weather={rain:desiredWeather()==='rain'?1:0,cloud:cloudTarget()};if(current)draw(current);}updateUI();}));
+  document.querySelectorAll('button[data-weather]').forEach(b=>b.addEventListener('click',()=>{weatherMode=b.dataset.weather;save();wake();if(weatherMode==='auto'&&globalThis.WeatherNow)refreshWeather();if(!motion)settleWeather();updateUI();}));
   $('retry').addEventListener('click',()=>show(state.index));
   document.addEventListener('keydown',e=>{wake();if(e.key==='Escape'&&document.body.classList.contains('panel-open')){closeSettings();wake();return;}if(e.key==='Escape'&&!$('scene-drawer').hidden){toggleDrawer(false);return;}if(e.target.closest('button,a,input,select'))return;if(e.key==='ArrowRight'){e.preventDefault();next();}if(e.key.toLowerCase()==='h')apply(D.hold(state));if(e.key.toLowerCase()==='f'&&!embedded)fullscreen();});
   document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'↙':'⛶';$('fullscreen').setAttribute('aria-label',document.fullscreenElement?'退出瀏覽器全螢幕':'進入瀏覽器全螢幕');});
@@ -151,8 +183,8 @@
   function frame(stamp){
     requestAnimationFrame(frame);if(document.hidden){previousStamp=0;return;}if(!previousStamp)previousStamp=stamp;
     const dt=Math.min((stamp-previousStamp)/1000,.12);previousStamp=stamp;drawBudget+=dt;if(drawBudget<1/24)return;const elapsed=drawBudget;drawBudget=0;
-    if(!embedded)state=D.advance(state,elapsed,minuteAt());if(requestedIndex!==state.index)show(state.index);
-    if(motion){effectTime+=elapsed;const blend=1-Math.exp(-elapsed);weather.rain+=((desiredWeather()==='rain'?1:0)-weather.rain)*blend;weather.cloud+=(cloudTarget()-weather.cloud)*blend;if(current)draw(current);if(old)draw(old);}
+    if(!embedded)state=fit(D.advance(state,elapsed,minuteAt()));if(requestedIndex!==state.index)show(state.index);
+    if(motion){effectTime+=elapsed;const blend=1-Math.exp(-elapsed);for(const kind of ['rain','snow','fog'])weather[kind]+=(effectTarget(kind)-weather[kind])*blend;weather.cloud+=(cloudTarget()-weather.cloud)*blend;if(current)draw(current);if(old)draw(old);}
     updateUI();
   }
   if(embedded)window.addEventListener('message',event=>{
@@ -160,12 +192,12 @@
     if(message?.type==='quiet-hours:ui'&&typeof message.idle==='boolean'){document.body.classList.toggle('parent-idle',message.idle);return;}
     if(message?.type==='quiet-hours:care'){ScreenCare.apply(message.state);return;}
     if(message?.type!=='quiet-hours:sync'||!Number.isFinite(message.instant)||Math.abs(message.instant)>8.64e15||!['live','tour','preview'].includes(message.mode))return;
-    const minute=minuteAt(new Date(message.instant)),chosen=Number.isInteger(message.selectIndex)&&scenes[message.selectIndex]?message.selectIndex:null;
+    sharedInstant=message.instant;const minute=minuteAt(new Date(message.instant)),chosen=Number.isInteger(message.selectIndex)&&scenes[message.selectIndex]?message.selectIndex:null;
     const held=message.resetHold===true?false:state.held;
-    state={...state,minute,held,mode:message.mode==='live'?'pairedLive':message.mode==='tour'?'pairedTour':'pairedPreview',index:chosen!==null?chosen:held?state.index:D.indexAt(minute)};
+    state={...state,minute,held,mode:message.mode==='live'?'pairedLive':message.mode==='tour'?'pairedTour':'pairedPreview',index:chosen!==null?chosen:held?state.index:indexFor(minute)};if(message.resetHold===true)save();
     if(requestedIndex!==state.index)show(state.index);updateUI();
   });
-  weather={rain:desiredWeather()==='rain'?1:0,cloud:cloudTarget()};updateUI();show(state.index);wake();requestAnimationFrame(frame);
+  settleWeather();updateUI();show(state.index);wake();requestAnimationFrame(frame);
   if(!embedded&&globalThis.ScreenCare)ScreenCare.attach();
   if(globalThis.WeatherNow)refreshWeather();
   if(embedded)window.parent.postMessage({type:'quiet-hours:ready'},'*');

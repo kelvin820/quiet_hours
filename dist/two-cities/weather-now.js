@@ -26,8 +26,8 @@ globalThis.WeatherNow=(()=>{
   if(code===1)return {effect:'sun',label:'大致晴朗',icon:isDay?'partly-day':'partly-night'};
   if(code===2)return {effect:'cloud',label:'多雲',icon:isDay?'partly-day':'partly-night'};
   if(code===3)return {effect:'cloud',label:'陰天',icon:'cloud'};
-  if(code===45||code===48)return {effect:'cloud',label:'有霧',icon:'fog'};
-  if(snowy.has(code))return {effect:'cloud',label:'下雪',icon:'snow'};
+  if(code===45||code===48)return {effect:'fog',label:'有霧',icon:'fog'};
+  if(snowy.has(code))return {effect:'snow',label:'下雪',icon:'snow'};
   if(rainy.has(code))return {effect:'rain',label:code>=95?'雷雨':code<60?'細雨':'下雨',icon:code>=95?'thunder':code<60?'drizzle':'rain'};
   throw new TypeError('Unknown weather code');
  }
