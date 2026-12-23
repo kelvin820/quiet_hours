@@ -5,17 +5,37 @@ import {readFile,stat} from 'node:fs/promises';
 await import('../dist/two-cities/ambience.js');
 await import('../dist/two-cities/visit.js');
 const flush=()=>new Promise(r=>setImmediate(r));
-test('music prefers a city on screen, alternates otherwise, and both files exist',async()=>{
- const A=globalThis.Ambience;assert.equal(A.pick(['shanghai','taipei'],3),'taipei');assert.equal(A.pick(['paris','kyoto'],3),'paris');
- assert.notEqual(A.pick(['paris','taipei'],2),A.pick(['paris','taipei'],3));assert.notEqual(A.pick(['nyc','kyoto'],2),A.pick(['nyc','kyoto'],3));
- for(const t of Object.values(A.tracks))assert.ok((await stat(new URL('../dist/'+t.file,import.meta.url))).size>1e6);
+test('songs are picked at random, never the same one twice in a row, and all files exist',async()=>{
+ const A=globalThis.Ambience,all=Object.keys(A.tracks);for(const last of all)for(const r of [0,.5,.999])assert.notEqual(A.pick(last,()=>r),last);
+ assert.deepEqual(new Set([0,.999].map(r=>A.pick(null,()=>r))).size,2);for(const t of Object.values(A.tracks))assert.ok((await stat(new URL('../dist/'+t.file,import.meta.url))).size>1e6);
 });
-test('music starts only on request, reports failure, and pausing cancels a slow start',async()=>{
- const states=[];let allow=true,release;const audio={paused:true,volume:0,src:'',addEventListener(){},pause(){this.paused=true;},play(){if(!allow)return Promise.reject(new Error('blocked'));return new Promise(r=>{release=r;});}};
- const p=Ambience.create({base:'./',onState:s=>states.push(s),audio});assert.equal(audio.src,'');
- p.play('taipei');assert.equal(audio.src,'./assets/music/taipei-riverside-dusk.mp3');p.pause();release();await flush();assert.equal(p.isPlaying(),false);
- allow=false;await p.play('paris');assert.equal(states.at(-1).error,true);assert.equal(p.isPlaying(),false);
- await new Promise(r=>setTimeout(r,450));assert.equal(audio.paused,true);
+// Two stand-in players and a sound engine that writes down every volume curve.
+function sound({refuse=()=>false}={}){
+ const audios=[],curves=[],states=[];
+ class Context{currentTime=0;destination={};createGain(){const id=curves.length;curves.push([]);return {connect:x=>x,gain:{value:1,cancelScheduledValues(){},setTargetAtTime:(value,_at,time)=>curves[id].push([value,time])}};}createMediaElementSource(){return {connect:x=>x};}resume(){return Promise.resolve();}suspend(){return Promise.resolve();}}
+ const newAudio=()=>{const on={},a={src:'',paused:true,ended:false,readyState:0,currentTime:0,duration:180,plays:0,addEventListener:(k,fn,o)=>(on[k]??=[]).push({fn,once:o?.once}),emit(k){const list=on[k]||[];on[k]=list.filter(x=>!x.once);for(const x of list)x.fn();},load(){},pause(){a.paused=true;},play(){a.plays++;if(refuse(a,audios))return Promise.reject(Error('blocked'));a.paused=false;return Promise.resolve();}};audios.push(a);return a;};
+ const player=Ambience.create({base:'./',onState:s=>states.push(s),random:()=>0,newAudio,Context});return {player,audios,curves,states};
+}
+test('music starts only on request and fades in after enough has arrived',async()=>{
+ const {player,audios,curves}=sound();assert.equal(audios.length,0);player.play();assert.match(audios[0].src,/^\.\/assets\/music\/.+mp3$/);assert.equal(audios[1].src,'');
+ await flush();assert.deepEqual(curves[0],[]);audios[0].readyState=4;audios[0].emit('canplaythrough');await flush();assert.deepEqual(curves[0].map(c=>c[0]),[.25]);assert.ok(curves[0][0][1]>=.5);
+ // A gap in the download goes quiet and comes back softly.
+ audios[0].emit('waiting');audios[0].emit('playing');assert.deepEqual(curves[0].slice(1).map(c=>c[0]),[0,.25]);
+});
+test('the next song overlaps the end of the last one, and nothing repeats',async()=>{
+ const {player,audios,curves,states}=sound();player.play();audios[0].readyState=4;audios[0].emit('canplaythrough');await flush();
+ audios[0].currentTime=100;audios[0].emit('timeupdate');assert.equal(audios[1].src,'');
+ audios[0].currentTime=145;audios[0].emit('timeupdate');assert.ok(audios[1].src&&audios[1].src!==audios[0].src);assert.equal(audios[1].plays,0);
+ audios[1].readyState=4;audios[0].currentTime=172;audios[0].emit('timeupdate');audios[0].emit('timeupdate');await flush();assert.equal(audios[1].plays,1);assert.equal(audios[0].paused,false);
+ assert.equal(curves[1].at(-1)[0],.25);assert.equal(curves[0].at(-1)[0],0);assert.ok(curves[0].at(-1)[1]>1);assert.notEqual(states.at(-1).name,states[0].name);player.pause();
+});
+test('when a phone refuses a second player, the first one carries on with the next song',async()=>{
+ const {player,audios}=sound({refuse:(a,all)=>a===all[1]});player.play();audios[0].readyState=4;audios[0].emit('canplaythrough');await flush();const first=audios[0].src;
+ audios[0].currentTime=172;audios[0].emit('timeupdate');await flush();audios[0].emit('timeupdate');await flush();assert.equal(audios[1].plays,1);audios[0].ended=true;audios[0].emit('ended');await flush();assert.notEqual(audios[0].src,first);assert.equal(audios[0].plays,2);assert.equal(player.isPlaying(),true);player.pause();
+});
+test('pausing fades out, cancels a slow start, and a refused start is reported',async()=>{
+ const slow=sound();slow.player.play();await flush();slow.player.pause();slow.audios[0].emit('canplaythrough');await flush();assert.equal(slow.player.isPlaying(),false);assert.equal(slow.audios[0].paused,true);assert.deepEqual(slow.curves[0].map(c=>c[0]),[0]);
+ const blocked=sound({refuse:()=>true});await blocked.player.play();assert.equal(blocked.states.at(-1).error,true);assert.equal(blocked.player.isPlaying(),false);
 });
 test('visits are labelled by days since the first day and hold no other data',()=>{
  const data={},storage={getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v},V=globalThis.Visit;

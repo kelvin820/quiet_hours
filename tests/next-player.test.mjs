@@ -26,7 +26,7 @@ test('both windows share one instant; choosing a scene previews, and now release
 });
 test('a new visitor gets their own city and a daily window, with a clean address',()=>{
  const app=boot();assert.equal(city(app,'right'),'taipei');assert.notEqual(city(app,'left'),'taipei');assert.equal(app.windows.left.daily,true);assert.equal(app.windows.right.daily,false);assert.equal(new URL(app.url()).search,'');assert.equal(app.get('left-city').value,'daily');assert.equal(app.saved(PREF),null);
- assert.notEqual(city(boot({date:'2026-12-23T21:36:00+08:00'}),'left'),city(app,'left'));assert.equal(city(boot({zone:'Europe/London'}),'right'),'london');
+ const seen=app.saved('quiet-hours.seen-cities.v1');assert.deepEqual(seen,[city(app,'left')]);assert.notEqual(city(boot({stored:{'quiet-hours.seen-cities.v1':seen}}),'left'),city(app,'left'));assert.equal(city(boot({zone:'Europe/London'}),'right'),'london');
 });
 test('the trial address is never counted as a visit',()=>{assert.equal(boot().saved('quiet-hours.first-day.v1'),null);});
 test('the daily window changes at midnight, but not during a preview',()=>{
@@ -39,8 +39,9 @@ test('a quiet minute after a preview returns to now and keeps holds',()=>{
 test('choosing a city pins the pair; choosing daily releases it; swapping keeps it',()=>{
  const app=boot();app.choose('left-city','kyoto');assert.deepEqual(app.saved(PREF),{mode:'pinned',left:'kyoto',right:'taipei'});assert.equal(new URL(app.url()).searchParams.get('left'),'kyoto');assert.equal(app.windows.left.daily,false);
  const again=boot({stored:{[PREF]:app.saved(PREF)}});assert.equal(city(again,'left'),'kyoto');again.choose('left-city','daily');assert.equal(again.saved(PREF).host,'taipei');
- const swapped=boot(),guest=city(swapped,'left');swapped.click('swap');assert.equal(swapped.get('right-city').value,'daily');const later=boot({stored:{[PREF]:swapped.saved(PREF)}});assert.equal(city(later,'right'),guest);
+ const swapped=boot();swapped.click('swap');assert.equal(swapped.get('right-city').value,'daily');const later=boot({stored:{[PREF]:swapped.saved(PREF)}});assert.equal(later.windows.right.daily,true);assert.equal(city(later,'left'),'taipei');
  for(const host of ['paris','shanghai']){const one=boot();one.choose('right-city',host);assert.equal(one.saved(PREF).host,host);assert.notEqual(city(one,'left'),host);}
+ const steady=boot({stored:{'quiet-hours.seen-cities.v1':['paris']}}),guest=city(steady,'left');steady.choose('right-city','paris');assert.equal(city(steady,'left'),guest);
  const same=boot({stored:{[PREF]:{mode:'pinned',left:'paris',right:'kyoto'}}});same.choose('left-city','kyoto');assert.deepEqual([city(same,'left'),city(same,'right')],['kyoto','paris']);
 });
 test('earlier visitors keep their pair, are asked, and an old bookmark stops freezing the window',()=>{

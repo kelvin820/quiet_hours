@@ -31,7 +31,7 @@ globalThis.SceneWindow=(()=>{
   function save(){try{localStorage.setItem(storageKey(),JSON.stringify({held,index,weatherMode,keep:1}));}catch{}}
   function restore(){
    held=false;weatherMode='auto';let saved=null;try{saved=JSON.parse(localStorage.getItem(storageKey()));}catch{}
-   // Today's window changes daily, so its hold lasts for the visit only.
+   // The random window changes with every visit, so its hold lasts for the visit only.
    if(saved?.held===true&&scenes[saved.index]&&(whole||(!daily&&saved.keep===1))){held=true;index=saved.index;}
    if(saved?.weatherMode==='auto'||WEATHERS[saved?.weatherMode])weatherMode=saved.weatherMode;
   }
@@ -120,7 +120,7 @@ globalThis.SceneWindow=(()=>{
 
   function paint(){
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
-   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 今天的窗':'')+(held?' · 固定風景':''));
+   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
    setText('title',scene.title);setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
@@ -135,7 +135,7 @@ globalThis.SceneWindow=(()=>{
   function build(){
    const button=(html,data)=>{const node=element('button');node.innerHTML=html;Object.assign(node.dataset,data);return node;};
    const kinds=[button('即時',{weather:'auto'}),...Object.entries(WEATHERS).map(([kind,name])=>button(WeatherNow.icon(kind)+'<span>'+name+'</span>',{weather:kind}))];
-   const options=scenes.map((s,i)=>{const node=button(`<img src="${base+SceneArt.url(city,s.id,SceneArt.widths[0])}" alt="" loading="lazy" width="960" height="1080"><strong>${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small>`,{scene:String(i)});node.className='scene-option';return node;});
+   const order=DayPlan.byPeriod(city),options=order.map(i=>{const s=scenes[i];const node=button(`<img src="${base+SceneArt.url(city,s.id,SceneArt.widths[0])}" alt="" loading="lazy" width="960" height="1080"><strong>${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small>`,{scene:String(i)});node.className='scene-option';return node;});
    for(const node of kinds)node.addEventListener('click',()=>{weatherMode=node.dataset.weather;save();if(weatherMode==='auto')refreshWeather();if(!moving)settle();paint();});
    options.forEach((node,i)=>node.addEventListener('click',()=>{openPanel(false);onPick(i);}));
    part('weathers').replaceChildren(...kinds);part('scenes').replaceChildren(...options);setText('panel-title',CityCatalog[city].name+' · 選景與天氣');built=[...kinds,...options];

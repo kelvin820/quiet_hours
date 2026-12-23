@@ -1,6 +1,6 @@
 /* Generated from cities/*.json by scripts/make-site.mjs. Do not edit. */
 globalThis.CityCatalog={
- "paris":{"name":"巴黎","english":"PARIS","zone":"Europe/Paris","path":"paris-eight","point":[48.8566,2.3522],"daily":2,"aliases":{"has":["paris"],"is":["cdg"]},"scenes":[
+ "paris":{"name":"巴黎","english":"PARIS","zone":"Europe/Paris","path":"paris-eight","point":[48.8566,2.3522],"aliases":{"has":["paris"],"is":["cdg"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"書房裡，留一盞燈","place":"奧賽博物館 · 塞納河對岸","caption":"翻過最後一頁，河對岸的鐘還醒著。","cat":"炭灰貓在閱讀椅上睡著","light":"night","weather":"cloud","focus":0.72,"kind":"window","asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"在鐵塔醒來之前","place":"埃菲爾鐵塔 · 公寓窗邊","caption":"窗簾透進第一道光，今天先慢慢開始。","cat":"奶油白貓窩在沙發旁","light":"dawn","weather":"sun","focus":0.72,"kind":"window","asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"蒙馬特的一杯咖啡","place":"聖心堂 · 街角咖啡店","caption":"咖啡還熱，山丘上的早晨已經開始。","cat":"虎斑貓在椅腳旁看街景","light":"morning","weather":"sun","focus":0.64,"kind":"awning","asset":"portrait/breakfast.jpg"},
@@ -10,7 +10,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"把暮光留給塞納河","place":"巴黎聖母院 · 河岸長椅","caption":"天色慢慢變成玫瑰色，河水接住最後的光。","cat":"銀灰虎斑貓在長椅上看水","light":"sunset","weather":"cloud","focus":0.64,"kind":"river","asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"散場以後，還有一杯茶","place":"巴黎歌劇院 · 夜間露臺","caption":"城市亮起燈，今晚再多坐一會兒。","cat":"橘白貓蜷在藤椅上","light":"night","weather":"rain","focus":0.66,"kind":"awning","asset":"portrait/evening.jpg"}
  ]},
- "taipei":{"name":"臺北","english":"TAIPEI","zone":"Asia/Taipei","path":"taipei-sixteen","point":[25.033,121.5654],"daily":10,"aliases":{"has":["taipei"],"is":["tpe"]},"scenes":[
+ "taipei":{"name":"臺北","english":"TAIPEI","zone":"Asia/Taipei","path":"taipei-sixteen","point":[25.033,121.5654],"aliases":{"has":["taipei"],"is":["tpe"]},"scenes":[
   {"id":"midnight","start":0,"end":150,"period":"深夜","title":"城市睡了，留一盞燈","place":"臺北公寓 · 窗外的 101","caption":"把書闔上，遠處的城市還亮著幾扇窗。","cat":"炭灰貓在地墊上睡著","light":"night","weather":"cloud","focus":0.7,"kind":"window","asset":"../taipei-eight/portrait/midnight.jpg"},
   {"id":"yangmingshan","start":150,"end":300,"period":"深夜","title":"山上，城市還沒醒","place":"陽明山 · 山邊茶屋","caption":"山下的燈，還替夜晚留著位置。","cat":"白貓在木地板上伸懶腰","light":"night","weather":"cloud","focus":0.7,"kind":"awning","asset":"portrait/yangmingshan.jpg"},
   {"id":"dawn","start":300,"end":360,"period":"晨曦","title":"河邊，今天慢慢開始","place":"大稻埕碼頭 · 淡水河岸","caption":"帶一杯熱茶，等河面接住第一道光。","cat":"奶油橘貓在長椅上看河","light":"dawn","weather":"sun","focus":0.65,"kind":"river","asset":"../taipei-eight/portrait/dawn.jpg"},
@@ -28,7 +28,7 @@ globalThis.CityCatalog={
   {"id":"evening","start":1140,"end":1290,"period":"夜晚","title":"夜市轉角，再坐一下","place":"饒河街夜市 · 松山慈祐宮","caption":"胡椒餅還暖，熱鬧的街角也有安心的座位。","cat":"橘白貓蜷在空木凳上","light":"night","weather":"rain","focus":0.67,"kind":"awning","asset":"../taipei-eight/portrait/evening.jpg"},
   {"id":"ximen","start":1290,"end":1440,"period":"夜晚","title":"夜色裡，慢慢走回家","place":"西門紅樓 · 轉角咖啡座","caption":"經過熱鬧的街角，今晚再走慢一些。","cat":"橘白貓豎著尾巴走過騎樓","light":"night","weather":"rain","focus":0.67,"kind":"awning","asset":"portrait/ximen.jpg"}
  ]},
- "sf":{"name":"舊金山","english":"SAN FRANCISCO","zone":"America/Los_Angeles","path":"sf-eight","point":[37.7749,-122.4194],"daily":3,"aliases":{"has":["san_francisco","los_angeles"],"is":["sf","sfo"]},"scenes":[
+ "sf":{"name":"舊金山","english":"SAN FRANCISCO","zone":"America/Los_Angeles","path":"sf-eight","point":[37.7749,-122.4194],"aliases":{"has":["san_francisco","los_angeles"],"is":["sf","sfo"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"留一盞燈，看海灣","place":"海灣大橋 · 公寓窗邊","caption":"留一盞燈，看海灣，在海風裡待一會兒。","cat":"炭灰貓伸長前腳側躺","light":"night","weather":"cloud","focus":0.72,"kind":"window","asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"等晨霧慢慢散開","place":"金門大橋 · Crissy Field","caption":"等晨霧慢慢散開，在海風裡待一會兒。","cat":"奶油貓在長椅上伸展","light":"dawn","weather":"sun","focus":0.72,"kind":"open","asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"北灘的一杯咖啡","place":"Coit Tower · 北灘咖啡店","caption":"北灘的一杯咖啡，在海風裡待一會兒。","cat":"虎斑貓坐著洗臉","light":"morning","weather":"sun","focus":0.64,"kind":"awning","asset":"portrait/breakfast.jpg"},
@@ -38,7 +38,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"把晚霞留給海邊","place":"金門大橋 · Baker Beach","caption":"把晚霞留給海邊，在海風裡待一會兒。","cat":"銀灰虎斑貓沿長椅慢慢走","light":"sunset","weather":"cloud","focus":0.64,"kind":"river","asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"散步以後，再喝杯茶","place":"藝術宮 · 湖邊夜茶","caption":"散步以後，再喝杯茶，在海風裡待一會兒。","cat":"橘白貓回頭看著你","light":"night","weather":"rain","focus":0.66,"kind":"open","asset":"portrait/evening.jpg"}
  ]},
- "london":{"name":"倫敦","english":"LONDON","zone":"Europe/London","path":"london-eight","point":[51.5074,-0.1278],"daily":5,"aliases":{"has":["london"],"is":["lhr","lgw"]},"scenes":[
+ "london":{"name":"倫敦","english":"LONDON","zone":"Europe/London","path":"london-eight","point":[51.5074,-0.1278],"aliases":{"has":["london"],"is":["lhr","lgw"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"河對岸，還有一盞燈","place":"聖保羅座堂 · 河畔公寓窗邊","caption":"書先停在這一頁，河對岸的圓頂還亮著。","cat":"橘貓伸長前腳睡在閱讀椅上","light":"night","weather":"cloud","focus":0.72,"kind":"window","landmarkBounds":[0.56,0.195,0.8,0.4],"asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"橋醒來之前，先喝杯茶","place":"倫敦塔橋 · 河岸長椅","caption":"把熱茶捧在手裡，等河面接住第一道光。","cat":"銀灰虎斑貓在長椅上伸懶腰","light":"dawn","weather":"sun","focus":0.72,"kind":"river","landmarkBounds":[0.27,0.17,0.77,0.43],"asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"彩色街屋前的一份早餐","place":"Notting Hill · Portobello 街角","caption":"咖啡還熱，街上的攤位正慢慢醒來。","cat":"黑白貓坐在空椅上洗臉","light":"morning","weather":"sun","focus":0.64,"kind":"awning","landmarkBounds":[0.4,0.16,0.93,0.45],"asset":"portrait/breakfast.jpg"},
@@ -48,7 +48,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"河邊，等城市亮起來","place":"London Eye · 南岸散步道","caption":"把最後一道晚霞，留給慢慢走的人。","cat":"棕虎斑貓翹著尾巴走過河畔座位","light":"sunset","weather":"cloud","focus":0.64,"kind":"river","landmarkBounds":[0.43,0.08,0.7,0.43],"portraitFocusY":0.25,"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"散步以後，再坐一下","place":"Trafalgar Square · 夜間街角","caption":"廣場的燈亮了，今晚再多待一會兒。","cat":"黑貓揣著手，回頭看向你","light":"night","weather":"rain","focus":0.66,"kind":"awning","landmarkBounds":[0.7,0.065,0.765,0.36],"portraitFocusY":0.2,"asset":"portrait/evening.jpg"}
  ]},
- "nyc":{"name":"紐約","english":"NEW YORK","zone":"America/New_York","path":"nyc-eight","point":[40.7128,-74.006],"daily":8,"aliases":{"has":["new_york","new york"],"is":["nyc","ny","jfk","ewr","lga","newyork"]},"scenes":[
+ "nyc":{"name":"紐約","english":"NEW YORK","zone":"America/New_York","path":"nyc-eight","point":[40.7128,-74.006],"aliases":{"has":["new_york","new york"],"is":["nyc","ny","jfk","ewr","lga","newyork"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"城市還醒著，書先停在這裡","place":"帝國大廈 · 公寓窗邊","caption":"窗外的燈，陪你翻過最後一頁。","cat":"炭灰貓伸長前腳睡在閱讀椅上","light":"night","weather":"cloud","focus":0.72,"kind":"window","landmarkBounds":[0.57,0.16,0.73,0.45],"asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"橋邊，等河面亮起來","place":"布魯克林大橋 · 河岸長椅","caption":"帶一杯熱茶，等城市慢慢醒來。","cat":"銀灰虎斑貓坐著看向河面","light":"dawn","weather":"sun","focus":0.72,"kind":"river","landmarkBounds":[0.18,0.215,0.89,0.445],"asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"街角的貝果還熱","place":"華盛頓廣場 · 村落街角咖啡店","caption":"一份貝果，一杯咖啡，今天先慢慢開始。","cat":"橘白貓翹著尾巴走過門前石階","light":"morning","weather":"sun","focus":0.64,"kind":"awning","landmarkBounds":[0.49,0.2,0.75,0.46],"asset":"portrait/breakfast.jpg"},
@@ -58,7 +58,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"海風裡，等最後一道光","place":"自由女神像 · Battery Park 海濱","caption":"晚霞落在海面上，熱茶再多喝一口。","cat":"奶油貓在海邊長椅上伸懶腰","light":"sunset","weather":"cloud","focus":0.64,"kind":"river","landmarkBounds":[0.59,0.18,0.7,0.365],"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"霓虹之外，還有一杯茶","place":"時代廣場 · 街角餐館窗邊","caption":"街上還熱鬧，窗邊可以安靜坐一下。","cat":"黑貓坐在窗邊，回頭看向你","light":"night","weather":"rain","focus":0.66,"kind":"window","landmarkBounds":[0.35,0.17,0.9,0.43],"asset":"portrait/evening.jpg"}
  ]},
- "kyoto":{"name":"京都","english":"KYOTO","zone":"Asia/Tokyo","path":"kyoto-eight","point":[35.02107,135.75385],"daily":4,"aliases":{"has":["kyoto"],"is":["京都"]},"scenes":[
+ "kyoto":{"name":"京都","english":"KYOTO","zone":"Asia/Tokyo","path":"kyoto-eight","point":[35.02107,135.75385],"aliases":{"has":["kyoto"],"is":["京都"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"夜深了，茶還留著一點溫","place":"二條城 · 町屋閱讀角落","caption":"把書停在這一頁，聽夜色慢慢安靜。","cat":"灰白貓側躺在坐墊上，枕著前腳","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.57,0.23,0.835,0.405],"asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"橋邊，等山與河一起醒來","place":"嵐山渡月橋 · 河岸長椅","caption":"帶一壺熱茶，讓晨光先走過河面。","cat":"銀虎斑貓坐著，回頭看向你","light":"dawn","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.18,0.32,0.92,0.425],"asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"市場還沒忙起來，先吃早餐","place":"錦市場 · 街角早餐小店","caption":"飯糰、煎茶，和剛醒來的街道。","cat":"橘白貓在門前伸出前腳，做低低的伸展","light":"morning","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.54,0.205,0.78,0.42],"asset":"portrait/breakfast.jpg"},
@@ -68,7 +68,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"鴨川邊，坐到天色變暖","place":"鴨川四條大橋 · 河畔茶歇","caption":"河面收下晚霞，今天就慢慢走回家。","cat":"棕虎斑貓站在長椅上，抬頭望著小鳥","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.16,0.285,0.57,0.385],"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"小巷的燈亮了，再坐一會兒","place":"八坂之塔 · 東山町屋茶房","caption":"窗外的路還亮著，茶房裡可以安靜下來。","cat":"黑貓趴在長凳上，前腳交疊看向街外","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.56,0.17,0.705,0.405],"asset":"portrait/evening.jpg"}
  ]},
- "venice":{"name":"威尼斯","english":"VENICE","zone":"Europe/Rome","path":"venice-eight","point":[45.43713,12.33265],"daily":9,"aliases":{"has":["venice","venezia"],"is":["vce","威尼斯"]},"scenes":[
+ "venice":{"name":"威尼斯","english":"VENICE","zone":"Europe/Rome","path":"venice-eight","point":[45.43713,12.33265],"aliases":{"has":["venice","venezia"],"is":["vce","威尼斯"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"水巷安靜了，窗邊還留著光","place":"里亞托橋 · 運河公寓窗邊","caption":"翻過幾頁書，聽水聲陪城市入睡。","cat":"黑白貓坐在窗邊，回頭看向你","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.44,0.28,0.86,0.425],"asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"潟湖亮起來，先把早晨放慢","place":"聖喬治馬焦雷島 · 海濱長椅","caption":"一壺熱茶，等第一艘船慢慢經過。","cat":"奶油貓側躺在長椅上，枕著前腳","light":"dawn","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.25,0.15,0.8,0.405],"asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"市場開門前，先喝一杯咖啡","place":"里亞托市場 · 巷口早餐店","caption":"可頌和咖啡，把今天慢慢打開。","cat":"灰虎斑貓走過門前石階，尾巴輕輕翹起","light":"morning","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.18,0.075,0.87,0.55],"portraitFocusY":0.24,"asset":"portrait/breakfast.jpg"},
@@ -78,7 +78,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"海關尖岬的暮色，再多看一會兒","place":"安康聖母教堂 · 海濱茶歇","caption":"熱茶還剩一口，晚霞已經落在水面。","cat":"銀灰長毛貓站在長椅上，望著遠處的小船","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.39,0.145,0.71,0.445],"portraitFocusY":0.45,"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"散場的腳步遠了，再喝一口茶","place":"鳳凰歌劇院 · 小廣場茶房","caption":"街上的燈還亮著，今晚可以再坐一會兒。","cat":"橘色長毛貓揣著手，安靜看向廣場","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.38,0.13,0.82,0.475],"portraitFocusY":0.39,"asset":"portrait/evening.jpg"}
  ]},
- "istanbul":{"name":"伊斯坦堡","english":"ISTANBUL","zone":"Europe/Istanbul","path":"istanbul-eight","point":[41.01384,28.94966],"daily":6,"aliases":{"has":["istanbul"],"is":["ist","saw","伊斯坦堡","伊斯坦布爾"]},"scenes":[
+ "istanbul":{"name":"伊斯坦堡","english":"ISTANBUL","zone":"Europe/Istanbul","path":"istanbul-eight","point":[41.01384,28.94966],"aliases":{"has":["istanbul"],"is":["ist","saw","伊斯坦堡","伊斯坦布爾"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"塔上的燈還亮著，書先停在這裡","place":"加拉達塔 · 老公寓閱讀窗邊","caption":"窗外還有幾盞燈，茶杯陪你多坐一會兒。","cat":"橘白貓側躺在地毯上，伸長前腳打盹","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.67,0.2,0.75,0.37],"asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"海峽亮起來，先喝一口熱茶","place":"少女塔 · 薩拉賈克海濱長椅","caption":"看第一艘渡輪，把早晨慢慢帶過來。","cat":"銀灰虎斑貓坐在長椅上，看向海面","light":"dawn","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.46,0.2,0.79,0.445],"asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"彩色街屋醒了，早餐還熱著","place":"巴拉特 · 街角早餐小店","caption":"芝麻圈和熱茶，今天先慢慢開始。","cat":"灰白貓走過門前石階，尾巴輕輕彎起","light":"morning","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.28,0.105,0.83,0.53],"portraitFocusY":0.29,"asset":"portrait/breakfast.jpg"},
@@ -88,7 +88,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"橋邊的暮光，再多看一會兒","place":"奧塔科伊清真寺 · 海峽茶歇","caption":"晚霞落在水面上，今天可以慢慢走回去。","cat":"奶油長毛貓站在長椅上，望著遠處的海鷗","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.34,0.125,0.65,0.47],"portraitFocusY":0.34,"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"城裡的燈亮了，茶還可以再喝","place":"蘇萊曼尼耶 · 老城窗邊茶房","caption":"街上還有腳步聲，窗邊先安靜一下。","cat":"橘色長毛貓趴在長凳上，前腳交疊看向窗外","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.405,0.27,0.7,0.415],"asset":"portrait/evening.jpg"}
  ]},
- "sydney":{"name":"雪梨","english":"SYDNEY","zone":"Australia/Sydney","path":"sydney-eight","point":[-33.86785,151.20732],"daily":7,"aliases":{"has":["sydney"],"is":["syd","雪梨","悉尼"]},"scenes":[
+ "sydney":{"name":"雪梨","english":"SYDNEY","zone":"Australia/Sydney","path":"sydney-eight","point":[-33.86785,151.20732],"aliases":{"has":["sydney"],"is":["syd","雪梨","悉尼"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"港灣安靜了，茶還留著一點溫","place":"雪梨歌劇院 · 港邊公寓窗景","caption":"翻過幾頁書，讓窗外的燈陪你坐一會兒。","cat":"黑白貓揣著手，睜眼看向港灣","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.62,0.3,0.83,0.397],"asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"橋邊，等第一班船慢慢經過","place":"雪梨港灣大橋 · 米爾森角長椅","caption":"帶一杯熱咖啡，讓晨光先走過水面。","cat":"奶油貓在長椅上伸懶腰，前腳向前探","light":"dawn","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.23,0.2,0.87,0.4],"asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"石板街醒了，早餐先吃慢一點","place":"岩石區 · 街角早餐店","caption":"吐司和一杯咖啡，把今天慢慢打開。","cat":"橘白貓走過門前石階，尾巴輕輕翹起","light":"morning","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.28,0.2,0.83,0.56],"asset":"portrait/breakfast.jpg"},
@@ -98,7 +98,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"碼頭邊，等最後一道暖光","place":"曼利碼頭 · 港邊茶歇","caption":"看渡輪靠岸，今天可以慢慢走回去。","cat":"橘色長毛貓站在長椅上，望著遠處的渡輪","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.2,0.22,0.89,0.37],"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"城市的燈亮了，再坐一會兒","place":"雪梨塔 · 城市茶房窗邊","caption":"窗外還有腳步聲，茶杯先陪你安靜一下。","cat":"灰白貓坐在窗邊，回頭看向你","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.635,0.195,0.705,0.435],"asset":"portrait/evening.jpg"}
  ]},
- "shanghai":{"name":"上海","english":"SHANGHAI","zone":"Asia/Shanghai","path":"shanghai-eight","point":[31.22222,121.45806],"daily":1,"aliases":{"has":["shanghai"],"is":["sha","pvg","上海"]},"scenes":[
+ "shanghai":{"name":"上海","english":"SHANGHAI","zone":"Asia/Shanghai","path":"shanghai-eight","point":[31.22222,121.45806],"aliases":{"has":["shanghai"],"is":["sha","pvg","上海"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"江上的燈還亮著，客廳先安靜下來","place":"陸家嘴 · 現代小客廳","caption":"把手機放下，陪貓看一會兒江上的光。","cat":"灰白貓側躺在地毯邊，前腳鬆鬆伸開","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.465,0.205,0.525,0.475],"portraitFocusX":0.2,"portraitFocusY":0.74,"asset":"portrait/midnight.jpg"},
   {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"江邊的早晨，從一點風開始","place":"外灘海關大樓 · 江岸晨坐","caption":"等第一班船過去，再慢慢走回家。","cat":"黑貓坐在石座上，側身看向江面","light":"dawn","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.45,0.224,0.65,0.447],"asset":"portrait/dawn.jpg"},
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"弄堂口，生煎剛剛起鍋","place":"張園石庫門 · 弄堂早餐攤","caption":"一碗豆漿、一份生煎，今天先慢慢開始。","cat":"橘白貓走過門前低階，尾巴輕輕彎起","light":"morning","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.2,0.071,0.655,0.605],"portraitFocusX":0.2,"portraitFocusY":0.22,"asset":"portrait/breakfast.jpg"},
@@ -107,6 +107,36 @@ globalThis.CityCatalog={
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"樹蔭裡，一盤棋還沒下完","place":"復興公園 · 樹蔭棋桌","caption":"棋先停在這裡，讓午後慢慢走過去。","cat":"黑白貓在石徑上伸懶腰，前腳向前探","light":"afternoon","weather":"rain","kind":"open","focus":0.5,"landmarkBounds":[0.335,0.09,0.665,0.385],"portraitFocusY":0.3,"asset":"portrait/afternoon.jpg"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"西岸的風，把暮色吹慢了","place":"西岸龍美術館 · 江邊歇腳","caption":"把單車停好，再看一會兒江上的船。","cat":"橘色長毛貓站在矮石座上，看向遠處的小船","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.06,0.203,0.79,0.38],"portraitFocusX":0.4,"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"麵館的燈還亮著，晚點再回家","place":"和平飯店 · 街角麵館窗景","caption":"一碗蔥油拌麵，和玻璃上慢慢晃的街燈。","cat":"奶油灰貓坐在紅色長凳上，回頭看向你","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.195,0.188,0.7,0.525],"portraitFocusY":0.66,"asset":"portrait/evening.jpg"}
+ ]},
+ "marrakech":{"name":"馬拉喀什","english":"MARRAKECH","zone":"Africa/Casablanca","path":"marrakech-eight","point":[31.63416,-7.99994],"aliases":{"has":["marrakech","marrakesh"],"is":["rak","馬拉喀什","马拉喀什"]},"scenes":[
+  {"id":"midnight","start":0,"end":300,"period":"深夜","title":"庭院的水聲","place":"老城住宅 · 夜間內庭院","caption":"聽著池子裡的水，等白天的熱慢慢退去。","cat":"深灰貓蜷成一圈，睡在編織椅上，尾巴環住身體","light":"night","weather":"sun","kind":"open","focus":0.5,"asset":"../art/marrakech/midnight-1182.a7bb5794e5.webp"},
+  {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"衣服還帶著晨風","place":"老城屋頂 · 晾衣與清晨","caption":"第一陣風過來，衣服輕輕晃了一下。","cat":"橘白貓沿著寬矮牆走，四肢有自然步幅、尾巴向上彎","light":"dawn","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.51,0.232,0.595,0.425],"asset":"../art/marrakech/dawn-1182.a813f41293.webp"},
+  {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"麵包剛出爐","place":"老城巷口 · 鄰里麵包店","caption":"巷子還沒熱起來，先聞到麵包香。","cat":"黑白貓端坐在寬石門檻，前腳併攏，尾巴放在身旁","light":"morning","weather":"sun","kind":"arcade","focus":0.5,"asset":"../art/marrakech/breakfast-1182.afb95db294.webp"},
+  {"id":"morning","start":540,"end":720,"period":"上午","title":"紙箱裡的小幫手","place":"工匠街 · 皮件修補工作間","caption":"一針一針慢慢修，門外的光也慢慢移。","cat":"三花貓蹲在低淺紙箱裡，頭與兩隻前腳探出箱沿，後身及尾巴可見","light":"day","weather":"sun","kind":"open","focus":0.5,"asset":"../art/marrakech/morning-1182.2938f8590d.webp"},
+  {"id":"noon","start":720,"end":840,"period":"正午","title":"午飯先放涼","place":"住宅餐角 · 陰影裡的午休","caption":"外面太亮了，在陰影裡多坐一會兒。","cat":"奶油色短毛貓側躺在涼花磚上，後腳放鬆伸展，頭微微抬起","light":"day","weather":"sun","kind":"open","focus":0.5,"asset":"../art/marrakech/noon-1182.469d2d6615.webp"},
+  {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"藍牆下伸個懶腰","place":"馬若雷勒花園意象 · 竹影小徑","caption":"竹影落在石臺上，走慢一點也沒關係。","cat":"棕虎斑貓在低石臺伸懶腰，前腿向前伸、臀部抬高、尾巴自然延伸","light":"afternoon","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.3,0.2,0.75,0.5],"asset":"../art/marrakech/afternoon-1182.153b489142.webp"},
+  {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"薄荷茶與最後一道光","place":"卡斯巴住宅 · 黃昏露臺","caption":"茶還熱著，城牆已經染成了粉紅色。","cat":"銀灰虎斑貓低伏在寬階座上，前腳收在身下，抬頭專注看遠處小鳥","light":"sunset","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.305,0.26,0.855,0.385],"asset":"../art/marrakech/sunset-1182.cd87c83fb2.webp"},
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"廣場邊的晚飯","place":"傑馬夫納廣場旁 · 小吃店收拾前","caption":"鍋子還冒著氣，再坐一會兒就收攤。","cat":"薑黃長毛貓站在乾燥石階上，身體朝外、回頭看店裡，四腳和蓬鬆尾巴完整可見","light":"night","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.64,0.193,0.707,0.39],"asset":"../art/marrakech/evening-1182.80574af7b4.webp"}
+ ]},
+ "lisbon":{"name":"里斯本","english":"LISBON","zone":"Europe/Lisbon","path":"lisbon-eight","point":[38.71667,-9.13333],"aliases":{"has":["lisbon","lisboa"],"is":["lis","里斯本"]},"scenes":[
+  {"id":"midnight","start":0,"end":300,"period":"深夜","title":"樓梯間留一盞燈","place":"Alfama 老公寓 · 夜間樓梯轉角","caption":"腳步輕一點，這層樓的人都睡了。","cat":"三花貓坐在寬階面，舉起一隻前腳洗臉，尾巴貼著身旁","light":"night","weather":"cloud","kind":"window","focus":0.5,"asset":"../art/lisbon/midnight-1182.5b87acd584.webp"},
+  {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"晾衣繩上的第一道光","place":"Alfama 山坡住家 · 清晨陽臺","caption":"床單還沒乾，河面先亮了起來。","cat":"橘白貓從晾著的床單下走過，四腳有自然步幅，尾巴輕輕翹起","light":"dawn","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.485,0.2,0.675,0.355],"asset":"../art/lisbon/dawn-1182.12ae45b568.webp"},
+  {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"電車經過，咖啡剛好","place":"老城街角 · 鄰里 Pastelaria","caption":"一口蛋塔、一口咖啡，等電車慢慢過去。","cat":"黑貓端坐在門檻內，背向店內抬頭看街上的電車，尾巴彎在身旁","light":"morning","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.365,0.17,0.795,0.485],"asset":"../art/lisbon/breakfast-1182.80f8598348.webp"},
+  {"id":"morning","start":540,"end":720,"period":"上午","title":"坡道口，買菜回來了","place":"Bica 坡道意象 · 住家門前小階臺","caption":"爬到一半歇一下，剛好等到纜車上來。","cat":"灰虎斑坐在石階，探頭聞買菜紙袋，尾巴伸在身後","light":"day","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.255,0.24,0.38,0.465],"asset":"../art/lisbon/morning-1182.7ff38476d7.webp"},
+  {"id":"noon","start":720,"end":840,"period":"正午","title":"午飯在小廚房慢慢等","place":"老公寓 · 一人份家常廚房","caption":"小火慢慢燉，不用一直盯著鍋子。","cat":"奶油白貓在空木椅上睡熟，一隻前腳自然垂過椅緣，尾巴留在座面","light":"day","weather":"sun","kind":"open","focus":0.5,"asset":"../art/lisbon/noon-1182.38523174ed.webp"},
+  {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"輪子停一下，午後繼續","place":"Alcântara 街區意象 · 單車修理鋪","caption":"鏈條上好油了，等太陽斜一點再騎走。","cat":"黑白貓在工作凳下趴著，兩隻前腳交疊，頭抬起望向門外","light":"afternoon","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.74,0.31,0.865,0.365],"asset":"../art/lisbon/afternoon-1182.74cc3eee65.webp"},
+  {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"河面收下最後的金光","place":"Ribeira das Naus · 河岸寬石階","caption":"最後一班渡輪過去，水面還亮著。","cat":"銀灰虎斑在寬石階伸懶腰，前腿向前探、臀部抬高，尾巴彎向旁邊","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.1,0.25,0.92,0.378],"asset":"../art/lisbon/sunset-1182.65ee2be058.webp"},
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"鄰居的燈還亮著","place":"Graça 住家意象 · 夜間共用小院","caption":"骨牌先留在桌上，明天再接著玩。","cat":"薑黃長毛貓在暖石地翻著肚子放鬆，前腳鬆鬆彎起，一隻後腳伸開，尾巴完整攤在旁邊","light":"night","weather":"sun","kind":"open","focus":0.5,"asset":"../art/lisbon/evening-1182.e6d0c0a3e0.webp"}
+ ]},
+ "rio":{"name":"里約熱內盧","english":"RIO DE JANEIRO","zone":"America/Sao_Paulo","path":"rio-eight","point":[-22.90642,-43.18223],"aliases":{"has":["rio de janeiro","sao_paulo"],"is":["rio","gig","sdu","里約","里約熱內盧","里约热内卢"]},"scenes":[
+  {"id":"midnight","start":0,"end":300,"period":"深夜","title":"門口留著一點暖光","place":"Botafogo 住家意象 · 夜間小玄關","caption":"燈先不關，等最後一個人回來。","cat":"黑貓蜷在淺藤籃裡睡覺，尾巴繞著身體，頭枕在前腳上","light":"night","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.5,0.205,0.62,0.285],"asset":"../art/rio/midnight-1182.241eea5266.webp"},
+  {"id":"dawn","start":300,"end":420,"period":"晨曦","title":"小船先醒，海灣還很輕","place":"Urca 漁港意象 · 清晨理網的岸邊","caption":"漁網還在滴水，海灣已經有了顏色。","cat":"灰白貓低伏在寬岸臺，前腳踏穩，伸長脖子向下看水面，尾巴沿地面放著","light":"dawn","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.445,0.158,0.66,0.305],"asset":"../art/rio/dawn-1182.42c2de492e.webp"},
+  {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"水果攤把早晨擺好了","place":"街坊露天市集意象 · 清晨水果攤","caption":"挑一顆剛熟的芒果，今天就從甜的開始。","cat":"橘白貓從攤位間走過，四腳有自然步幅，尾巴向上輕彎","light":"morning","weather":"sun","kind":"awning","focus":0.5,"asset":"../art/rio/breakfast-1182.ef1da83143.webp"},
+  {"id":"morning","start":540,"end":720,"period":"上午","title":"陶土還濕，先洗一把臉","place":"Santa Teresa 意象 · 半戶外陶藝工作間","caption":"碗慢慢晾乾，手邊的事也慢慢來。","cat":"三花貓坐在矮臺邊的乾布墊上，舉起一隻前腳洗臉，尾巴平放在旁邊","light":"day","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.52,0.21,0.7,0.3],"asset":"../art/rio/morning-1182.5c982ce072.webp"},
+  {"id":"noon","start":720,"end":840,"period":"正午","title":"吊床空著，涼地板剛剛好","place":"住家意象 · 午後通風的小客廳","caption":"風扇轉著，什麼都不用趕。","cat":"奶油色短毛貓側躺在涼水泥地，前腳鬆鬆伸開，後腿放鬆，尾巴完整留在旁邊","light":"day","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.128,0.215,0.25,0.31],"asset":"../art/rio/noon-1182.b6b6bb34a6.webp"},
+  {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"雨停了，還想再坐一會兒","place":"街坊意象 · 雨後的候車亭","caption":"車還沒來，剛好把這陣雨聽完。","cat":"銀灰虎斑縮著四腳坐成麵包狀，耳朵立著，尾巴貼著身體，留在乾燥座面上","light":"afternoon","weather":"rain","kind":"open","focus":0.5,"landmarkBounds":[0.72,0.285,0.88,0.36],"asset":"../art/rio/afternoon-1182.829ba2f11e.webp"},
+  {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"陽傘收起，海風還在","place":"Copacabana 海邊意象 · 收攤前的小亭","caption":"喝完這顆椰子，再沿著海邊走回去。","cat":"棕虎斑在步道上伸懶腰，前腿向前探，臀部抬高，尾巴自然彎向側面","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.46,0.27,0.58,0.33],"asset":"../art/rio/sunset-1182.6d49747db5.webp"},
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"球場的燈，比晚風慢一點","place":"街坊意象 · 夜間小球場外","caption":"比賽踢完了，還捨不得回家。","cat":"薑黃長毛貓四腳站在寬看臺上，身體朝向球場，回頭看向觀者，蓬鬆尾巴完整可見","light":"night","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.4,0.13,0.52,0.21],"portraitFocusY":0.35,"asset":"../art/rio/evening-1182.4468c87b91.webp"}
  ]}
 };
 
@@ -220,18 +250,49 @@ globalThis.PortraitArt={
   "afternoon":{"cat":[0.1,0.516,0.535,0.808],"rain":[[[0,0],[1,0],[1,0.4],[0,0.4]]],"sky":[[[0.44,0.055],[0.58,0.055],[0.58,0.105],[0.44,0.105]]],"steam":null},
   "sunset":{"cat":[0.45,0.463,0.795,0.673],"rain":[[[0,0],[0.082,0],[0.082,0.455],[0,0.455]],[[0.15,0],[1,0],[1,0.46],[0.15,0.46]]],"sky":[[[0.17,0.02],[0.97,0.02],[0.97,0.17],[0.17,0.17]]],"steam":null,"river":[[[0.15,0.405],[0.71,0.405],[0.71,0.483],[0.15,0.483]],[[0.8,0.42],[1,0.42],[1,0.495],[0.8,0.495]]]},
   "evening":{"cat":[0.19,0.516,0.468,0.887],"rain":[[[0,0.112],[0.056,0.117],[0.054,0.55],[0,0.548]],[[0.083,0.12],[0.152,0.127],[0.153,0.553],[0.08,0.551]],[[0.192,0.157],[0.735,0.192],[0.738,0.568],[0.47,0.563],[0.47,0.513],[0.192,0.513]]],"sky":[[[0.22,0.18],[0.44,0.18],[0.44,0.28],[0.22,0.28]],[[0.56,0.2],[0.72,0.2],[0.72,0.28],[0.56,0.28]]],"steam":[0.79,0.665]}
+ },
+ "marrakech":{
+  "midnight":{"cat":[0.172,0.65,0.338,0.745],"rain":[[[0.2,0],[1,0],[1,0.7],[0.75,0.7],[0.55,0.64],[0.36,0.63],[0.2,0.55]]],"sky":[[[0.42,0],[0.93,0],[0.58,0.12],[0.5,0.085],[0.44,0.03]]],"steam":null,"river":[[[0.58,0.655],[0.78,0.635],[1,0.64],[1,0.7],[0.84,0.715]]]},
+  "dawn":{"cat":[0.385,0.493,0.625,0.642],"rain":[[[0,0],[1,0],[1,0.54],[0.7,0.6],[0.64,0.48],[0,0.48]]],"sky":[[[0,0],[1,0],[1,0.35],[0.62,0.35],[0.58,0.26],[0.53,0.23],[0.5,0.33],[0.36,0.33],[0.06,0.27],[0,0.27]]],"steam":null},
+  "breakfast":{"cat":[0.593,0.56,0.79,0.738],"rain":[[[0.505,0.37],[0.54,0.28],[0.6,0.215],[0.67,0.185],[0.74,0.175],[0.82,0.195],[0.9,0.25],[0.945,0.32],[0.965,0.4],[0.965,0.555],[0.505,0.555]]],"sky":[[[0.6,0.215],[0.67,0.187],[0.73,0.178],[0.7,0.205],[0.7,0.225],[0.66,0.25],[0.6,0.23]]],"steam":null},
+  "morning":{"cat":[0.32,0.635,0.585,0.76],"rain":[[[0.138,0.105],[0.275,0.157],[0.275,0.595],[0.138,0.655]]],"sky":[[[0.14,0.11],[0.275,0.16],[0.275,0.175],[0.14,0.13]]],"steam":null},
+  "noon":{"cat":[0.523,0.65,0.865,0.775],"rain":[[[0.342,0.127],[0.655,0.132],[0.655,0.62],[0.342,0.632]]],"sky":[[[0.342,0.127],[0.6,0.13],[0.6,0.15],[0.342,0.15]]],"steam":[0.135,0.548]},
+  "afternoon":{"cat":[0.278,0.483,0.612,0.655],"rain":[[[0,0],[1,0],[1,0.475],[0,0.475]]],"sky":[[[0.43,0.02],[0.6,0],[0.68,0],[0.75,0.05],[0.72,0.2],[0.44,0.2]]],"steam":null},
+  "sunset":{"cat":[0.212,0.513,0.422,0.65],"rain":[[[0,0],[1,0],[1,0.45],[0.24,0.46],[0,0.46]]],"sky":[[[0.36,0],[1,0],[1,0.3],[0.47,0.26],[0.38,0.2]]],"steam":[0.66,0.665]},
+  "evening":{"cat":[0.408,0.51,0.612,0.705],"rain":[[[0.17,0.163],[0.925,0.168],[0.925,0.5],[0.3,0.5],[0.3,0.405],[0.25,0.365],[0.165,0.365]],[[0.122,0.115],[0.15,0.115],[0.15,0.33],[0.122,0.33]]],"sky":[[[0.17,0.168],[0.63,0.168],[0.63,0.29],[0.17,0.29]],[[0.72,0.172],[0.92,0.172],[0.92,0.31],[0.72,0.31]]],"steam":[0.16,0.36]}
+ },
+ "lisbon":{
+  "midnight":{"cat":[0.446,0.488,0.612,0.64],"rain":[[[0.745,0.04],[0.824,0.018],[0.824,0.138],[0.745,0.15]]],"sky":[[[0.745,0.04],[0.824,0.018],[0.824,0.1],[0.745,0.13]]],"steam":null},
+  "dawn":{"cat":[0.3,0.658,0.573,0.778],"rain":[[[0.355,0],[1,0],[1,0.55],[0.9,0.53],[0.66,0.47],[0.545,0.46],[0.52,0.35],[0.28,0.33],[0.28,0.07],[0.35,0.05]]],"sky":[[[0.36,0.02],[1,0],[1,0.3],[0.7,0.3],[0.63,0.24],[0.55,0.24],[0.48,0.29],[0.28,0.24],[0.28,0.08]]],"steam":null},
+  "breakfast":{"cat":[0.36,0.548,0.485,0.728],"rain":[[[0.325,0],[0.85,0],[0.85,0.465],[0.825,0.48],[0.8,0.54],[0.325,0.54]]],"sky":[[[0.56,0],[0.74,0],[0.62,0.045],[0.52,0.07],[0.55,0.03]]],"steam":[0.145,0.61]},
+  "morning":{"cat":[0.24,0.564,0.53,0.718],"rain":[[[0,0],[1,0],[1,0.55],[0,0.55]]],"sky":[[[0.2,0],[0.47,0],[0.47,0.09],[0.42,0.11],[0.36,0.13],[0.3,0.14],[0.27,0.1],[0.17,0.05]]],"steam":null},
+  "noon":{"cat":[0.24,0.56,0.48,0.692],"rain":[[[0.243,0.135],[0.458,0.135],[0.458,0.385],[0.24,0.385]]],"sky":[[[0.243,0.135],[0.458,0.135],[0.458,0.165],[0.36,0.165],[0.243,0.205]]],"steam":[0.7,0.4]},
+  "afternoon":{"cat":[0.565,0.63,0.87,0.76],"rain":[[[0.36,0.253],[0.865,0.232],[0.865,0.575],[0.72,0.575],[0.7,0.625],[0.36,0.625]]],"sky":[[[0.5,0.247],[0.865,0.232],[0.865,0.33],[0.73,0.34],[0.6,0.32],[0.53,0.3]]],"steam":null},
+  "sunset":{"cat":[0.253,0.497,0.608,0.707],"rain":[[[0,0],[1,0],[1,0.44],[0.62,0.46],[0.5,0.49],[0,0.49]]],"sky":[[[0,0],[1,0],[1,0.3],[0.8,0.26],[0.6,0.3],[0.37,0.25],[0.2,0.3],[0,0.3]]],"steam":null,"river":[[[0,0.375],[1,0.375],[1,0.445],[0.6,0.46],[0.6,0.49],[0,0.505]]]},
+  "evening":{"cat":[0.325,0.68,0.615,0.795],"rain":[[[0,0],[1,0],[1,0.62],[0,0.62]]],"sky":[[[0.375,0],[0.93,0],[0.93,0.035],[0.6,0.1],[0.38,0.13],[0.4,0.07]]],"steam":null}
+ },
+ "rio":{
+  "midnight":{"cat":[0.37,0.645,0.59,0.765],"rain":[[[0.367,0.105],[0.78,0.112],[0.78,0.392],[0.372,0.392]]],"sky":[[[0.367,0.105],[0.78,0.112],[0.78,0.25],[0.62,0.25],[0.58,0.22],[0.5,0.23],[0.37,0.28]]],"steam":null},
+  "dawn":{"cat":[0.205,0.578,0.645,0.712],"rain":[[[0,0],[1,0],[1,0.43],[0.78,0.43],[0.73,0.42],[0.76,0.565],[0.35,0.565],[0.3,0.5],[0.12,0.44],[0,0.38]]],"sky":[[[0,0],[1,0],[1,0.25],[0.85,0.22],[0.68,0.26],[0.64,0.2],[0.58,0.155],[0.5,0.18],[0.44,0.3],[0.3,0.33],[0,0.33]]],"steam":null,"river":[[[0.45,0.395],[0.73,0.395],[0.73,0.42],[0.77,0.57],[0.47,0.575],[0.45,0.56]]]},
+  "breakfast":{"cat":[0.325,0.515,0.612,0.71],"rain":[[[0.2,0.2],[0.3,0.17],[0.4,0.14],[0.5,0.11],[0.6,0.075],[0.7,0.05],[0.8,0.025],[1,0],[1,0.38],[0.87,0.39],[0.86,0.46],[0.7,0.46],[0.66,0.5],[0.27,0.5],[0.22,0.4],[0.12,0.345],[0.07,0.34],[0.065,0.28],[0.12,0.22]]],"sky":[[[0.3,0.175],[0.4,0.145],[0.5,0.115],[0.6,0.085],[0.62,0.14],[0.7,0.2],[0.75,0.24],[0.6,0.22],[0.45,0.26],[0.4,0.2],[0.27,0.2]]],"steam":null},
+  "morning":{"cat":[0.405,0.52,0.58,0.73],"rain":[[[0.475,0.1],[0.72,0.11],[0.72,0.655],[0.615,0.655],[0.615,0.495],[0.5,0.49],[0.475,0.4]],[[0.765,0.21],[0.83,0.1],[1,0.02],[1,0.68],[0.765,0.6]]],"sky":[[[0.51,0.14],[0.71,0.16],[0.715,0.27],[0.66,0.26],[0.6,0.24],[0.52,0.28]]],"steam":null},
+  "noon":{"cat":[0.332,0.637,0.81,0.76],"rain":[[[0.13,0],[0.195,0],[0.25,0.05],[0.25,0.605],[0.128,0.655]]],"sky":[[[0.2,0.13],[0.25,0.1],[0.25,0.26],[0.2,0.23],[0.15,0.21],[0.13,0.25],[0.13,0.2]]],"steam":null},
+  "afternoon":{"cat":[0.37,0.605,0.545,0.73],"rain":[[[0.3,0.225],[0.5,0.185],[0.7,0.165],[0.8,0.17],[0.95,0.02],[1,0],[1,0.75],[0.65,0.7],[0.56,0.595],[0.46,0.585],[0.44,0.575],[0.3,0.585]]],"sky":[[[0.62,0.2],[0.78,0.18],[0.82,0.2],[1,0.15],[1,0.28],[0.93,0.32],[0.8,0.29],[0.7,0.31],[0.68,0.26]]],"steam":null},
+  "sunset":{"cat":[0.318,0.535,0.607,0.752],"rain":[[[0,0],[0.97,0],[0.6,0.16],[0.575,0.21],[0.6,0.22],[0.83,0.235],[0.83,0.35],[0.78,0.43],[0.73,0.44],[0.75,0.525],[0,0.525]]],"sky":[[[0.1,0.12],[0.4,0.14],[0.5,0.06],[0.65,0],[0.95,0],[0.6,0.15],[0.57,0.21],[0.6,0.28],[0.52,0.26],[0.46,0.31],[0.3,0.34],[0.12,0.34],[0.1,0.2]]],"steam":null,"river":[[[0.15,0.375],[0.75,0.375],[0.7,0.41],[0.5,0.435],[0.14,0.475]]]},
+  "evening":{"cat":[0.258,0.47,0.605,0.708],"rain":[[[0,0],[1,0],[1,0.46],[0,0.46]]],"sky":[[[0.1,0],[1,0],[1,0.1],[0.9,0.13],[0.7,0.13],[0.66,0.22],[0.53,0.2],[0.48,0.13],[0.4,0.17],[0.3,0.2],[0.2,0.14],[0.13,0.09]]],"steam":null}
  }
 };
 
-globalThis.SceneArt={widths:[960,1182],cats:"art/cats.b3cfc3d082.webp",marks:{"paris":{"midnight":"d1e78afe72","dawn":"478efbfa2d","breakfast":"9c17b4c44e","morning":"569bd57b06","noon":"99f640d84f","afternoon":"f52c62b46f","sunset":"0b70ee78d3","evening":"32adc50f9c"},"taipei":{"midnight":"0d84497f5c","yangmingshan":"dfd93f5aa9","dawn":"0becf017bf","tamsui":"883ba1a1bb","breakfast":"c112f1d3ea","nanmen":"ddd9dd8297","morning":"3e392c3911","daan":"3996bccb34","noon":"f21dd4f445","yongkang":"a337914c00","afternoon":"b0dfb77ce9","huashan":"6bbf10dc68","sunset":"fec775b9e9","maokong":"ccfebd7ab4","evening":"b1996964f2","ximen":"9c52e54eea"},"sf":{"midnight":"857c588a47","dawn":"f150d0258d","breakfast":"e9aeaa6ed2","morning":"ed6029740f","noon":"b708f8e911","afternoon":"8cb40e816b","sunset":"00911ef7f8","evening":"2c100a9de3"},"london":{"midnight":"4898b081ab","dawn":"e8ef9f80f3","breakfast":"86aab1a3d3","morning":"bbfa7966e2","noon":"141f0e6a84","afternoon":"fec728aa36","sunset":"d92e6ed7c0","evening":"8802b12630"},"nyc":{"midnight":"63cb77a1b2","dawn":"38413521dd","breakfast":"78ca58d915","morning":"3e1ac103a5","noon":"c4bb29c242","afternoon":"2a27535aba","sunset":"78db58ad55","evening":"1edfdc967a"},"kyoto":{"midnight":"da91a36f1a","dawn":"9847f5600a","breakfast":"3ef06d9b84","morning":"720a26f117","noon":"a41da24be7","afternoon":"7e93164d3c","sunset":"31ae2d0936","evening":"2044985b36"},"venice":{"midnight":"6d3729281b","dawn":"5f13f03a78","breakfast":"17e5327d30","morning":"5aa4d4d814","noon":"8c06506084","afternoon":"978035ddb5","sunset":"db11440f50","evening":"573773bc31"},"istanbul":{"midnight":"966d7d8fe1","dawn":"d694c68ad2","breakfast":"58a6092999","morning":"158ad7601e","noon":"2083bd7021","afternoon":"9d90eec018","sunset":"0e563b6f73","evening":"7bd80b544a"},"sydney":{"midnight":"7000141ebb","dawn":"523082d3d1","breakfast":"66f894ed8c","morning":"ac8e05b6e6","noon":"e461e45857","afternoon":"627b7c7a27","sunset":"f9ad829d20","evening":"91f9b7fbe3"},"shanghai":{"midnight":"235397e50c","dawn":"fdde903099","breakfast":"c0915b76c6","morning":"26d8d988b2","noon":"3511a05fe8","afternoon":"af7da371ed","sunset":"276a19c38f","evening":"f4423bf6ce"}},url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp"};
+/* Generated from cities/*.json by scripts/make-site.mjs. Do not edit. */
+globalThis.SceneArt={widths:[960,1182],cats:"art/cats.f6577820c6.webp",marks:{"paris":{"midnight":"d1e78afe72","dawn":"478efbfa2d","breakfast":"9c17b4c44e","morning":"569bd57b06","noon":"99f640d84f","afternoon":"f52c62b46f","sunset":"0b70ee78d3","evening":"32adc50f9c"},"taipei":{"midnight":"0d84497f5c","yangmingshan":"dfd93f5aa9","dawn":"0becf017bf","tamsui":"883ba1a1bb","breakfast":"c112f1d3ea","nanmen":"ddd9dd8297","morning":"3e392c3911","daan":"3996bccb34","noon":"f21dd4f445","yongkang":"a337914c00","afternoon":"b0dfb77ce9","huashan":"6bbf10dc68","sunset":"fec775b9e9","maokong":"ccfebd7ab4","evening":"b1996964f2","ximen":"9c52e54eea"},"sf":{"midnight":"857c588a47","dawn":"f150d0258d","breakfast":"e9aeaa6ed2","morning":"ed6029740f","noon":"b708f8e911","afternoon":"8cb40e816b","sunset":"00911ef7f8","evening":"2c100a9de3"},"london":{"midnight":"4898b081ab","dawn":"e8ef9f80f3","breakfast":"86aab1a3d3","morning":"bbfa7966e2","noon":"141f0e6a84","afternoon":"fec728aa36","sunset":"d92e6ed7c0","evening":"8802b12630"},"nyc":{"midnight":"63cb77a1b2","dawn":"38413521dd","breakfast":"78ca58d915","morning":"3e1ac103a5","noon":"c4bb29c242","afternoon":"2a27535aba","sunset":"78db58ad55","evening":"1edfdc967a"},"kyoto":{"midnight":"da91a36f1a","dawn":"9847f5600a","breakfast":"3ef06d9b84","morning":"720a26f117","noon":"a41da24be7","afternoon":"7e93164d3c","sunset":"31ae2d0936","evening":"2044985b36"},"venice":{"midnight":"6d3729281b","dawn":"5f13f03a78","breakfast":"17e5327d30","morning":"5aa4d4d814","noon":"8c06506084","afternoon":"978035ddb5","sunset":"db11440f50","evening":"573773bc31"},"istanbul":{"midnight":"966d7d8fe1","dawn":"d694c68ad2","breakfast":"58a6092999","morning":"158ad7601e","noon":"2083bd7021","afternoon":"9d90eec018","sunset":"0e563b6f73","evening":"7bd80b544a"},"sydney":{"midnight":"7000141ebb","dawn":"523082d3d1","breakfast":"66f894ed8c","morning":"ac8e05b6e6","noon":"e461e45857","afternoon":"627b7c7a27","sunset":"f9ad829d20","evening":"91f9b7fbe3"},"shanghai":{"midnight":"235397e50c","dawn":"fdde903099","breakfast":"c0915b76c6","morning":"26d8d988b2","noon":"3511a05fe8","afternoon":"af7da371ed","sunset":"276a19c38f","evening":"f4423bf6ce"},"marrakech":{"midnight":"a7bb5794e5","dawn":"a813f41293","breakfast":"afb95db294","morning":"2938f8590d","noon":"469d2d6615","afternoon":"153b489142","sunset":"cd87c83fb2","evening":"80574af7b4"},"lisbon":{"midnight":"5b87acd584","dawn":"12ae45b568","breakfast":"80f8598348","morning":"7ff38476d7","noon":"38523174ed","afternoon":"74cc3eee65","sunset":"65ee2be058","evening":"e6d0c0a3e0"},"rio":{"midnight":"241eea5266","dawn":"42c2de492e","breakfast":"ef1da83143","morning":"5c982ce072","noon":"b6b6bb34a6","afternoon":"829ba2f11e","sunset":"6d49747db5","evening":"4468c87b91"}},url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp"};
 
-/* Which scene belongs to which local minute, and which city is today's window.
+/* Which scene belongs to which local minute, and which city the changing window shows.
    Dawn and dusk follow the real sun; everything between them follows the clock. */
 globalThis.DayPlan=(()=>{
  const C=CityCatalog,DAY=86400000,RAD=Math.PI/180;
  const FIXED=[0,300,420,540,720,840,1020,1140,1440],SHORTEST=20;
- // Each city's "daily" number: neighbouring days are far apart in place and light. New cities go last.
- const ROTATION=Object.keys(C).sort((a,b)=>C[a].daily-C[b].daily);
+ // Scenes by period. A period may hold any number of them, in any order in the file.
+ const PERIODS=Object.fromEntries(Object.entries(C).map(([city,{scenes}])=>[city,FIXED.slice(1).map((end,slot)=>scenes.flatMap((s,i)=>s.start>=FIXED[slot]&&s.start<end?[i]:[]))]));
  const formatters={},days=new Map(),recent=new Map();
  function local(city,instant){
   const f=formatters[city]??=new Intl.DateTimeFormat('en-GB',{timeZone:C[city].zone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -255,13 +316,13 @@ globalThis.DayPlan=(()=>{
  }
  function forDay(city,day){
   const key=city+day;if(days.has(key))return days.get(key);
-  const edges=cuts(city,day),per=C[city].scenes.length/8,plan=[];
-  // A city with two scenes per period swaps their order daily, so the same hour
-  // shows a different scene tomorrow while a whole day still contains them all.
-  for(let slot=0;slot<8;slot++)for(let part=0;part<per;part++){
-   const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/per);
-   plan.push(Object.freeze({index:slot*per+(part+day)%per,start:cut(part),end:cut(part+1)}));
-  }
+  const edges=cuts(city,day),plan=[];
+  // Scenes that share a period take turns daily, so the same hour shows a
+  // different scene tomorrow while a whole day still contains them all.
+  PERIODS[city].forEach((list,slot)=>list.forEach((_,part)=>{
+   const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/list.length);
+   plan.push(Object.freeze({index:list[(part+day)%list.length],start:cut(part),end:cut(part+1)}));
+  }));
   if(days.size>40)days.clear();days.set(key,Object.freeze(plan));return days.get(key);
  }
  const has=(city,count)=>Boolean(C[city])&&(count===undefined||C[city].scenes.length===count);
@@ -272,9 +333,18 @@ globalThis.DayPlan=(()=>{
  function at(city,instant){const now=local(city,instant),s=forDay(city,now.day).find(v=>now.minute>=v.start&&now.minute<v.end);return {...s,minute:now.minute};}
  // The visitor's own calendar day, so the window changes at their midnight.
  const calendarDay=(date=new Date())=>Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/DAY;
- function guest(host,day=calendarDay()){const others=ROTATION.filter(c=>c!==host);return others[((day%others.length)+others.length)%others.length];}
+ // A random city for every visit. None comes back before the others have been seen,
+ // so a newly added city turns up soon.
+ function draw(host,seen=[],random=Math.random){
+  const others=Object.keys(C).filter(c=>c!==host);let past=seen.filter(c=>C[c]),fresh=others.filter(c=>!past.includes(c));
+  if(!fresh.length){past=past.slice(-1);fresh=others.filter(c=>c!==past[0]);}
+  const city=fresh[Math.floor(random()*fresh.length)];return {city,seen:[...past,city]};
+ }
+ const SEEN='quiet-hours.seen-cities.v1';
+ function guest(host){let seen=[];try{const saved=JSON.parse(localStorage.getItem(SEEN));if(Array.isArray(saved))seen=saved;}catch{}
+  const next=draw(host,seen);try{localStorage.setItem(SEEN,JSON.stringify(next.seen));}catch{}return next.city;}
  const home=(zone=Intl.DateTimeFormat().resolvedOptions().timeZone)=>Object.keys(C).find(c=>C[c].zone===zone)||'taipei';
- return Object.freeze({ROTATION,FIXED,has,sun,segments,at,calendarDay,guest,home});
+ return Object.freeze({FIXED,has,sun,segments,at,calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
 })();
 
 globalThis.PairedDay=(()=>{
@@ -306,23 +376,68 @@ globalThis.PairedDay=(()=>{
   return Object.freeze({zones,cityOf,minute,indexAt,nextInstant,advance,difference,differenceBetween});
 })();
 
-/* Optional background music for the paired view. Nothing downloads until play. */
+/* Optional background music: a random song on every visit, each one blending into the next.
+   Nothing downloads until play. To add a song, put the file in assets/music and name it here. */
 globalThis.Ambience=(()=>{
  const tracks={paris:{name:'Afternoon by the Seine',file:'assets/music/paris-afternoon-seine.mp3'},taipei:{name:'淡水河岸的暮色',file:'assets/music/taipei-riverside-dusk.mp3'}};
- // Prefer music from a city on screen; when both or neither have some, take turns daily.
- function pick(cities,day){const shown=cities.filter(c=>tracks[c]),list=shown.length?shown:Object.keys(tracks);return list[day%list.length];}
- function create({base='',onState=()=>{},audio=new Audio()}={}){
-  let city=null,playing=false,volume=.25,token=0,timer=null;audio.preload='none';audio.loop=true;audio.volume=0;
-  const report=error=>onState({playing,name:city?tracks[city].name:'',error:Boolean(error)});
-  function fade(target,ms,done){clearInterval(timer);const from=audio.volume,begin=Date.now();timer=setInterval(()=>{const t=Math.min(1,(Date.now()-begin)/ms);audio.volume=from+(target-from)*t;if(t===1){clearInterval(timer);done?.();}},25);}
-  async function play(next){
-   const request=++token;if(city!==next){audio.pause();audio.volume=0;audio.src=base+tracks[next].file;city=next;}
-   try{await audio.play();}catch{if(request===token){playing=false;report(true);}return;}
-   if(request!==token)return;playing=true;report();fade(volume,1000);
+ // Seconds: fade in, fade out, overlap between songs, and how early the next one starts loading.
+ const IN=3,OUT=1.6,CROSS=9,AHEAD=40,LAST='quiet-hours.last-song.v1';
+ function pick(last,random=Math.random){const list=Object.keys(tracks).filter(t=>t!==last);return list[Math.floor(random()*list.length)]||last;}
+ const remember=track=>{try{localStorage.setItem(LAST,track);}catch{}},lastSong=()=>{try{return localStorage.getItem(LAST);}catch{return null;}};
+ function create({base='',onState=()=>{},random=Math.random,newAudio=()=>new Audio(),Context=globalThis.AudioContext||globalThis.webkitAudioContext}={}){
+  let context=null,decks=null,active=0,playing=false,volume=.25,token=0,stopTimer,upcoming=null,crossing=false,alone=false;
+  const report=error=>onState({playing,name:decks?.[active].track?tracks[decks[active].track].name:'',error:Boolean(error)});
+  // The sound engine moves the volume, so a busy page cannot make a fade step or stall.
+  // A new curve always starts from the level that is heard now.
+  function level(deck,value,seconds){
+   if(!deck.gain){deck.audio.volume=value;return;}
+   const now=context.currentTime,g=deck.gain.gain;g.cancelScheduledValues(now);g.setTargetAtTime(value,now,seconds/5);
   }
-  function pause(){token++;playing=false;report();fade(0,400,()=>audio.pause());}
-  audio.addEventListener('error',()=>{if(!playing)return;playing=false;report(true);});
-  return {play,pause,isPlaying:()=>playing,setVolume(value){volume=Math.max(0,Math.min(1,value));if(playing)fade(volume,150);}};
+  function open(){
+   if(decks)return;try{context=Context?new Context({latencyHint:'playback'}):null;}catch{context=null;}
+   decks=[0,1].map(()=>{const audio=newAudio(),deck={audio,gain:null,track:null,heard:false};audio.preload='none';
+    if(context){deck.gain=context.createGain();deck.gain.gain.value=0;context.createMediaElementSource(audio).connect(deck.gain).connect(context.destination);}else audio.volume=0;
+    const current=()=>playing&&decks[active]===deck;
+    audio.addEventListener('timeupdate',()=>{if(current())watch(deck);});
+    // The next song could not start by itself: use this player, which may already play.
+    audio.addEventListener('ended',()=>{if(current()&&!crossing)begin(active,upcoming||pick(deck.track,random),token);});
+    audio.addEventListener('error',()=>{if(!current()||!deck.track)return;playing=false;token++;report(true);});
+    // After a gap in the download, come back gently.
+    audio.addEventListener('waiting',()=>{if(current()&&deck.heard)level(deck,0,.4);});
+    audio.addEventListener('playing',()=>{if(current()&&deck.heard)level(deck,volume,IN);});
+    return deck;});
+  }
+  // Start silently inside the click, and only fade in once enough has been downloaded.
+  const ready=audio=>audio.readyState>=4?Promise.resolve():new Promise(done=>{const timer=setTimeout(done,5000);audio.addEventListener('canplaythrough',()=>{clearTimeout(timer);done();},{once:true});});
+  function load(deck,track){if(deck.track===track)return;deck.track=track;deck.heard=false;deck.audio.src=base+tracks[track].file;}
+  async function begin(index,track,request,fade=IN){
+   const deck=decks[index];load(deck,track);if(deck.audio.ended)deck.audio.currentTime=0;
+   await deck.audio.play();await ready(deck.audio);if(request!==token){if(!playing)deck.audio.pause();return false;}
+   deck.heard=true;active=index;upcoming=null;remember(track);level(deck,volume,fade);report();return true;
+  }
+  function watch(deck){
+   const left=deck.audio.duration-deck.audio.currentTime;if(!(left<AHEAD))return;
+   const other=decks[1-active];if(!upcoming){upcoming=pick(deck.track,random);other.track=null;level(other,0,.05);load(other,upcoming);other.audio.preload='auto';other.audio.load?.();}
+   if(left<CROSS&&!crossing&&!alone)cross(deck);
+  }
+  async function cross(from){
+   const request=token;crossing=true;
+   try{if(await begin(1-active,upcoming,request,CROSS/1.5)){level(from,0,CROSS);setTimeout(()=>{if(decks[active]!==from)from.audio.pause();},CROSS*1200);}}
+   catch{alone=true;if(from.audio.ended&&request===token)begin(active,upcoming,request).catch(()=>{playing=false;report(true);});}
+   finally{crossing=false;}
+  }
+  async function play(){
+   const request=++token;clearTimeout(stopTimer);open();context?.resume?.()?.catch?.(()=>{});playing=true;
+   try{await begin(active,decks[active].track||pick(lastSong(),random),request);}
+   catch{if(request===token){playing=false;report(true);}}
+  }
+  function pause(){
+   token++;playing=false;report();if(!decks)return;for(const deck of decks)level(deck,0,OUT);
+   clearTimeout(stopTimer);stopTimer=setTimeout(()=>{for(const deck of decks)deck.audio.pause();context?.suspend?.()?.catch?.(()=>{});},OUT*1100);
+  }
+  // Phones stop the sound engine during a call or in the background.
+  globalThis.document?.addEventListener?.('visibilitychange',()=>{if(playing&&!document.hidden)context?.resume?.()?.catch?.(()=>{});});
+  return {play,pause,isPlaying:()=>playing,setVolume(value){volume=Math.max(0,Math.min(1,value));if(playing&&decks[active].heard)level(decks[active],volume,.4);}};
  }
  return Object.freeze({tracks,pick,create});
 })();
@@ -607,7 +722,7 @@ globalThis.SceneWindow=(()=>{
   function save(){try{localStorage.setItem(storageKey(),JSON.stringify({held,index,weatherMode,keep:1}));}catch{}}
   function restore(){
    held=false;weatherMode='auto';let saved=null;try{saved=JSON.parse(localStorage.getItem(storageKey()));}catch{}
-   // Today's window changes daily, so its hold lasts for the visit only.
+   // The random window changes with every visit, so its hold lasts for the visit only.
    if(saved?.held===true&&scenes[saved.index]&&(whole||(!daily&&saved.keep===1))){held=true;index=saved.index;}
    if(saved?.weatherMode==='auto'||WEATHERS[saved?.weatherMode])weatherMode=saved.weatherMode;
   }
@@ -696,7 +811,7 @@ globalThis.SceneWindow=(()=>{
 
   function paint(){
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
-   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 今天的窗':'')+(held?' · 固定風景':''));
+   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
    setText('title',scene.title);setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
@@ -711,7 +826,7 @@ globalThis.SceneWindow=(()=>{
   function build(){
    const button=(html,data)=>{const node=element('button');node.innerHTML=html;Object.assign(node.dataset,data);return node;};
    const kinds=[button('即時',{weather:'auto'}),...Object.entries(WEATHERS).map(([kind,name])=>button(WeatherNow.icon(kind)+'<span>'+name+'</span>',{weather:kind}))];
-   const options=scenes.map((s,i)=>{const node=button(`<img src="${base+SceneArt.url(city,s.id,SceneArt.widths[0])}" alt="" loading="lazy" width="960" height="1080"><strong>${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small>`,{scene:String(i)});node.className='scene-option';return node;});
+   const order=DayPlan.byPeriod(city),options=order.map(i=>{const s=scenes[i];const node=button(`<img src="${base+SceneArt.url(city,s.id,SceneArt.widths[0])}" alt="" loading="lazy" width="960" height="1080"><strong>${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small>`,{scene:String(i)});node.className='scene-option';return node;});
    for(const node of kinds)node.addEventListener('click',()=>{weatherMode=node.dataset.weather;save();if(weatherMode==='auto')refreshWeather();if(!moving)settle();paint();});
    options.forEach((node,i)=>node.addEventListener('click',()=>{openPanel(false);onPick(i);}));
    part('weathers').replaceChildren(...kinds);part('scenes').replaceChildren(...options);setText('panel-title',CityCatalog[city].name+' · 選景與天氣');built=[...kinds,...options];
@@ -752,19 +867,19 @@ globalThis.SceneWindow=(()=>{
  const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;},attr=(id,key,value)=>{value=String(value);if($(id).getAttribute(key)!==value)$(id).setAttribute(key,value);};
  document.body.classList.toggle('single',Boolean(only));if(only)$('right').remove();
 
- // Which two cities. daily: one window changes city every day. pinned: the visitor chose both.
+ // Which two cities. daily: one window shows a random city, another one on every visit and every midnight. pinned: the visitor chose both.
  // link: the address names a pair, shown for this visit without changing a choice.
  const PREF='quiet-hours.pair.v3',saved=read(PREF),pairOf=value=>{const left=cityOf(value?.left),right=cityOf(value?.right);return left&&right&&left!==right?{left,right}:null;};
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right),oldPair=pairOf(read('quiet-hours.pair.v2')),asked={left:cityOf(params.get('left')),right:cityOf(params.get('right'))};
  let kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
  if(saved?.mode==='daily'){host=cityOf(saved.host)||host;dailySlot=saved.side==='right'?'right':'left';bookmark=pairOf(saved.bookmark);}
- const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host,today),[other(dailySlot)]:host});
+ const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host),[other(dailySlot)]:host});
  if(only){kind='single';slots={left:only};}
  // Earlier versions wrote the pair into every address, so an old bookmark of a
  // visitor who has since chosen the daily window must not freeze it again.
  else if((asked.left||asked.right)&&!samePair(asked,bookmark)){
-  const start=savedPair||dailyPair();slots={left:asked.left||start.left,right:asked.right||start.right};
-  if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)],today);}
+  const start=savedPair||(asked.left&&asked.right?asked:dailyPair());slots={left:asked.left||start.left,right:asked.right||start.right};
+  if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)]);}
   kind=samePair(slots,savedPair)?'pinned':'link';
  }else if(savedPair){kind='pinned';slots=savedPair;}else slots=dailyPair();
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
@@ -781,10 +896,10 @@ globalThis.SceneWindow=(()=>{
  function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));}
  function loadSlot(slot){windows[slot].load(slots[slot],{daily:kind==='daily'&&slot===dailySlot});}
  function setSlot(slot,city){if(slots[slot]===city)return;slots[slot]=city;loadSlot(slot);}
- function startDaily(slot,nextHost){kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
-  // Load even the same city again, because a daily window forgets its hold.
-  slots[slot]=DayPlan.guest(host,today);loadSlot(slot);savePair();}
- function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily')setSlot(dailySlot,DayPlan.guest(host,today));}
+ function startDaily(slot,nextHost){const stay=kind==='daily'&&slots[slot]!==nextHost;kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
+  // Choosing a new city for the other window leaves the random one as it is.
+  if(!stay){slots[slot]=DayPlan.guest(host);loadSlot(slot);}savePair();}
+ function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily')setSlot(dailySlot,DayPlan.guest(host));}
  function jump(slot,index){instant=M.nextInstant(slots[slot],instant,index);mode='preview';sync(slot,index);ui();wake();}
  const next=slot=>jump(slot,windows[slot].nextIndex());
  function goLive(release){instant=Date.now();mode='live';sync(null,null,release);ui();}
@@ -812,7 +927,7 @@ globalThis.SceneWindow=(()=>{
    else if(!picked)return;
    else if(kind==='daily'&&physical!==dailySlot)startDaily(dailySlot,picked);
    else{const before=slots[physical],changed=kind==='daily';kind='pinned';slots[physical]=picked;if(slots[other(physical)]===picked)setSlot(other(physical),before);if(changed||before!==picked)loadSlot(physical);savePair();}
-   closeOffer();music.follow();sync();ui();wake();});
+   closeOffer();sync();ui();wake();});
   $(side+'-next').addEventListener('click',()=>next(slot()));
   $(side+'-hold').addEventListener('click',()=>{windows[slot()].hold();ui();wake();});
   $(side+'-scenes').addEventListener('click',()=>{setAbout(false);closePanels();windows[slot()].openPanel(true);wake();});
@@ -836,13 +951,12 @@ globalThis.SceneWindow=(()=>{
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}
  function offerDaily(){if(only||saved||!oldPair)return;const times=(read('quiet-hours.daily-offer')||0)+1;write('quiet-hours.daily-offer',times);if(times>3)return;$('daily-offer').hidden=false;offerTimer=setTimeout(closeOffer,30000);}
- $('offer-daily').addEventListener('click',()=>{const pair={...slots},home=DayPlan.home(),keep=slots.left===home?'left':'right';bookmark=pair;startDaily(other(keep),slots[keep]);closeOffer();music.follow();sync();ui();wake();});
+ $('offer-daily').addEventListener('click',()=>{const pair={...slots},home=DayPlan.home(),keep=slots.left===home?'left':'right';bookmark=pair;startDaily(other(keep),slots[keep]);closeOffer();sync();ui();wake();});
  $('offer-keep').addEventListener('click',()=>{kind='pinned';savePair();closeOffer();wake();});
- const music=(()=>{let player=null;const choice=()=>Ambience.pick(Object.values(slots),today);
+ (()=>{let player=null;
   function show({playing,name,error}){attr('music','aria-pressed',playing);attr('music','aria-label',playing?'暫停音樂':'播放音樂');attr('music','title',playing?'播放中 · '+name:'播放音樂');text('music-name',error?'音樂未能播放，請再試一次':playing?'播放中 · '+name:'未播放');}
-  $('music').addEventListener('click',()=>{player??=Ambience.create({base,onState:show});if(player.isPlaying())player.pause();else{text('music-name','準備音樂…');player.setVolume($('music-volume').value/100);player.play(choice());}wake();});
-  $('music-volume').addEventListener('input',()=>{player?.setVolume($('music-volume').value/100);wake();});
-  return {follow(){if(player?.isPlaying())player.play(choice());}};})();
+  $('music').addEventListener('click',()=>{player??=Ambience.create({base,onState:show});if(player.isPlaying())player.pause();else{text('music-name','準備音樂…');player.setVolume($('music-volume').value/100);player.play();}wake();});
+  $('music-volume').addEventListener('input',()=>{player?.setVolume($('music-volume').value/100);wake();});})();
  // The browser drops a wake lock whenever the page is hidden, so ask again on return.
  const awake=(()=>{const box=$('keep-awake'),supported='wakeLock' in navigator;let lock=null;box.disabled=!supported;if(!supported)text('awake-note','這個瀏覽器不支援，請調整系統的螢幕關閉時間。');box.checked=supported&&read('quiet-hours.keep-awake')===true;
   async function update(){if(!supported||document.hidden)return;if(!box.checked){await lock?.release();lock=null;return;}if(lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen');text('awake-note','');if(!box.checked)update();}catch{text('awake-note','系統目前不允許，可能是省電模式。');}}

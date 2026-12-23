@@ -5,7 +5,6 @@
   "point": [31.22222,121.45806],
   "path": "shanghai-eight",
   "order": 10,
-  "daily": 1,
   "aliases": {"has":["shanghai"],"is":["sha","pvg","上海"]},
   "artwork": "artwork/shanghai-eight",
   "scenes": [

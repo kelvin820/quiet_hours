@@ -1,10 +1,10 @@
-/* Which scene belongs to which local minute, and which city is today's window.
+/* Which scene belongs to which local minute, and which city the changing window shows.
    Dawn and dusk follow the real sun; everything between them follows the clock. */
 globalThis.DayPlan=(()=>{
  const C=CityCatalog,DAY=86400000,RAD=Math.PI/180;
  const FIXED=[0,300,420,540,720,840,1020,1140,1440],SHORTEST=20;
- // Each city's "daily" number: neighbouring days are far apart in place and light. New cities go last.
- const ROTATION=Object.keys(C).sort((a,b)=>C[a].daily-C[b].daily);
+ // Scenes by period. A period may hold any number of them, in any order in the file.
+ const PERIODS=Object.fromEntries(Object.entries(C).map(([city,{scenes}])=>[city,FIXED.slice(1).map((end,slot)=>scenes.flatMap((s,i)=>s.start>=FIXED[slot]&&s.start<end?[i]:[]))]));
  const formatters={},days=new Map(),recent=new Map();
  function local(city,instant){
   const f=formatters[city]??=new Intl.DateTimeFormat('en-GB',{timeZone:C[city].zone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -28,13 +28,13 @@ globalThis.DayPlan=(()=>{
  }
  function forDay(city,day){
   const key=city+day;if(days.has(key))return days.get(key);
-  const edges=cuts(city,day),per=C[city].scenes.length/8,plan=[];
-  // A city with two scenes per period swaps their order daily, so the same hour
-  // shows a different scene tomorrow while a whole day still contains them all.
-  for(let slot=0;slot<8;slot++)for(let part=0;part<per;part++){
-   const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/per);
-   plan.push(Object.freeze({index:slot*per+(part+day)%per,start:cut(part),end:cut(part+1)}));
-  }
+  const edges=cuts(city,day),plan=[];
+  // Scenes that share a period take turns daily, so the same hour shows a
+  // different scene tomorrow while a whole day still contains them all.
+  PERIODS[city].forEach((list,slot)=>list.forEach((_,part)=>{
+   const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/list.length);
+   plan.push(Object.freeze({index:list[(part+day)%list.length],start:cut(part),end:cut(part+1)}));
+  }));
   if(days.size>40)days.clear();days.set(key,Object.freeze(plan));return days.get(key);
  }
  const has=(city,count)=>Boolean(C[city])&&(count===undefined||C[city].scenes.length===count);
@@ -45,7 +45,16 @@ globalThis.DayPlan=(()=>{
  function at(city,instant){const now=local(city,instant),s=forDay(city,now.day).find(v=>now.minute>=v.start&&now.minute<v.end);return {...s,minute:now.minute};}
  // The visitor's own calendar day, so the window changes at their midnight.
  const calendarDay=(date=new Date())=>Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/DAY;
- function guest(host,day=calendarDay()){const others=ROTATION.filter(c=>c!==host);return others[((day%others.length)+others.length)%others.length];}
+ // A random city for every visit. None comes back before the others have been seen,
+ // so a newly added city turns up soon.
+ function draw(host,seen=[],random=Math.random){
+  const others=Object.keys(C).filter(c=>c!==host);let past=seen.filter(c=>C[c]),fresh=others.filter(c=>!past.includes(c));
+  if(!fresh.length){past=past.slice(-1);fresh=others.filter(c=>c!==past[0]);}
+  const city=fresh[Math.floor(random()*fresh.length)];return {city,seen:[...past,city]};
+ }
+ const SEEN='quiet-hours.seen-cities.v1';
+ function guest(host){let seen=[];try{const saved=JSON.parse(localStorage.getItem(SEEN));if(Array.isArray(saved))seen=saved;}catch{}
+  const next=draw(host,seen);try{localStorage.setItem(SEEN,JSON.stringify(next.seen));}catch{}return next.city;}
  const home=(zone=Intl.DateTimeFormat().resolvedOptions().timeZone)=>Object.keys(C).find(c=>C[c].zone===zone)||'taipei';
- return Object.freeze({ROTATION,FIXED,has,sun,segments,at,calendarDay,guest,home});
+ return Object.freeze({FIXED,has,sun,segments,at,calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
 })();
