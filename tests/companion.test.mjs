@@ -5,10 +5,10 @@ import {readFile,stat} from 'node:fs/promises';
 await import('../dist/two-cities/ambience.js');
 await import('../dist/two-cities/visit.js');
 const flush=()=>new Promise(r=>setImmediate(r));
-test('every visit opens with the homecoming suite in order, then the other songs, and all files exist',async()=>{
- const A=globalThis.Ambience,all=Object.keys(A.tracks),order=[A.next(null)];while(order.length<all.length)order.push(A.next(order.at(-1)));
- assert.deepEqual(order.slice(0,7).map(k=>A.tracks[k].name),['望春風','六月茉莉','四季紅','雨夜花','月夜愁','滿面春風','燒肉粽']);assert.equal(new Set(order).size,all.length);assert.equal(A.next(order.at(-1)),order[0]);
- for(const t of Object.values(A.tracks))assert.ok((await stat(new URL('../dist/'+t.file,import.meta.url))).size>1e6);
+test('the homecoming suite repeats by itself, and suite 2 holds the other songs',async()=>{
+ const A=globalThis.Ambience,round=set=>{const o=[A.next(null,set)];for(let k=A.next(o[0]);k!==o[0]&&o.length<50;k=A.next(k))o.push(k);return o;},home=round('home'),second=round('second');
+ assert.deepEqual(home.map(k=>A.tracks[k].name),['望春風','六月茉莉','四季紅','雨夜花','月夜愁','滿面春風','燒肉粽']);assert.equal(second.length,11);assert.deepEqual(second.slice(0,3).map(k=>A.tracks[k].name),['Returning at Dusk','Stillness at the Threshold','The Door Left Ajar']);
+ assert.equal(new Set([...home,...second]).size,Object.keys(A.tracks).length);assert.equal(A.saved(),'home');for(const t of Object.values(A.tracks))assert.ok((await stat(new URL('../dist/'+t.file,import.meta.url))).size>1e6);
 });
 // Two stand-in players and a sound engine that writes down every volume curve.
 function sound({refuse=()=>false}={}){
@@ -34,13 +34,23 @@ test('when a phone refuses a second player, the first one carries on with the ne
  const {player,audios}=sound({refuse:(a,all)=>a===all[1]});player.play();audios[0].readyState=4;audios[0].emit('canplaythrough');await flush();const first=audios[0].src;
  audios[0].currentTime=177.5;audios[0].emit('timeupdate');await flush();audios[0].emit('timeupdate');await flush();assert.equal(audios[1].plays,1);audios[0].ended=true;audios[0].emit('ended');await flush();assert.notEqual(audios[0].src,first);assert.equal(audios[0].plays,2);assert.equal(player.isPlaying(),true);player.pause();
 });
+test('choosing the other suite blends into its first song, also on phones and while paused',async()=>{
+ const first=A=>new RegExp(Ambience.tracks[Ambience.next(null,A)].file+'$');
+ const {player,audios,curves}=sound();player.play();audios[0].readyState=4;audios[0].emit('canplaythrough');await flush();player.choose('second');audios[1].readyState=4;audios[1].emit('canplaythrough');await flush();
+ assert.match(audios[1].src,first('second'));assert.equal(audios[1].paused,false);assert.equal(curves[0].at(-1)[0],0);assert.ok(curves[1].at(-1)[0]>0);
+ audios[1].currentTime=145;audios[1].emit('timeupdate');assert.match(audios[0].src,/stillness/);
+ player.pause();player.choose('home');player.play();await flush();assert.match(audios[1].src,first('home'));player.pause();
+ // Changing back before the other song is ready keeps the current one.
+ const quick=sound();quick.player.play();quick.audios[0].readyState=4;await flush();quick.player.choose('second');quick.player.choose('home');quick.audios[1].emit('canplaythrough');await flush();assert.equal(quick.audios[1].paused,true);assert.ok(quick.curves[0].at(-1)[0]>0);quick.player.pause();
+ const phone=sound({refuse:(a,all)=>a===all[1]});phone.player.play();phone.audios[0].readyState=4;await flush();phone.player.choose('second');await flush();await flush();assert.match(phone.audios[0].src,first('second'));assert.equal(phone.player.isPlaying(),true);phone.player.pause();
+});
 test('pausing fades out, cancels a slow start, and a refused start is reported',async()=>{
  const slow=sound();slow.player.play();await flush();slow.player.pause();slow.audios[0].emit('canplaythrough');await flush();assert.equal(slow.player.isPlaying(),false);assert.equal(slow.audios[0].paused,true);assert.deepEqual(slow.curves[0].map(c=>c[0]),[0]);
  const blocked=sound({refuse:()=>true});await blocked.player.play();assert.equal(blocked.states.at(-1).error,true);assert.equal(blocked.player.isPlaying(),false);
 });
 test('every song is evened out without clipping, and borrowed songs are credited on each page',async()=>{
  const pages=await Promise.all(['index.html','two-cities/index.html','next/index.html'].map(p=>readFile(new URL('../dist/'+p,import.meta.url),'utf8')));
- assert.equal(Object.keys(Ambience.tracks).length,15);for(const t of Object.values(Ambience.tracks)){assert.ok(t.gain>=1&&t.gain<=2);if(!t.source)continue;for(const page of pages)for(const part of [t.source,t.name,t.by,t.license])assert.ok(page.includes(part),t.name+' '+part);for(const page of pages)assert.ok(!page.includes('href="undefined"'));}
+ assert.equal(Object.keys(Ambience.tracks).length,18);for(const t of Object.values(Ambience.tracks)){assert.ok(t.gain>=.8&&t.gain<=2);if(!t.source)continue;for(const page of pages)for(const part of [t.source,t.name,t.by,t.license])assert.ok(page.includes(part),t.name+' '+part);for(const page of pages)assert.ok(!page.includes('href="undefined"'));}
  const {player,audios,curves}=sound();player.play();audios[0].readyState=4;await flush();player.setVolume(.5);const t=Object.values(Ambience.tracks).find(t=>audios[0].src.endsWith(t.file));assert.equal(curves[0].at(-1)[0],.5*t.gain);player.pause();
 });
 test('visits are labelled by days since the first day and hold no other data',()=>{
@@ -72,5 +82,5 @@ test('production server revalidates code, caches artwork and serves audio ranges
 });
 test('install manifest and share card point at real files',async()=>{
  const m=JSON.parse(await readFile(new URL('../dist/manifest.webmanifest',import.meta.url),'utf8'));for(const i of m.icons){const png=await readFile(new URL('../dist/'+i.src,import.meta.url));assert.equal(png.readUInt32BE(16)+'x'+png.readUInt32BE(20),i.sizes);}
- for(const page of ['index.html','two-cities/index.html']){const html=await readFile(new URL('../dist/'+page,import.meta.url),'utf8');assert.match(html,/assets\/share-card\.jpg/);assert.match(html,/manifest\.webmanifest/);assert.match(html,/two-cities\/day-plan\.js|src="day-plan\.js"/);}
+ for(const page of ['index.html','two-cities/index.html']){const html=await readFile(new URL('../dist/'+page,import.meta.url),'utf8');assert.match(html,/assets\/share-card\.jpg/);assert.match(html,/manifest\.webmanifest/);assert.match(html,/next\/app\.\w+\.js/);}
 });

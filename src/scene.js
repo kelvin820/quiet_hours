@@ -17,7 +17,7 @@ globalThis.SceneWindow=(()=>{
  function trace(ctx,points,w,h){points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h));ctx.closePath();}
  function clip(ctx,regions,w,h){ctx.beginPath();for(const points of regions)trace(ctx,points,w,h);ctx.clip();}
 
- function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{}}={}){
+ function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>''}={}){
   const parts={},part=name=>parts[name]??=root.querySelector('[data-part="'+name+'"]');
   const setText=(name,value)=>{if(part(name).textContent!==value)part(name).textContent=value;};
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
@@ -86,6 +86,10 @@ globalThis.SceneWindow=(()=>{
    }catch(error){if(token!==request)return;part('loading').hidden=true;part('error').hidden=false;retryTimer=setTimeout(()=>show(index),RETRY);console.error(error);}
   }
 
+  // A window named after someone shows that name, with the city in the line beside it.
+  const cityLabel=()=>nameOf(city)||CityCatalog[city].name;
+  function relabel(){if(!city)return;setText('city',cityLabel());root.setAttribute('aria-label',cityLabel()+' · '+scenes.length+' 景');paint();if(current)label();}
+
   const condition=()=>reading?WeatherNow.describe(reading.code,reading.isDay):null;
   const effect=()=>weatherMode==='auto'?condition()?.effect||'cloud':weatherMode;
   const target=kind=>effect()===kind?1:0;
@@ -120,7 +124,7 @@ globalThis.SceneWindow=(()=>{
 
   function paint(){
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
-   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
+   setText('clock',clock(minute));setText('date',(nameOf(city)?CityCatalog[city].name+' · ':'')+dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
    setText('title',scene.title);setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
@@ -144,15 +148,15 @@ globalThis.SceneWindow=(()=>{
   part('close').addEventListener('click',()=>openPanel(false));part('retry').addEventListener('click',()=>show(index));
 
   return {
-   root,openPanel,refreshWeather,nextIndex,
+   root,openPanel,refreshWeather,nextIndex,relabel,
    get city(){return city;},get held(){return held;},get index(){return index;},isPanelOpen:()=>!part('panel').hidden,
    // What is really on screen; null while a new city is still loading.
-   status(){if(!city||current?.city!==city)return null;const fresh=reading&&!reading.stale;return {index:current.index,held,weather:fresh?{t:Math.round(reading.temperature),code:reading.code,day:reading.isDay}:null};},
+   status(){if(!city||current?.city!==city)return null;const fresh=reading&&!reading.stale;return {index:current.index,held,effect:effect(),weather:fresh?{t:Math.round(reading.temperature),code:reading.code,day:reading.isDay}:null};},
    load(next,options={}){
     city=next;daily=options.daily===true;scenes=CityCatalog[city].scenes;masks=PortraitArt[city];const timeZone=CityCatalog[city].zone;
     dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'long',day:'numeric',weekday:'short'});timeFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
     openPanel(false);built=null;wanted=null;request++;reading=null;weatherFailed=false;images.clear();index=0;restore();if(!moving)settle();
-    setText('city',CityCatalog[city].name);root.setAttribute('aria-label',CityCatalog[city].name+' · '+scenes.length+' 景');refreshWeather();
+    relabel();refreshWeather();
    },
    update(at,{select=null,release=false}={}){
     instant=at;minute=PairedDay.minute(city,at);if(release&&held){held=false;save();}

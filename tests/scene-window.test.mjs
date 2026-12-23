@@ -26,7 +26,7 @@ test('the painting covers half a screen, or is shown whole for one city',()=>{
 });
 test('a window follows the time it is given and labels itself',async()=>{
  const {w,parts,scene,root,errors}=boot();w.load('shanghai');w.update(NOON);await flush();assert.equal(scene(),'noon');assert.equal(parts.clock.textContent,'12:30');assert.equal(parts.city.textContent,'上海');assert.match(parts.date.textContent,/12月22日/);assert.equal(parts.weather.textContent,'3° · 下雪');assert.equal(root.dataset.weather,'snow');assert.ok(root.classList.contains('ink'));
- assert.deepEqual(JSON.parse(JSON.stringify(w.status())),{index:4,held:false,weather:{t:3,code:71,day:false}});w.update(at('2026-12-22T14:00:00Z'));await flush();assert.equal(scene(),'evening');assert.equal(parts.scenery.children.length,2);assert.deepEqual(errors,[]);
+ assert.deepEqual(JSON.parse(JSON.stringify(w.status())),{index:4,held:false,effect:'snow',weather:{t:3,code:71,day:false}});w.update(at('2026-12-22T14:00:00Z'));await flush();assert.equal(scene(),'evening');assert.equal(parts.scenery.children.length,2);assert.deepEqual(errors,[]);
 });
 test('a held scene stays while the clock runs, survives a reload, and can be released',async()=>{
  const a=boot();a.w.load('kyoto');a.w.update(NOON);await flush();const kept=a.scene();a.w.hold();a.w.update(at('2026-12-22T14:00:00Z'));await flush();assert.equal(a.scene(),kept);assert.equal(a.parts.clock.textContent,'23:00');assert.match(a.parts.date.textContent,/固定風景/);

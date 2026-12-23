@@ -71,7 +71,7 @@ async function encode({jobs,sheet},write){
   return made;
 }
 
-const PLAYER=['two-cities/day-plan.js','two-cities/paired-model.js','two-cities/ambience.js','two-cities/visit.js','two-cities/weather-now.js','two-cities/window-label.js','two-cities/album.js','two-cities/postcard.js','two-cities/screen-care.js'].map(f=>'dist/'+f).concat('src/scene.js','src/player.js');
+const PLAYER=['two-cities/day-plan.js','two-cities/paired-model.js','two-cities/ambience.js','two-cities/visit.js','two-cities/weather-now.js','two-cities/window-label.js','two-cities/album.js','two-cities/postcard.js','two-cities/screen-care.js'].map(f=>'dist/'+f).concat('src/sounds.js','src/quiet-timer.js','src/names.js','src/scene.js','src/player.js');
 const STYLE=['dist/two-cities/paired.css','dist/two-cities/screen-care.css','src/scene.css'];
 
 // Who made the music, for the panel on every page.
@@ -88,22 +88,22 @@ export async function render(){
   const script='app.'+hash(js)+'.js',style='app.'+hash(css)+'.css';
   const fill=(page,values)=>page.replace(/\{\{(\w+)\}\}/g,(_,key)=>{if(!(key in values))throw Error('Unknown placeholder '+key);return values[key];});
   const list=names.slice(0,-1).join('、')+'與'+names.at(-1),options=cities.map(c=>`<option value="${c.id}">${c.name} ${c.english}</option>`).join('');
-  const page=fill(songs(await text('src/page.html')),{
-    base:'../',script,style,names:list,options,
+  // One page at three addresses: the home page, and two older ones that point search engines to it.
+  const source=songs(await text('src/page.html')),HOME='https://quiet-hours.vercel.app/',page=(base,folder,robots)=>fill(source,{
+    base,script:folder+script,style:folder+style,robots,names:list,options,
     links:cities.map(c=>`<a href="?city=${c.id}">單看${c.name}</a>`).join('')
   });
   const galleryPage=await text('src/gallery.html'),gallery=(up,sheet,robots)=>fill(galleryPage,{
     total:String(total),up,robots,style:sheet,
     sections:cities.map(c=>`<section id="${c.id}"><h2>${c.english.toUpperCase()} · ${c.name}</h2><div class="gallery">`+marks[c.id].toSorted((a,b)=>a.scene.start-b.scene.start).map(({scene,mark},i)=>`<figure><img src="${up}${artFile(c,scene,WIDTHS[0],mark)}" alt="${escape(scene.place+'，'+scene.cat)}" width="960" height="1080" loading="lazy"><figcaption><small>${String(i+1).padStart(2,'0')} / ${String(c.scenes.length).padStart(2,'0')}</small>${escape(scene.place)}</figcaption></figure>`).join('')+'</div></section>').join('\n')
   });
-  // The current home page: only its list of cities and songs is generated.
-  const home=page=>songs(page).replace(/(<option value="daily">[^<]*<\/option>)(?:<option [^>]*>[^<]*<\/option>)*/g,(_,first)=>first+options).replace(/(<meta name="description" content=")[^"]*?(的生活片刻。)/,(_,a,b)=>a+list+b);
+  const older='<meta name="robots" content="noindex"><link rel="canonical" href="'+HOME+'">';
   // Newer cities borrow Shanghai's page.
   const single=await text('dist/shanghai-eight/index.html'),pages=Object.fromEntries(cities.filter(c=>!hasOwnPage(c)).flatMap(c=>[
     [c.path+'/index.html',single.replaceAll('上海',c.name).replaceAll('SHANGHAI',c.english.toUpperCase())],
     [c.path+'/scene-model.js',NOTE+"globalThis.CityDay=makeCityDay('"+c.id+"');\n"]
   ]));
-  return {cities,art,files:{...data,...pages,'two-cities/scene-art.js':artData,'index.html':home(await text('dist/index.html')),'two-cities/index.html':home(await text('dist/two-cities/index.html')),'portrait-gallery/index.html':gallery('../','../next/'+style,''),['next/'+script]:js,['next/'+style]:css,'next/index.html':page,'next/gallery/index.html':gallery('../../','../'+style,'<meta name="robots" content="noindex">')}};
+  return {cities,art,files:{...data,...pages,'two-cities/scene-art.js':artData,'index.html':page('','next/','<link rel="canonical" href="'+HOME+'">'),'two-cities/index.html':page('../','../next/',older),'portrait-gallery/index.html':gallery('../','../next/'+style,''),['next/'+script]:js,['next/'+style]:css,'next/index.html':page('../','',older),'next/gallery/index.html':gallery('../../','../'+style,'<meta name="robots" content="noindex">')}};
 }
 
 async function make(){
