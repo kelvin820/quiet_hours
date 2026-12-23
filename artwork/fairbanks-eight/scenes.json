@@ -1,0 +1,47 @@
+{
+ "city": "阿拉斯加",
+ "english": "Alaska",
+ "country": "美國阿拉斯加 Alaska, USA",
+ "zone": "America/Anchorage",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/07-dubai-fairbanks.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Calm means plain painted sky, ceiling or wall, never an erased area: trunks, branches, walls and roofs that reach it continue naturally out of the frame; nothing is chopped off, fades out or dissolves into the sky. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nFAIRBANKS, INTERIOR ALASKA, IN WINTER: deep dry snow, birch and slender black spruce, short days with a very low pink-gold sun, log cabins. Practical northern life. No igloos, polar bears, totem poles, Santa village or mountains towering unrealistically.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "10:30",
+   "title": "十點半，太陽才慢慢起床",
+   "place": "木屋意象 · 門廊與柴堆",
+   "caption": "零下二十度，要先把柴抱進來。",
+   "cat": "長毛虎斑貓坐在門廊木板上，毛蓬蓬的，尾巴圍住腳",
+   "prompt": "10:30 on the covered PORCH of a small log cabin near FAIRBANKS, ALASKA, at late winter sunrise. LEFT: round-log wall, a red-painted wooden door, a pair of snowshoes on pegs. RIGHT: a tall neat stack of split birch firewood with snow on top. BACK-RIGHT: slender spruces and white birches in deep powder snow, low peach and pale-violet sun just above the horizon. ONE small fluffy LONGHAIRED BROWN TABBY cat SITTING on dry porch boards at x47%, y65%, thick natural winter coat, complete bushy tail wrapped around its feet. NO people, dogs, antlers, Christmas lights, rocking chair, signs or icicle fringe. Bottom: worn gray porch planks with a light dusting of dry snow."
+  },
+  {
+   "id": "afternoon",
+   "time": "13:45",
+   "title": "雪橇掛好了，等下一場雪",
+   "place": "用具棚意象 · 雪橇與繩具",
+   "caption": "繩子要一條一條理順，像整理心情。",
+   "cat": "三花貓在工作凳上側坐，前腳撥著一段繩尾，尾巴垂下",
+   "prompt": "13:45 inside an open-fronted SLED AND HARNESS SHED in interior ALASKA. BACK-LEFT: one complete lightweight wooden dog SLED hung on the plank wall, neat rows of colored webbing harnesses on pegs. RIGHT: a rough workbench with a hand plane, wax blocks and a tin of plain metal clips; a kerosene-style heater kept small at the back. OPEN SIDE at RIGHT-BACK: brilliant low sun over deep snow and birch trunks. ONE small CALICO cat SITTING sideways on a broad low wooden bench at x47%, y62%, playfully touching the loose end of a soft rope with ONE paw, complete tail hanging down the front of the bench. NO DOGS, people, antlers, guns, writing or coffee cup. Bottom: packed sawdust over wooden floorboards."
+  },
+  {
+   "id": "sunset",
+   "time": "15:10",
+   "title": "三點鐘的晚霞，河也結冰了",
+   "place": "冰河岸意象 · 短短的白天",
+   "caption": "一天很短，顏色都擠在一起。",
+   "cat": "黑貓在踩實的雪徑上回頭站著，尾巴向上彎",
+   "prompt": "15:10 beside a frozen ALASKAN RIVER near FAIRBANKS. BACK: a broad pale-blue snow-covered river curving away, low forested hills, complete sky layers of rose, orange and slate with the sun just gone. RIGHT: slender black spruces with small loads of snow at x62-85%, y18-46%. LEFT: bent golden dry grass poking through a drift and a simple wooden stake. FOREGROUND: a narrow packed footpath. ONE small BLACK cat STANDING on the packed snow path at x46%, y64%, head turned back over its shoulder, four paws grounded, complete tail curved upward, blue rim light. NO people, dogs, snowmobile, cabin, aurora, wolf-like shape or bench. Bottom: firm packed blue-white snow with faint boot tread, no letters."
+  },
+  {
+   "id": "evening",
+   "time": "21:30",
+   "title": "窗外的光在走路，不要出聲",
+   "place": "木屋意象 · 窗邊的極光",
+   "caption": "看到就好，照片拍不出來的。",
+   "cat": "白貓坐在寬木窗臺上看著極光，尾巴垂在窗臺前",
+   "prompt": "21:30 inside a dark cozy ALASKAN LOG CABIN corner, camera to the side so the window occupies only the RIGHT half. RIGHT: a deep square wooden window at x46-86%, y18-50%, through it snowy spruces and a restrained natural green AURORA band with a trace of violet above a dark hill. LEFT: round-log wall with a wool coat and mittens on pegs, a low shelf of folded blankets in plain colors, a small red-shaded lamp dimmed. ONE small WHITE cat SITTING on the wide low window ledge at x50%, y56%, seen from three-quarter behind, faint green edge on its fur, complete tail hanging in front of the ledge. NO people, sofa, coffee cup, open book, fireplace, candles or oversaturated sky. Bottom: broad honey-colored pine floorboards with a simple oval rag rug edge."
+  }
+ ]
+}

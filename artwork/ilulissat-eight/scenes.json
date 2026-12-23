@@ -1,0 +1,47 @@
+{
+ "city": "格陵蘭",
+ "english": "Greenland",
+ "country": "格陵蘭 Greenland",
+ "zone": "America/Nuuk",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/09-ilulissat-uyuni.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Calm means plain painted sky, ceiling or wall, never an erased area: trunks, branches, walls and roofs that reach it continue naturally out of the frame; nothing is chopped off, fades out or dissolves into the sky. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nILULISSAT, WEST GREENLAND, IN WINTER: brightly painted wooden houses on snowy rock, icebergs in the bay, long blue twilight, clear cold air. Real small-town life. No igloos, polar bears, seals, fur costume, Viking props or forests: there are no trees here.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "10:00",
+   "title": "房子塗得很亮，冬天才找得到家",
+   "place": "伊盧利薩特意象 · 彩色木屋",
+   "caption": "紅色是我家，黃色是隔壁。",
+   "cat": "橘貓走在屋前木階上，抬頭往上看，尾巴高高豎著",
+   "prompt": "10:00 among the painted WOODEN HOUSES of ILULISSAT, GREENLAND, in soft blue winter twilight. RIGHT-BACK: three complete small gabled houses in red, mustard-yellow and deep blue stepping up a snowy rock slope at x42-85%, y20-46%, a few windows warm. LEFT: a simple wooden outdoor stair with a handrail and a snow shovel. FAR BACK-LEFT: a pale slice of bay with one small iceberg, a thin rose line on the horizon. ONE small ORANGE cat WALKING up a broad lower wooden landing at x46%, y65%, head lifted, natural stride, complete tail held high. NO trees, people, dogs, sleds, flags, house numbers or aurora. Bottom: flat snow-dusted timber walkway with firm packed snow beside it."
+  },
+  {
+   "id": "afternoon",
+   "time": "14:00",
+   "title": "網子補好，手套放在暖爐上",
+   "place": "漁港意象 · 小船與工具屋",
+   "caption": "海還沒結滿，明天可以再出去。",
+   "cat": "灰色長毛貓趴在木箱旁的帆布上，抬頭看海，尾巴圍在身側",
+   "prompt": "14:00 at a small working FISHING HARBOR in ILULISSAT. LEFT: the open side of a dark-red timber TOOL SHED with orange floats, coiled blue rope, a wooden net shuttle and thick gloves on a peg, a dim warm lamp. RIGHT-BACK: two complete small fishing boats in white and blue at a snowy quay among thin pancake ice, low pink-gold light on far icebergs at x54-84%, y27-39%. ONE small GRAY LONGHAIRED cat LYING on folded canvas beside a plain wooden crate at x45%, y65%, head raised to the harbor, fluffy complete tail curved around its side. NO people, fish blood, boat names, numbers, dogs, large ships or trees. Bottom: rough snow-swept concrete quay with a strip of dry timber boards."
+  },
+  {
+   "id": "sunset",
+   "time": "15:30",
+   "title": "冰山走得很慢，太陽也是",
+   "place": "冰峽灣意象 · 木棧道盡頭",
+   "caption": "聽，遠遠的，冰在說話。",
+   "cat": "黑白貓端坐在棧道上看著冰山，尾巴貼著木板",
+   "prompt": "15:30 at the end of a wooden BOARDWALK overlooking the ILULISSAT ICEFJORD. BACK: several majestic but calm ICEBERGS, main one complete at x46-82%, y21-43%, white and glacial-blue with peach and lavender light on their faces, dark still water with small floes. LEFT: smooth snow-patched ancient bedrock. RIGHT: a low plain boardwalk edge beam. ONE small BLACK-AND-WHITE cat SITTING in the middle of the wide boardwalk at x47%, y65%, seen from three-quarter behind, complete tail resting on the planks, far from the water. NO people, whales, ships, trees, railing signs, bench or dramatic storm. Bottom: straight weathered boardwalk planks with a little wind-packed snow between them."
+  },
+  {
+   "id": "evening",
+   "time": "20:30",
+   "title": "湯在爐子上，綠色的光在屋頂上",
+   "place": "住家意象 · 極光的窗邊",
+   "caption": "鄰居打電話來，說快看外面。",
+   "cat": "三花貓坐在矮木櫃上，臉轉向窗外，尾巴垂在櫃子前",
+   "prompt": "20:30 in a compact warm GREENLANDIC HOME KITCHEN-LIVING CORNER, camera diagonal, window only in the RIGHT upper part. RIGHT: a white-painted deep window at x54-85%, y19-46% showing snowy roofs, a dark bay with one iceberg and a thin soft green AURORA. LEFT: pale-blue plank wall, a small enamel stove with a covered soup pot, wool sweaters drying on a rail. CENTER: a low broad white wooden storage chest. ONE small CALICO cat SITTING on the chest at x46%, y59%, face turned toward the window, complete tail hanging down its front. Warm ceiling lamp with plain fabric shade. NO people, sofa, candles, coffee cup, book, animal skin, writing. Bottom: painted light-gray floorboards with one simple woven runner."
+  }
+ ]
+}

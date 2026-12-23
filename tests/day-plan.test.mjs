@@ -26,6 +26,12 @@ test('dusk follows the real sun instead of a fixed clock',()=>{
  assert.equal(idAt('sydney','2026-12-22T09:00:00Z'),'sunset');
 });
 test('places without a usable sunrise keep the fixed hours',()=>{assert.equal(D.sun(DEC22,[78,15]),null);});
+test('a short northern day still follows its own sun',()=>{
+ for(const [city,day] of [['fairbanks',Date.UTC(2026,11,24,20)],['ilulissat',Date.UTC(2027,0,25,15)]]){
+  const plan=D.segments(city,day),sun=D.sun(Math.floor(day/DAY),C[city].point),clock=new Intl.DateTimeFormat('en-GB',{timeZone:C[city].zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),local=ms=>clock.format(ms).split(':').reduce((h,m)=>h*60+Number(m),0),name=m=>C[city].scenes[plan.filter(s=>s.start<=m).at(-1).index].id;
+  assert.equal(name(local(sun.rise)+20),'morning',city);assert.equal(name(local(sun.set)),'sunset',city);assert.equal(name(local(sun.set)+60),'evening',city);
+ }
+});
 test('the same hour in Taipei alternates between two scenes on neighbouring days',()=>{
  for(const time of ['T23:30:00Z','T01:00:00Z','T04:30:00Z','T13:30:00Z'])assert.notEqual(idAt('taipei','2026-12-22'+time),idAt('taipei','2026-12-23'+time));
 });
