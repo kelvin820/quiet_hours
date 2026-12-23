@@ -1,5 +1,5 @@
-import {locations} from '../dist/locations.js';
-import {featuredCityIds} from '../dist/featured-city-ids.js';
+import {locations} from '../src/world/locations.js';
+import {featuredCityIds} from '../src/world/featured-city-ids.js';
 import {pathToFileURL} from 'node:url';
 const formatters=new Map();
 export function utcHourAt(date,zone){let formatter=formatters.get(zone);if(!formatter){formatter=new Intl.DateTimeFormat('en-US',{timeZone:zone,timeZoneName:'longOffset'});formatters.set(zone,formatter);}const name=formatter.formatToParts(date).find(p=>p.type==='timeZoneName').value;if(name==='GMT')return 0;const match=name.match(/^GMT([+-])(\d{2}):(\d{2})$/);if(!match)throw Error('Unexpected UTC offset: '+name);return (match[1]==='-'?-1:1)*(Number(match[2])+Number(match[3])/60);}

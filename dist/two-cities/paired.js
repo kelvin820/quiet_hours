@@ -1,6 +1,6 @@
 (()=>{
  const $=id=>document.getElementById(id),M=PairedDay,C=CityCatalog,keys=['left','right'],frames=Object.fromEntries(keys.map(k=>[k,$(k)]));
- const alias=value=>{value=(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(value.includes('shanghai')||['sha','pvg','上海'].includes(value))return 'shanghai';if(value.includes('sydney')||['syd','雪梨','悉尼'].includes(value))return 'sydney';if(value.includes('istanbul')||['ist','saw','伊斯坦堡','伊斯坦布爾'].includes(value))return 'istanbul';if(value.includes('venice')||value.includes('venezia')||value==='vce'||value==='威尼斯')return 'venice';if(value.includes('kyoto')||value==='京都')return 'kyoto';if(value.includes('taipei')||value==='tpe')return 'taipei';if(value==='sf'||value.includes('san_francisco')||value.includes('los_angeles')||value==='sfo')return 'sf';if(['nyc','ny','jfk','ewr','lga','newyork'].includes(value)||value.includes('new_york')||value.includes('new york'))return 'nyc';if(value.includes('london')||value==='lhr'||value==='lgw')return 'london';if(value.includes('paris')||value==='cdg')return 'paris';return null;};
+ const alias=M.cityOf;
  const params=new URLSearchParams(location.search);const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}},write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
  const pairOf=value=>{const left=alias(value?.left),right=alias(value?.right);return left&&right&&left!==right?{left,right}:null;};
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right);

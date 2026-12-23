@@ -4,16 +4,17 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 // This server also runs in production: Vercel starts it as a Node project.
 const root=path.resolve('dist');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.mp3':'audio/mpeg','.ttf':'font/ttf','.webmanifest':'application/manifest+json; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.mp3':'audio/mpeg','.ttf':'font/ttf','.webmanifest':'application/manifest+json; charset=utf-8'};
 // s-maxage lets Vercel's network keep each file until the next deployment. Browsers
 // re-check code every time (a small 304), and reuse artwork for a day.
-const EDGE=', s-maxage=31536000',CODE='public, max-age=0, must-revalidate'+EDGE,ART='public, max-age=86400'+EDGE,AUDIO='public, max-age=86400',CHUNK=1048576;
+// A file named after its own content never changes, so browsers may keep it for good.
+const EDGE=', s-maxage=31536000',CODE='public, max-age=0, must-revalidate'+EDGE,ART='public, max-age=86400'+EDGE,AUDIO='public, max-age=86400',FOREVER='public, max-age=31536000, immutable',NAMED=/\.[0-9a-f]{10}\.(webp|js|css)$/,CHUNK=1048576;
 async function handler(req,res){
   try{
     let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(pathname.endsWith('/'))pathname+='index.html';
     const file=path.resolve(root,'.'+pathname);if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
     const content=await readFile(file),ext=path.extname(file),etag='"'+createHash('sha1').update(content).digest('base64url')+'"';
-    const headers={'Content-Type':types[ext]||'application/octet-stream','Cache-Control':ext==='.mp3'?AUDIO:['.jpg','.png'].includes(ext)?ART:CODE,ETag:etag};
+    const headers={'Content-Type':types[ext]||'application/octet-stream','Cache-Control':NAMED.test(file)?FOREVER:ext==='.mp3'?AUDIO:['.jpg','.png'].includes(ext)?ART:CODE,ETag:etag};
     if((req.headers['if-none-match']||'').split(',').some(tag=>tag.trim().replace(/^W\//,'')===etag)){res.writeHead(304,headers);res.end();return;}
     if(ext==='.mp3'){
       // Safari only plays audio from servers that answer byte ranges.

@@ -35,5 +35,5 @@ test('Paris local time follows winter, summer, and DST transition',()=>{
   assert.equal(D.parisMinute(new Date('2026-03-29T01:00:00Z')),180);
 });
 test('every scene has a separate full-size artwork file',async()=>{
-  for(const scene of D.scenes)await access(new URL(`../dist/paris-eight/${scene.id}.png`,import.meta.url));
+  for(const scene of D.scenes)await access(new URL(`../dist/paris-eight/${scene.id}.jpg`,import.meta.url));
 });

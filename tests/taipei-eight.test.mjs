@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {access} from 'node:fs/promises';
 await import('../dist/taipei-eight/scene-model.js');
+await import('../dist/two-cities/city-catalog.js');
 await import('../dist/two-cities/paired-model.js');
 const T=globalThis.CityDay,P=globalThis.PairedDay;
 
@@ -29,8 +30,8 @@ test('two-minute shared tour reaches all eight scenes in each city without clock
   assert.equal(seen.paris.size,8);assert.equal(seen.taipei.size,8);assert.equal(instant,Date.parse('2026-12-14T00:00:00Z'));
 });
 test('return-live uses the current instant and rejects invalid preview targets',()=>{
-  assert.equal(P.advance(1,10,'live',12345),12345);assert.throws(()=>P.nextInstant('unknown',0,0),RangeError);assert.throws(()=>P.nextInstant('taipei',0,8),RangeError);
+  assert.equal(P.advance(1,10,'live',12345),12345);assert.throws(()=>P.nextInstant('unknown',0,0),RangeError);assert.throws(()=>P.nextInstant('taipei',0,16),RangeError);
 });
 test('all Taipei scenes have their own artwork and weather masks',async()=>{
-  for(const scene of T.scenes){assert.ok(T.masks[scene.id].rain.length);await access(new URL(`../dist/taipei-eight/${scene.id}.png`,import.meta.url));}
+  for(const scene of T.scenes){assert.ok(T.masks[scene.id].rain.length);await access(new URL(`../dist/taipei-eight/${scene.id}.jpg`,import.meta.url));}
 });

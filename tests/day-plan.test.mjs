@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getTimes} from '../dist/assets/suncalc.js';
+import {getTimes} from './vendor/suncalc.js';
 await import('../dist/two-cities/city-catalog.js');
 await import('../dist/two-cities/day-plan.js');
 await import('../dist/two-cities/paired-model.js');

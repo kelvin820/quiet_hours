@@ -3,8 +3,8 @@
 globalThis.DayPlan=(()=>{
  const C=CityCatalog,DAY=86400000,RAD=Math.PI/180;
  const FIXED=[0,300,420,540,720,840,1020,1140,1440],SHORTEST=20;
- // Neighbouring days are far apart in place and light. Append new cities at the end.
- const ROTATION=['shanghai','paris','sf','kyoto','london','istanbul','sydney','nyc','venice','taipei'];
+ // Each city's "daily" number: neighbouring days are far apart in place and light. New cities go last.
+ const ROTATION=Object.keys(C).sort((a,b)=>C[a].daily-C[b].daily);
  const formatters={},days=new Map(),recent=new Map();
  function local(city,instant){
   const f=formatters[city]??=new Intl.DateTimeFormat('en-GB',{timeZone:C[city].zone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
