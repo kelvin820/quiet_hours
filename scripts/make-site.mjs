@@ -6,6 +6,7 @@ import {mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import '../dist/two-cities/ambience.js';
 
 export const root=fileURLToPath(new URL('../',import.meta.url));
 export const WIDTHS=[960,1182];
@@ -73,6 +74,10 @@ async function encode({jobs,sheet},write){
 const PLAYER=['two-cities/day-plan.js','two-cities/paired-model.js','two-cities/ambience.js','two-cities/visit.js','two-cities/weather-now.js','two-cities/window-label.js','two-cities/album.js','two-cities/postcard.js','two-cities/screen-care.js'].map(f=>'dist/'+f).concat('src/scene.js','src/player.js');
 const STYLE=['dist/two-cities/paired.css','dist/two-cities/screen-care.css','src/scene.css'];
 
+// Who made the music, for the panel on every page.
+const LICENSES={'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/'};
+const songs=page=>page.replace(/(<details class="credits">.*?<ul>).*?(<\/ul>)/s,(_,a,b)=>a+Object.values(globalThis.Ambience.tracks).filter(t=>t.source).map(t=>`<li><a href="${t.source}" target="_blank" rel="noopener">${t.name}</a> · ${t.by} · <a href="${LICENSES[t.license]}" target="_blank" rel="noopener">${t.license}</a></li>`).join('')+'<li>播放時調整了音量並加上淡入淡出。</li>'+b);
+
 // Text files of the site, as {path in dist: content}. Nothing is written here.
 export async function render(){
   const cities=await loadCities(),art=await artwork(cities),data=dataFiles(cities,art);
@@ -83,7 +88,7 @@ export async function render(){
   const script='app.'+hash(js)+'.js',style='app.'+hash(css)+'.css';
   const fill=(page,values)=>page.replace(/\{\{(\w+)\}\}/g,(_,key)=>{if(!(key in values))throw Error('Unknown placeholder '+key);return values[key];});
   const list=names.slice(0,-1).join('、')+'與'+names.at(-1),options=cities.map(c=>`<option value="${c.id}">${c.name} ${c.english}</option>`).join('');
-  const page=fill(await text('src/page.html'),{
+  const page=fill(songs(await text('src/page.html')),{
     base:'../',script,style,names:list,options,
     links:cities.map(c=>`<a href="?city=${c.id}">單看${c.name}</a>`).join('')
   });
@@ -91,8 +96,8 @@ export async function render(){
     total:String(total),up,robots,style:sheet,
     sections:cities.map(c=>`<section id="${c.id}"><h2>${c.english.toUpperCase()} · ${c.name}</h2><div class="gallery">`+marks[c.id].toSorted((a,b)=>a.scene.start-b.scene.start).map(({scene,mark},i)=>`<figure><img src="${up}${artFile(c,scene,WIDTHS[0],mark)}" alt="${escape(scene.place+'，'+scene.cat)}" width="960" height="1080" loading="lazy"><figcaption><small>${String(i+1).padStart(2,'0')} / ${String(c.scenes.length).padStart(2,'0')}</small>${escape(scene.place)}</figcaption></figure>`).join('')+'</div></section>').join('\n')
   });
-  // The current home page: only its list of cities is generated.
-  const home=page=>page.replace(/(<option value="daily">[^<]*<\/option>)(?:<option [^>]*>[^<]*<\/option>)*/g,(_,first)=>first+options).replace(/(<meta name="description" content=")[^"]*?(的生活片刻。)/,(_,a,b)=>a+list+b);
+  // The current home page: only its list of cities and songs is generated.
+  const home=page=>songs(page).replace(/(<option value="daily">[^<]*<\/option>)(?:<option [^>]*>[^<]*<\/option>)*/g,(_,first)=>first+options).replace(/(<meta name="description" content=")[^"]*?(的生活片刻。)/,(_,a,b)=>a+list+b);
   // Newer cities borrow Shanghai's page.
   const single=await text('dist/shanghai-eight/index.html'),pages=Object.fromEntries(cities.filter(c=>!hasOwnPage(c)).flatMap(c=>[
     [c.path+'/index.html',single.replaceAll('上海',c.name).replaceAll('SHANGHAI',c.english.toUpperCase())],

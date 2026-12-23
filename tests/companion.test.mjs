@@ -37,6 +37,11 @@ test('pausing fades out, cancels a slow start, and a refused start is reported',
  const slow=sound();slow.player.play();await flush();slow.player.pause();slow.audios[0].emit('canplaythrough');await flush();assert.equal(slow.player.isPlaying(),false);assert.equal(slow.audios[0].paused,true);assert.deepEqual(slow.curves[0].map(c=>c[0]),[0]);
  const blocked=sound({refuse:()=>true});await blocked.player.play();assert.equal(blocked.states.at(-1).error,true);assert.equal(blocked.player.isPlaying(),false);
 });
+test('every song is evened out without clipping, and borrowed songs are credited on each page',async()=>{
+ const pages=await Promise.all(['index.html','two-cities/index.html','next/index.html'].map(p=>readFile(new URL('../dist/'+p,import.meta.url),'utf8')));
+ assert.equal(Object.keys(Ambience.tracks).length,8);for(const t of Object.values(Ambience.tracks)){assert.ok(t.gain>=1&&t.gain<=2);if(!t.source)continue;for(const page of pages)for(const part of [t.source,t.name,t.by,t.license])assert.ok(page.includes(part),t.name+' '+part);}
+ const {player,audios,curves}=sound();player.play();audios[0].readyState=4;await flush();player.setVolume(.5);const t=Object.values(Ambience.tracks).find(t=>audios[0].src.endsWith(t.file));assert.equal(curves[0].at(-1)[0],.5*t.gain);player.pause();
+});
 test('visits are labelled by days since the first day and hold no other data',()=>{
  const data={},storage={getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v},V=globalThis.Visit;
  assert.equal(V.record(100,{storage}),'new');assert.equal(V.record(100,{storage}),'new');assert.equal(V.record(107,{storage}),'day-7');assert.equal(V.record(140,{storage}),'day-31-plus');
