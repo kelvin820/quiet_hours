@@ -44,7 +44,7 @@ test('changing city never reports the old scene as the new city',async()=>{
  const {w,parts}=boot();w.load('paris');w.update(NOON);await flush();w.load('taipei');assert.equal(w.status(),null);w.update(NOON);await flush();assert.equal(parts.city.textContent,'臺北');assert.ok(w.status());
 });
 test('the scene list is built when opened and passes the choice on',async()=>{
- const {w,parts,picked,images}=boot({ratio:2});w.load('taipei');w.update(NOON);await flush();assert.ok(images.every(i=>i.includes('-1182.')));w.openPanel(true);assert.equal(parts.scenes.children.length,16);assert.equal(parts.weathers.children.length,4);parts.scenes.children[7].listeners.get('click')();assert.deepEqual(picked,[7]);assert.equal(parts.panel.hidden,true);
+ const {w,parts,picked,images}=boot({ratio:2});w.load('taipei');w.update(NOON);await flush();assert.ok(images.every(i=>i.includes('-1182.')));w.openPanel(true);assert.equal(parts.scenes.children.length,24);assert.equal(parts.weathers.children.length,4);const seventh=Number(parts.scenes.children[7].dataset.scene);parts.scenes.children[7].listeners.get('click')();assert.deepEqual(picked,[seventh]);assert.equal(parts.panel.hidden,true);
  parts.weathers.children[3].listeners.get('click')();assert.equal(parts.weather.textContent,'示範 · 下雨');
 });
 test('while previewing, sun or moon follows the clock; at the real time it follows the reading',async()=>{
@@ -58,8 +58,8 @@ test('on a phone the label stands beside a landmark, and only there',async()=>{
  w.update(at('2026-12-23T14:30:00Z'));await flush();assert.equal(phone.scene(),'breakfast');assert.equal(root.classList.contains('tucked'),false);
 });
 test('a scene chosen from another season stays on screen until the time moves on',async()=>{
- const {w,scene,parts,picked}=boot({extra:"CityCatalog.paris.scenes.push({...CityCatalog.paris.scenes[3],id:'autumn-test',season:'autumn'});PortraitArt.paris['autumn-test']=PortraitArt.paris.morning;"});const chosen=8,t=Date.now()+40*86400000;
- w.load('paris');w.update(t,{select:chosen});await flush();assert.equal(scene(),'autumn-test');w.update(t+200);w.update(t+400);await flush();assert.equal(scene(),'autumn-test');w.update(t+3600000);await flush();assert.notEqual(scene(),'autumn-test');
+ const {w,scene,parts,picked}=boot({extra:"CityCatalog.venice.scenes.push({...CityCatalog.venice.scenes[3],id:'autumn-test',season:'autumn'});PortraitArt.venice['autumn-test']=PortraitArt.venice.morning;"});const chosen=8,t=Date.now()+40*86400000;
+ w.load('venice');w.update(t,{select:chosen});await flush();assert.equal(scene(),'autumn-test');w.update(t+200);w.update(t+400);await flush();assert.equal(scene(),'autumn-test');w.update(t+3600000);await flush();assert.notEqual(scene(),'autumn-test');
  // The list is in order of the day, so its places are not the scene numbers.
  w.openPanel(true);const at=parts.scenes.children.findIndex(n=>n.dataset.scene==='8');assert.equal(at,4);parts.scenes.children[at].listeners.get('click')();assert.deepEqual(picked,[8]);
 });

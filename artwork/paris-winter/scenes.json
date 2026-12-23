@@ -1,0 +1,48 @@
+{
+ "city": "巴黎",
+ "english": "Paris",
+ "country": "法國 France",
+ "zone": "Europe/Paris",
+ "season": "winter",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/06-paris-winter-london-winter.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nPARIS IN WINTER: 3-7°C, low pearl-gray sky, wet cobbles, bare plane trees, breath-warm windows. NO snow. Daily neighborhood life. No spring blossom, green leaves on trees, cafe terrace set, beret, red-check cloth or rose bouquet.",
+ "scenes": [
+  {
+   "id": "morning-winter",
+   "time": "08:45",
+   "title": "麵包還燙，先掰一小口",
+   "place": "街角意象 · 冬天的麵包店門口",
+   "caption": "走到家，尖端已經不見了。",
+   "cat": "黑白貓坐在店門石階旁，抬頭看著門縫，尾巴繞住前腳",
+   "prompt": "08:45 outside a small neighborhood PARIS BAKERY on a damp winter morning, seen diagonally along the pavement. RIGHT: a dark bottle-green wooden storefront with steamed-up glass, golden baguettes upright in a wicker bin and round loaves softly visible inside, the sign band completely blank. LEFT: a bare plane-tree trunk with a round iron grate, a cream limestone facade. BACK: a narrow wet street with zinc roofs and chimney pots under pearl-gray light. ONE small BLACK-AND-WHITE cat SITTING beside the low stone doorstep at x46%, y65%, gazing up at the warm gap of the door, complete tail wrapped round its paws. NO people, lettering, cafe tables, Eiffel Tower, flowers or snow. Bottom: wet gray granite cobbles with soft gold reflections."
+  },
+  {
+   "id": "afternoon-winter",
+   "time": "15:00",
+   "title": "暖氣片咕嚕一聲，午後就過了一半",
+   "place": "閣樓意象 · 鋅屋頂窗邊",
+   "caption": "天空灰灰的，屋頂也是，剛好。",
+   "cat": "銀灰貓趴在暖氣片旁的寬窗臺上，前腳收起，尾巴垂在窗臺邊",
+   "prompt": "15:00 in a tiny lived-in PARIS ATTIC ROOM, camera angled along the sloping wall, NOT facing the window straight on. RIGHT: a small mansard casement with deep low sill, beyond it a sea of blue-gray ZINC ROOFS, terracotta chimney pots and a pale sky. Below the sill a white ribbed cast-iron RADIATOR with gloves drying on it. LEFT: a narrow iron bed corner with a mustard wool cover, a wall hook with a scarf, a stack of plain sketch sheets on the floor. ONE small SILVER-GRAY cat LOAFED on the broad sill at x54%, y55%, paws tucked, body complete, tail hanging visibly down over the radiator. NO sofa, coffee cup, open book, brass lamp, Eiffel Tower, flowers or giant window. Bottom: old herringbone oak parquet, slightly scuffed."
+  },
+  {
+   "id": "sunset-winter",
+   "time": "16:55",
+   "title": "書箱闔上，河還在讀",
+   "place": "塞納河意象 · 收攤的舊書攤",
+   "caption": "綠色的箱子扣好，明天再翻下一頁。",
+   "cat": "棕虎斑貓沿著河岸石板走過，尾巴低低向後伸",
+   "prompt": "16:55 on a SEINE embankment in PARIS in winter as the BOUQUINISTES close. RIGHT: a run of dark-green metal bookseller boxes on the stone parapet, most lids shut, one still open with plain-spined old books and unprinted sheets. BACK-CENTER-RIGHT: the complete EIFFEL TOWER slim and distant at x58-70%, y18-43%, in blue-violet haze with a thin rose-orange horizon; the river and one low arched bridge below it. LEFT: bare plane trees in black tracery. ONE small BROWN TABBY cat WALKING along the pavement at x46%, y65%, natural stride, complete tail low behind it. NO people, readable titles, posters, bench, leaves, tour boat crowd or snow. Bottom: broad damp limestone quay slabs with dull pink sky reflections."
+  },
+  {
+   "id": "evening-winter",
+   "time": "20:30",
+   "title": "階梯很長，路燈陪你走",
+   "place": "蒙馬特意象 · 冬夜的階梯",
+   "caption": "數到一半就忘了，重新再數一次。",
+   "cat": "玳瑁貓坐在階梯平臺上，回頭看，尾巴沿著石階垂下",
+   "prompt": "20:30 on a MONTMARTRE STAIRWAY in PARIS on a clear cold evening, viewpoint from a mid-landing looking diagonally upward. CENTER-RIGHT: long narrow stone steps with a central black iron handrail and two classic green-black streetlamps giving amber light, complete at x50-80%, y18-46%. LEFT: an old plaster wall with bare winter vine stems and one lit shuttered window. BACK: dark tall houses and an indigo sky. ONE small TORTOISESHELL cat SITTING on the wide landing edge at x46%, y64%, head turned back toward the viewer, complete tail draped over one step. NO people, ivy leaves, cafe, painters, street name plate, snow or Sacre-Coeur oversized. Bottom: worn damp paving of the landing, quiet and simple."
+  }
+ ]
+}

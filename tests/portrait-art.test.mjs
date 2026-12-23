@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 await import('../dist/paris-eight/portrait-art.js');
+await import('../dist/two-cities/city-catalog.js');
 const art=globalThis.PortraitArt;
 const ids=['midnight','dawn','breakfast','morning','noon','afternoon','sunset','evening'];
 function inside([x,y],polygon){let on=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const [a,b]=polygon[i],[c,d]=polygon[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)on=!on;}return on;}
@@ -14,7 +15,7 @@ test('both cities have eight independently composed portrait originals and web f
  }
 });
 test('portrait rain regions remain outside each painted cat and coordinates are valid',()=>{
- for(const city of ['paris','taipei','sf','london','nyc','kyoto','venice','istanbul','sydney','shanghai','hongkong','copenhagen','mexicocity'])for(const id of Object.keys(art[city])){const cfg=art[city][id],label=city+'/'+id;
+ for(const city of Object.keys(CityCatalog))for(const id of Object.keys(art[city])){const cfg=art[city][id],label=city+'/'+id;
   assert.ok(cfg.rain.length&&cfg.sky.length,label);for(const polygon of [...cfg.rain,...cfg.sky]){assert.ok(polygon.length>=3,label);for(const p of polygon)assert.ok(p.every(n=>Number.isFinite(n)&&n>=0&&n<=1),label);}
   const [x0,y0,x1,y1]=cfg.cat;
   for(let xi=0;xi<=20;xi++)for(let yi=0;yi<=20;yi++){const point=[x0+(x1-x0)*xi/20,y0+(y1-y0)*yi/20];assert.equal(cfg.rain.some(p=>inside(point,p)),false,`${label}: rain intersects cat at ${point}`);}
@@ -59,7 +60,7 @@ test('Shanghai has eight new native portrait originals and web files',async()=>{
 test('framing keeps the whole cat and landmark on ultrawide and 16:10 halves in newer cities',async()=>{
  await import('../dist/two-cities/city-catalog.js');
  // Same arithmetic as paris.js, including the 1.02 screen-care scale and its drift of up to 0.45%.
- for(const city of ['shanghai','marrakech','lisbon','rio','hongkong','copenhagen','mexicocity'])for(const scene of globalThis.CityCatalog[city].scenes)for(const [vw,vh] of [[960,1080],[1280,1080],[960,1200],[390,422]]){
+ for(const [city,{scenes}] of Object.entries(globalThis.CityCatalog))for(const scene of scenes.filter(s=>s.season||!['paris','taipei','sf','london','nyc','kyoto','venice','istanbul','sydney'].includes(city)))for(const [vw,vh] of [[960,1080],[1280,1080],[960,1200],[390,422]]){
   const w=Math.max(vw,vh*8/9),h=Math.max(vh,vw*9/8),fx=scene.portraitFocusX??.5,fy=scene.portraitFocusY??.5;
   const cx=vw/2+(.5-fx)*Math.max(0,w-vw),cy=vh/2+(.5-fy)*Math.max(0,h-vh);
   for(const [name,[x0,y0,x1,y1]] of Object.entries({cat:art[city][scene.id].cat,...(scene.landmarkBounds?{landmark:scene.landmarkBounds}:{})})){

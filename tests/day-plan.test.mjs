@@ -21,7 +21,7 @@ test('every city covers all 1,440 minutes every day, and shows every scene withi
   assert.equal(met.size,C[city].scenes.length,city);}
 });
 test('dusk follows the real sun instead of a fixed clock',()=>{
- assert.equal(idAt('london','2026-12-22T15:50:00Z'),'sunset');assert.equal(idAt('london','2026-12-22T17:30:00Z'),'evening');
+ assert.equal(idAt('london','2026-12-22T15:50:00Z'),'sunset-winter');assert.equal(idAt('london','2026-12-22T17:30:00Z'),'evening-winter');
  assert.equal(idAt('london','2026-06-21T17:30:00Z'),'afternoon');assert.equal(idAt('london','2026-06-21T20:20:00Z'),'sunset');
  assert.equal(idAt('sydney','2026-12-22T09:00:00Z'),'sunset');
 });

@@ -1,0 +1,47 @@
+{
+ "city": "大峽谷",
+ "english": "Grand Canyon",
+ "country": "美國亞利桑那 Arizona, USA",
+ "zone": "America/Phoenix",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/04-cairo-grandcanyon.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nGRAND CANYON SOUTH RIM, ARIZONA, in a cold clear WINTER: layered red, rust and violet rock, juniper and ponderosa pine, old patches of snow, very clean air. Practical park-village life. No cowboys, cacti (saguaro do not grow here), wagon wheels, tribal costume or eagles.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "08:30",
+   "title": "門前的雪，紅土上只剩一點點",
+   "place": "南緣意象 · 石屋門前",
+   "caption": "先把柴搬進來，再去看峽谷。",
+   "cat": "虎斑貓從門邊探步走出，前腳踏在石階上，尾巴低低伸著",
+   "prompt": "08:30 at the entrance of a rustic rough-stone-and-log PARK COTTAGE on the GRAND CANYON'S SOUTH RIM. LEFT: thick reddish Kaibab-limestone wall, dark timber doorframe, a neat stack of split juniper wood. RIGHT: a twisted juniper tree with a little snow at its roots, and through the gap a modest layered view of red and violet canyon walls at x55-84%, y28-44%. Low bright morning sun, long blue shadows. ONE small BROWN TABBY cat STEPPING out over a broad flat stone doorstep at x47%, y64%, front paw forward, body complete outside the doorway, tail low and fully visible behind. NO people, signs, lanterns row, chairs or heavy snow. Bottom: rust-colored packed earth and flat stones with thin melting snow patches."
+  },
+  {
+   "id": "afternoon",
+   "time": "14:30",
+   "title": "火爐旁邊，地圖攤了一下午",
+   "place": "木造驛站意象 · 爐邊的地圖桌",
+   "caption": "還有好多條路，明天再走。",
+   "cat": "灰色長毛貓趴在爐前石板上，下巴靠著前腳，尾巴向旁邊展開",
+   "prompt": "14:30 inside a small old LOG-BUILT RANGER-STYLE STATION near the GRAND CANYON. BACK-LEFT: a black cast-iron stove on a raised stone hearth with a gentle ember glow and a bucket of kindling. RIGHT: a long sturdy pine table pushed against peeled-log walls with one large unlabelled contour map drawn only in soft colored bands, a compass-like plain brass disc and two smooth rocks. BACK-RIGHT: a deep small-paned window showing pines and pale snow. ONE small GRAY LONGHAIRED cat LYING on the warm stone hearth floor at x44%, y66%, chin on front paws, fluffy complete tail spread to the side, at a safe distance from the stove. NO sofa, animal heads, readable text, coffee cup, open book, brass lamp. Bottom: wide scuffed pine floorboards."
+  },
+  {
+   "id": "sunset",
+   "time": "17:10",
+   "title": "石頭一層一層，把今天收起來",
+   "place": "大峽谷意象 · 觀景石牆",
+   "caption": "顏色每分鐘都在換，捨不得眨眼。",
+   "cat": "黑白貓端坐在寬石牆內側，看著遠方，尾巴順著牆垂下",
+   "prompt": "17:10 at a rim overlook of the GRAND CANYON. BACK: vast but calm layered buttes and mesas in glowing red, orange, mauve and deep blue shadow, complete main butte at x46-82%, y24-45%, clear winter sky fading from gold to lilac. FOREGROUND: a broad low dry-stone safety wall crossing diagonally from left to right, a small gnarled pinyon pine at LEFT, thin old snow in its shade. ONE small BLACK-AND-WHITE cat SITTING on the wide flat INNER part of the wall at x47%, y60%, back three-quarters to viewer, complete tail hanging down the near side, clearly secure and far from any drop. NO people, railing, telescope, signs, helicopter or cactus. Bottom: reddish gravel overlook path, plain and even."
+  },
+  {
+   "id": "evening",
+   "time": "20:30",
+   "title": "關掉營燈，才看得到滿天的光",
+   "place": "營地意象 · 露營車與星空",
+   "caption": "安靜到可以聽見木頭裂開的聲音。",
+   "cat": "橘貓蜷在折疊帆布椅裡，尾巴蓋在身上，全身都看得到",
+   "prompt": "20:30 at a quiet winter CAMPSITE near the GRAND CANYON rim. RIGHT: a small vintage rounded cream camper trailer with one warm curtained window and a low step, no logo. LEFT: tall black ponderosa pine silhouettes. BACK: a wide indigo sky with natural stars and a restrained soft Milky Way above a dark flat canyon rim line. CENTER: one low olive canvas folding chair beside a small unlit fire ring and a dim camping lantern on the ground. ONE small ORANGE cat CURLED in the canvas chair at x47%, y62%, chair low and wide so the whole cat, paws and complete tail are clearly visible. NO people, string lights, blanket plaid pattern, flames, text, tent village. Bottom: frosty brown earth with pine needles and tiny snow traces."
+  }
+ ]
+}

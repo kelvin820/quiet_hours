@@ -1,0 +1,84 @@
+{
+ "city": "臺北",
+ "english": "Taipei",
+ "country": "臺灣 Taiwan",
+ "zone": "Asia/Taipei",
+ "season": "winter",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/01-taipei-winter.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nTAIPEI, TAIWAN, IN WINTER: 13-17°C, damp and gray, low cloud over evergreen hills, wet pavement, warm shop light. NEVER snow or frost. Ordinary Taiwanese everyday life, not Japan, not Hong Kong, not mainland China. Trees stay green but muted. No cherry blossom, no summer sun, no red-lantern street, no temple postcard.",
+ "scenes": [
+  {
+   "id": "midnight-winter",
+   "time": "01:00",
+   "title": "雨停了，店裡的燈還亮著",
+   "place": "巷口意象 · 深夜便利商店騎樓",
+   "caption": "整條街都睡了，只有自動門還會說歡迎。",
+   "cat": "黑貓蹲坐在自動門旁的踏墊上，前腳併攏，尾巴完整繞在腳邊",
+   "prompt": "01:00 under a TAIPEI ARCADE walkway (qilou) outside a small unbranded all-night convenience store, seen obliquely along the arcade. RIGHT: a clean glass sliding door and window spilling cool white light, blurred shelves of plain packages with no lettering, a simple metal umbrella stand holding three wet umbrellas. LEFT: a square arcade pillar clad in small beige mosaic tiles, one parked scooter with a plain rain cover partly behind it. BACK-RIGHT: a wet dark street with long white and amber reflections and quiet mid-rise apartments. ONE small BLACK shorthaired cat SITTING upright on the dark rubber doormat at x50%, y64%, front paws together, whole tail curled visibly around its feet, faint rim light from the shop. NO shop sign, logo, price tag, people or neon. Bottom: damp gray terrazzo arcade floor with soft reflections."
+  },
+  {
+   "id": "dawn-winter",
+   "time": "06:15",
+   "title": "外套還沒乾，天先亮了",
+   "place": "老公寓意象 · 鐵窗後陽臺",
+   "caption": "山還躲在雲裡，再等一下就看得到。",
+   "cat": "灰虎斑貓坐在洗衣機上往外看，尾巴沿著機身垂下",
+   "prompt": "06:15 on the narrow enclosed BACK BALCONY of an old TAIPEI walk-up apartment, looking diagonally outward through a simple painted iron window grille. LEFT: a plain white top-loading washing machine with a folded towel, a pink plastic basin and a wall tap. RIGHT: two winter jackets and a pair of socks on a bamboo drying pole, three humble potted green plants on the ledge. BACK-RIGHT: stepped rooftops with a stainless water tank, dark green hills half hidden by low blue-gray cloud, a thin peach line of dawn. ONE small GRAY TABBY cat SITTING on the washing-machine lid at x42%, y58%, seen in three-quarter back view looking out, full tail hanging down the front of the machine. NO skyscraper, sofa, coffee cup or flowers. Bottom: small old square ceramic balcony tiles, slightly damp, with a floor drain."
+  },
+  {
+   "id": "breakfast-winter",
+   "time": "07:30",
+   "title": "豆漿要熱的，燒餅剛出爐",
+   "place": "巷弄意象 · 冬天的豆漿店",
+   "caption": "蒸籠一打開，整個人就醒了。",
+   "cat": "橘白貓靠著溫熱的爐邊蜷成一團，尾巴蓋在前腳上",
+   "prompt": "07:30 at the open front of a neighborhood TAIPEI SOY-MILK BREAKFAST SHOP, camera low and diagonal from the arcade. LEFT: a tall stack of round aluminum steamers releasing soft white steam. CENTER-BACK: a stainless worktop with a tray of flaky sesame flatbreads, long fried dough sticks draining on a rack, a big lidded steel pot of soy milk. RIGHT: a squat cylindrical clay-lined bread oven with a warm orange mouth, and beyond it a gray damp lane with a parked bicycle. ONE small ORANGE-AND-WHITE cat CURLED up awake but drowsy on a flattened cardboard sheet beside the warm oven at x54%, y66%, whole body in a round shape, complete tail wrapped over its front paws, safely away from the fire. NO menu board, writing, croissant, espresso machine or cafe table. Bottom: worn dark-gray washed-stone floor with a dry pale patch."
+  },
+  {
+   "id": "morning-winter",
+   "time": "10:00",
+   "title": "碎冰很冷，今天的魚很新鮮",
+   "place": "傳統市場意象 · 魚攤轉角",
+   "caption": "阿姨說，等收攤再來。",
+   "cat": "三花貓四腳站穩，抬頭聞著空氣，尾巴往上翹",
+   "prompt": "10:00 at the corner of a covered TAIPEI TRADITIONAL MARKET, view turning around a fish stall. RIGHT: a slanted stainless counter filled with crushed ice and a few neatly laid silver fish and pink shrimp, a hanging bare warm bulb with a plain red plastic shade. LEFT: stacked blue plastic crates, a pair of white rubber boots, a coiled green hose on a hook. BACK: a receding aisle with simple canvas awnings, leafy vegetables and cool gray daylight at the far opening. ONE small CALICO cat STANDING on all four paws in the clear aisle at x47%, y65%, nose lifted sniffing the air, complete tail raised in a gentle curve. Keep cat away from the food. NO blood, knives in use, price cards, writing, people or lanterns. Bottom: wet pale-gray concrete market floor with soft bulb reflections."
+  },
+  {
+   "id": "noon-winter",
+   "time": "12:40",
+   "title": "電鍋跳起來，飯就好了",
+   "place": "家裡意象 · 冬天的小廚房",
+   "caption": "還要再悶十分鐘，別急著掀蓋。",
+   "cat": "奶油色貓趴在矮冰箱頂上往下看，尾巴垂在側邊",
+   "prompt": "12:40 in a compact older TAIPEI HOME KITCHEN, camera at standing height looking diagonally into the corner. RIGHT: a tiled counter with a round apple-green steam rice cooker with a small plain metal lid letting out a thread of steam, two bowls, a bunch of scallions; above it an ordinary range hood. BACK-LEFT: a small frosted window with gray winter daylight and condensation, a gas stove with one enamel soup pot. CENTER-LEFT: an old waist-high cream-colored refrigerator with rounded corners. ONE small CREAM cat LYING flat on top of that low refrigerator at x40%, y54%, chin forward peeking down, front paws at the edge, complete tail hanging along the side. NO brand badge, magnets with letters, island counter, wine, brass lamp or bookshelf. Bottom: classic speckled green-and-cream terrazzo floor."
+  },
+  {
+   "id": "afternoon-winter",
+   "time": "15:30",
+   "title": "石頭是暖的，風是涼的",
+   "place": "北投意象 · 溫泉溪谷",
+   "caption": "水氣慢慢飄，走路的人也慢下來。",
+   "cat": "玳瑁貓伸長身體趴在溫暖的石板上，尾巴平放在後方",
+   "prompt": "15:30 beside a small steaming HOT-SPRING STREAM in the BEITOU valley of Taipei, viewpoint on a stone path slightly above the water. CENTER-RIGHT BACK: pale jade-colored water among smooth brown rocks, soft white vapor drifting upward, evergreen broadleaf trees and tree ferns fading into mist. LEFT: a simple dark wooden railing and stone steps going down. RIGHT foreground: a low moss-edged retaining wall. ONE small TORTOISESHELL cat LYING stretched on a broad warm flat stone slab at x52%, y66%, body long and relaxed, eyes half closed, complete tail resting straight behind, well back from the water. Muted silver daylight with a faint warm edge. NO bathers, onsen inn, torii, stone lantern, maple leaves, bench or snow. Bottom: damp dark andesite paving with a few fallen brown leaves."
+  },
+  {
+   "id": "sunset-winter",
+   "time": "17:15",
+   "title": "下一班車，兩分鐘後到家",
+   "place": "捷運意象 · 高架月臺的黃昏",
+   "caption": "天黑得早，大家都走得快一點。",
+   "cat": "銀灰貓坐在月臺安全線內，側臉望向遠處，尾巴平放在地上",
+   "prompt": "17:15 at the open end of an ELEVATED TAIPEI METRO PLATFORM, perspective running diagonally away from the viewer. LEFT: a stopped silver commuter train with a plain blue stripe and warm lit windows, doors closed, no lettering. RIGHT: slim white platform-roof columns and a low safety barrier. BACK-RIGHT: dense mid-rise apartments with windows starting to glow and, farther away, the complete slender segmented TAIPEI 101 tower at x68%, y22-43%, against a cold mauve-gray and dull apricot winter sky. ONE small SILVER-GRAY cat SITTING calmly on the platform well inside the raised yellow tactile strip at x50%, y65%, body in profile, complete tail laid along the floor. NO passengers, station name, route map, screens, numbers or clock. Bottom: clean pale granite platform tiles, slightly damp."
+  },
+  {
+   "id": "evening-winter",
+   "time": "21:00",
+   "title": "燒肉粽還有兩顆，帶回家吧",
+   "place": "巷口意象 · 燒肉粽攤車",
+   "caption": "老闆的聲音，比路燈先到轉角。",
+   "cat": "棕虎斑貓蹲在攤車輪子旁等著，尾巴收在身邊",
+   "prompt": "21:00 on a quiet damp TAIPEI RESIDENTIAL LANE CORNER with a small hand-pushed STICKY-RICE-DUMPLING CART. RIGHT of center: a modest stainless-and-wood cart with a big lidded steamer breathing white steam, two bunches of bamboo-leaf wrapped pyramidal rice dumplings hanging by cotton string from a bar, one bare warm bulb under a small plain awning. LEFT: a painted iron apartment gate, a potted plant, a dim wall. BACK: a narrow lane of old four-storey apartments with iron window grilles, a single streetlight and wet reflections. ONE small BROWN TABBY cat CROUCHING patiently on dry ground beside the cart's front wheel at x44%, y66%, all paws under it, complete tail close along its side. NO people, writing, price sign, lantern string or night-market crowd. Bottom: dark wet asphalt with warm light patches."
+  }
+ ]
+}

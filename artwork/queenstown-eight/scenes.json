@@ -1,0 +1,47 @@
+{
+ "city": "皇后鎮",
+ "english": "Queenstown",
+ "country": "紐西蘭 New Zealand",
+ "zone": "Pacific/Auckland",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/05-queenstown-maldives.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nQUEENSTOWN AND LAKE WAKATIPU, NEW ZEALAND, in SUMMER: very clear light, deep blue lake, tawny-green tussock slopes, rugged Remarkables mountains with only tiny traces of high snow. Relaxed small-town life. No fantasy-film props, bungee jumping, kiwi bird mascots or alpine-chalet cliches.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "08:30",
+   "title": "湖水很冷，早晨很亮",
+   "place": "瓦卡蒂普湖意象 · 木碼頭",
+   "caption": "船還沒開，先借碼頭坐一下。",
+   "cat": "白灰貓坐在碼頭木板上洗臉，尾巴平放在旁邊",
+   "prompt": "08:30 on a short timber JETTY at LAKE WAKATIPU, QUEENSTOWN, looking diagonally outward. BACK-RIGHT: the complete jagged ridge of THE REMARKABLES at x42-85%, y20-40%, brown-gray and blue in crisp summer morning light. MID: transparent deep-blue lake with small ripples, one plain white rowing boat tied complete at the right. LEFT: a stout mooring post with rope and a small tin bucket. ONE small WHITE-AND-GRAY cat SITTING on the dry boards at x46%, y64%, washing its cheek with ONE raised paw, complete tail flat beside it, well inside the edge. NO people, steamship crowd, signs, life rings with text, snowy winter or bench. Bottom: wide sun-bleached jetty planks."
+  },
+  {
+   "id": "afternoon",
+   "time": "15:00",
+   "title": "羊往左邊走，雲往右邊走",
+   "place": "牧場意象 · 卓越山脈下的柵欄",
+   "caption": "柵欄修好了，其實牠們也不想出去。",
+   "cat": "牧場虎斑貓踩在矮柵欄橫木旁，前腳搭上木頭張望，尾巴垂著",
+   "prompt": "15:00 on a working SHEEP FARM near QUEENSTOWN. BACK: the steep complete Remarkables range at x40-85%, y18-38%, dry golden-green summer pasture and about eight small distant sheep. LEFT: a weathered post-and-rail fence running diagonally into the picture, a coil of wire hung neatly, a pair of muddy gumboots. RIGHT: a corner of a red-brown corrugated-iron shed with a water trough. ONE small sturdy TABBY cat standing on its hind legs with both FRONT PAWS resting on the lowest thick fence rail at x48%, y64%, looking out over the field, hind feet grounded, complete tail hanging naturally. NO people, dogs, tractors in front, signs or flowers bouquet. Bottom: dry grass worn into a pale dirt track."
+  },
+  {
+   "id": "sunset",
+   "time": "20:50",
+   "title": "八點多了，天還不想黑",
+   "place": "湖畔意象 · 石灘與獨木舟",
+   "caption": "把船拉上來，明天再划遠一點。",
+   "cat": "三花貓沿著石灘慢慢走，尾巴微微上揚",
+   "prompt": "20:50 on a small PEBBLE BEACH of LAKE WAKATIPU in long southern summer dusk. RIGHT: one complete upturned wooden canoe in faded green resting on two logs, a pair of paddles beside it. BACK: a glassy lake holding pink, apricot and pale-blue sky, dark layered mountains descending from both sides, complete central peak at x50-78%, y22-40%. LEFT: slim willow branches in summer leaf at the edge only. ONE small CALICO cat WALKING along the smooth stones at x45%, y65%, natural alternating legs, complete tail gently raised, several steps from the water. NO people, campfire, tent, string lights, snow or bench. Bottom: rounded gray and ochre lake pebbles, evenly lit and uncluttered."
+  },
+  {
+   "id": "evening",
+   "time": "22:15",
+   "title": "最後一點光，留在山頂上",
+   "place": "小木屋意象 · 夏夜露臺",
+   "caption": "蟲子在唱歌，水壺也快滾了。",
+   "cat": "黑貓趴在露臺木板上，前腳往前伸，尾巴攤在身後",
+   "prompt": "22:15 on the small open deck of a simple timber LAKESIDE CABIN near QUEENSTOWN. LEFT: vertical dark-stained boards, an open sliding door with warm lamp light falling out, one hanging wool sweater. RIGHT: native flax and tussock at the deck edge. BACK-RIGHT: black mountain outlines, a last thin band of blue-green light, first stars and a few tiny town lights reflected on the lake. A small enamel kettle on a single gas ring rests on a wooden crate at far left. ONE small BLACK cat LYING sphinx-like on the deck at x48%, y66%, front legs forward, complete tail stretched behind, warm rim light separating it from the dark. NO people, dining set, wine, plaid blanket, fire pit, writing. Bottom: straight wooden deck boards with a clean slab of warm light."
+  }
+ ]
+}
