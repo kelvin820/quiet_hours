@@ -20,6 +20,8 @@ globalThis.DayPlan=(()=>{
   if(Math.abs(cos)>1)return null;
   const half=Math.acos(cos)/(2*Math.PI),instant=d=>(d+10957.5)*DAY;return {rise:instant(noon-half),set:instant(noon+half)};
  }
+ // Whether the sun is up at a given moment; null where it never rises or sets that day.
+ function daylight(city,instant){const s=sun(local(city,instant).day,C[city].point);return s&&instant>=s.rise&&instant<s.set;}
  function cuts(city,day){
   const s=sun(day,C[city].point);if(!s)return FIXED;
   const rise=Math.round(local(city,s.rise).minute),set=Math.round(local(city,s.set).minute),dawnEnd=rise+45;
@@ -56,5 +58,5 @@ globalThis.DayPlan=(()=>{
  function guest(host){let seen=[];try{const saved=JSON.parse(localStorage.getItem(SEEN));if(Array.isArray(saved))seen=saved;}catch{}
   const next=draw(host,seen);try{localStorage.setItem(SEEN,JSON.stringify(next.seen));}catch{}return next.city;}
  const home=(zone=Intl.DateTimeFormat().resolvedOptions().timeZone)=>Object.keys(C).find(c=>C[c].zone===zone)||'taipei';
- return Object.freeze({FIXED,has,sun,segments,at,calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
+ return Object.freeze({FIXED,has,sun,daylight,segments,at,calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
 })();

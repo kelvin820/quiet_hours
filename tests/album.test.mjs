@@ -44,3 +44,7 @@ test('window labels choose dark ink on bright skies and cream on dark ones, alwa
  const bright=WindowLabel.choose(fill(225,230,235)),dark=WindowLabel.choose(fill(25,32,50)),middle=WindowLabel.choose(fill(130,130,120));
  assert.deepEqual(bright,{ink:true,veil:0});assert.deepEqual(dark,{ink:false,veil:0});assert.ok(middle.veil>0&&middle.veil<=.72);
 });
+test('a label makes room only for a slim landmark it mostly hides',()=>{
+ const label={left:16,top:12,right:265,bottom:80},box=(left,top,right,bottom)=>({left,top,right,bottom});
+ assert.equal(WindowLabel.room(label,box(180,41,200,105)),156);assert.equal(WindowLabel.room(label,box(98,57,312,169)),0);assert.equal(WindowLabel.room(label,box(300,41,320,105)),0);assert.equal(WindowLabel.room(label,box(60,41,80,85)),0);
+});
