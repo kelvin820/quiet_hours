@@ -28,7 +28,7 @@ npm run site
 
 **單頁播放器**就是首頁；`/next/` 與 `/two-cities/` 是同一頁的舊網址。三個 `index.html` 都由 `src/page.html` 產生，不要手改。原始碼在 `src/`：`player.js` 管時間、配對與面板，`scene.js` 是一扇窗，兩扇窗共用一個動畫迴圈，不再用 iframe。`/next/?city=kyoto` 單看一座城市，`/next/gallery/` 是總覽。偏好、固定的風景與相簿沿用原本的儲存位置。測試網址不計入回訪統計。
 
-圖片有 960 與 1182 兩種寬度，檔名含原圖指紋，瀏覽器可長期保留。GitHub Pages 發布失敗時會自動再試兩次。
+圖片有 960 與 1182 兩種寬度，檔名含原圖指紋，瀏覽器可長期保留。
 
 早期的 3D 版已移出發布資料夾，仍在 Git 歷史裡；200 城時區與搜尋保留在 `src/world/`。
 
@@ -262,9 +262,9 @@ npm run site
 - 杜拜與開羅的公開攝影機最近查核回報離線，在Live View明確顯示日期及狀態；其他來源仍由外連頁面觀看。
 - 音樂內容依既有決定暫不重做。
 
-## GitHub Pages
-線上網站：https://kelvin820.github.io/quiet_hours/
-`.github/workflows/pages.yml`只發布dist成品，每次main的網站內容更新自動部署，不再把根目錄README發布成首頁。
+## 上線網站
+線上網站：https://quiet-hours.vercel.app/
+main 更新後由 Vercel 自動發布 `dist`。GitHub 只保存原始碼；GitHub Pages 已於 2026-12-23 關閉。
 
 ## 沉浸時鐘與城市配樂（2026-11-07）
 - 沉浸模式可切換透明大字、底部橫向膠囊、透明指針三款，預設各側水平置中，保留拖曳、方向鍵與城市搜尋。

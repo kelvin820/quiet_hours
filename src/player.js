@@ -81,7 +81,11 @@
  $('swap').addEventListener('click',()=>{swapped=!swapped;$('cities').classList.toggle('swapped',swapped);savePair();ui();wake();});
  $('about-button').addEventListener('click',()=>setAbout($('about').hidden));$('close-about').addEventListener('click',()=>setAbout(false));
  $('motion').checked=!reducedMotion.matches;const setMotion=()=>each(w=>w.setMotion($('motion').checked));$('motion').addEventListener('change',()=>{setMotion();wake();});reducedMotion.addEventListener('change',event=>{$('motion').checked=!event.matches;setMotion();});
- async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else text('mode','目前已使用頁面滿版');}catch{text('mode','目前已使用頁面滿版');}wake();}
+ // iPhone has no full screen for pages, so there the button explains the home-screen way; opened from there, it is already full.
+ const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,canFill=Boolean(document.documentElement.requestFullscreen);
+ $('fullscreen').hidden=installed&&!canFill;if(!canFill)attr('fullscreen','aria-expanded',false);
+ function explainFullscreen(){if(installed)return;const open=$('fullscreen-help').hidden;$('fullscreen-help').hidden=!open;attr('fullscreen','aria-expanded',open);if(open)$('fullscreen-help').scrollIntoView?.({block:'nearest'});}
+ async function fullscreen(){if(!canFill){explainFullscreen();wake();return;}try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{text('mode','目前已使用頁面滿版');}wake();}
  $('fullscreen').addEventListener('click',fullscreen);document.addEventListener('fullscreenchange',()=>{text('fullscreen',document.fullscreenElement?'退出全螢幕':'全螢幕');});
  document.addEventListener('input',wake);
  document.addEventListener('keydown',event=>{if(timer.rise()){event.preventDefault();return;}wake();
