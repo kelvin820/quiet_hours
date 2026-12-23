@@ -1,8 +1,17 @@
-/* Optional background music: a random song on every visit, each one blending into the next.
+/* Optional background music: every visit starts with the homecoming suite, played in this order, each song leading into the next.
    Nothing downloads until play. To add a song, put the file in assets/music and name it here.
    gain evens out loudness (1 is the level of the first two songs; gain × peak × 0.6 stays below 1). */
 globalThis.Ambience=(()=>{
+ // The suite: old Taiwanese tunes, arranged for this site and played on CC0 instrument samples. lap is its short hand-over in seconds.
+ const suite=(name,file,gain,by)=>({name,file:`assets/music/${file}.mp3`,gain,lap:3,by:by+'，Quiet Hours 編曲',license:'樂器取樣 CC0 1.0',source:'https://github.com/sgossner/VSCO-2-CE'});
  const tracks={
+  wang:suite('望春風','wang-chun-feng',1.13,'鄧雨賢 作曲'),
+  moli:suite('六月茉莉','liu-yue-mo-li',1.08,'台灣民謠'),
+  siji:suite('四季紅','si-ji-hong',1.12,'鄧雨賢 作曲'),
+  yuye:suite('雨夜花','yu-ye-hua',1.29,'鄧雨賢 作曲'),
+  yueye:suite('月夜愁','yue-ye-chou',1.12,'鄧雨賢 作曲'),
+  manmian:suite('滿面春風','man-mian-chun-feng',1.11,'鄧雨賢 作曲'),
+  bahtsang:suite('燒肉粽','shao-rou-zong',1.2,'張邱東松 作曲'),
   paris:{name:'Afternoon by the Seine',file:'assets/music/paris-afternoon-seine.mp3',gain:1},
   taipei:{name:'淡水河岸的暮色',file:'assets/music/taipei-riverside-dusk.mp3',gain:1},
   morning:{name:'Morning',file:'assets/music/morning.mp3',gain:2,by:'Kevin MacLeod',license:'CC BY 4.0',source:'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003'},
@@ -12,12 +21,13 @@ globalThis.Ambience=(()=>{
   nocturne:{name:'Nocturne Op. 9 No. 2',file:'assets/music/nocturne-9-2.mp3',gain:1.7,by:'Frédéric Chopin 作曲，Musopen',license:'CC0 1.0',source:'https://archive.org/details/musopen-chopin'},
   winter:{name:'Winter Blues',file:'assets/music/winter-blues.mp3',gain:1,by:'HoliznaCC0',license:'CC0 1.0',source:'https://opengameart.org/content/sad-lo-fi-lofi-collectioni'}
  };
- // Seconds: fade in, fade out, overlap between songs, and how early the next one starts loading.
- const IN=3,OUT=1.6,CROSS=9,AHEAD=40,LAST='quiet-hours.last-song.v1';
- function pick(last,random=Math.random){const list=Object.keys(tracks).filter(t=>t!==last);return list[Math.floor(random()*list.length)]||last;}
- const remember=track=>{try{localStorage.setItem(LAST,track);}catch{}},lastSong=()=>{try{return localStorage.getItem(LAST);}catch{return null;}};
- function create({base='',onState=()=>{},random=Math.random,newAudio=()=>new Audio(),Context=globalThis.AudioContext||globalThis.webkitAudioContext}={}){
+ // Seconds: fade in, fade out, usual overlap between songs, and how early the next one starts loading.
+ const IN=3,OUT=1.6,CROSS=9,AHEAD=40;
+ // The song after this one; the first song when there is none, and again after the last.
+ function next(track){const list=Object.keys(tracks);return list[(list.indexOf(track)+1)%list.length];}
+ function create({base='',onState=()=>{},newAudio=()=>new Audio(),Context=globalThis.AudioContext||globalThis.webkitAudioContext}={}){
   let context=null,decks=null,active=0,playing=false,volume=.25,token=0,stopTimer,upcoming=null,crossing=false,alone=false;
+  const lap=deck=>tracks[deck.track].lap??CROSS;
   const report=error=>onState({playing,name:decks?.[active].track?tracks[decks[active].track].name:'',error:Boolean(error)});
   // The sound engine moves the volume, so a busy page cannot make a fade step or stall.
   // A new curve always starts from the level that is heard now.
@@ -32,7 +42,7 @@ globalThis.Ambience=(()=>{
     const current=()=>playing&&decks[active]===deck;
     audio.addEventListener('timeupdate',()=>{if(current())watch(deck);});
     // The next song could not start by itself: use this player, which may already play.
-    audio.addEventListener('ended',()=>{if(current()&&!crossing)begin(active,upcoming||pick(deck.track,random),token);});
+    audio.addEventListener('ended',()=>{if(current()&&!crossing)begin(active,upcoming||next(deck.track),token);});
     audio.addEventListener('error',()=>{if(!current()||!deck.track)return;playing=false;token++;report(true);});
     // After a gap in the download, come back gently.
     audio.addEventListener('waiting',()=>{if(current()&&deck.heard)level(deck,0,.4);});
@@ -45,22 +55,22 @@ globalThis.Ambience=(()=>{
   async function begin(index,track,request,fade=IN){
    const deck=decks[index];load(deck,track);if(deck.audio.ended)deck.audio.currentTime=0;
    await deck.audio.play();await ready(deck.audio);if(request!==token){if(!playing)deck.audio.pause();return false;}
-   deck.heard=true;active=index;upcoming=null;remember(track);level(deck,volume,fade);report();return true;
+   deck.heard=true;active=index;upcoming=null;level(deck,volume,fade);report();return true;
   }
   function watch(deck){
    const left=deck.audio.duration-deck.audio.currentTime;if(!(left<AHEAD))return;
-   const other=decks[1-active];if(!upcoming){upcoming=pick(deck.track,random);other.track=null;level(other,0,.05);load(other,upcoming);other.audio.preload='auto';other.audio.load?.();}
-   if(left<CROSS&&!crossing&&!alone)cross(deck);
+   const other=decks[1-active];if(!upcoming){upcoming=next(deck.track);other.track=null;level(other,0,.05);load(other,upcoming);other.audio.preload='auto';other.audio.load?.();}
+   if(left<lap(deck)&&!crossing&&!alone)cross(deck);
   }
   async function cross(from){
    const request=token;crossing=true;
-   try{if(await begin(1-active,upcoming,request,CROSS/1.5)){level(from,0,CROSS);setTimeout(()=>{if(decks[active]!==from)from.audio.pause();},CROSS*1200);}}
+   try{if(await begin(1-active,upcoming,request,lap(from)/1.5)){level(from,0,lap(from));setTimeout(()=>{if(decks[active]!==from)from.audio.pause();},lap(from)*1200);}}
    catch{alone=true;if(from.audio.ended&&request===token)begin(active,upcoming,request).catch(()=>{playing=false;report(true);});}
    finally{crossing=false;}
   }
   async function play(){
    const request=++token;clearTimeout(stopTimer);open();context?.resume?.()?.catch?.(()=>{});playing=true;
-   try{await begin(active,decks[active].track||pick(lastSong(),random),request);}
+   try{await begin(active,decks[active].track||next(null),request);}
    catch{if(request===token){playing=false;report(true);}}
   }
   function pause(){
@@ -71,5 +81,5 @@ globalThis.Ambience=(()=>{
   globalThis.document?.addEventListener?.('visibilitychange',()=>{if(playing&&!document.hidden)context?.resume?.()?.catch?.(()=>{});});
   return {play,pause,isPlaying:()=>playing,setVolume(value){volume=Math.max(0,Math.min(1,value));if(playing&&decks[active].heard)level(decks[active],volume,.4);}};
  }
- return Object.freeze({tracks,pick,create});
+ return Object.freeze({tracks,next,create});
 })();
