@@ -4,6 +4,7 @@
   "zone": "Asia/Taipei",
   "point": [25.033,121.5654],
   "path": "taipei-sixteen",
+  "evergreen": true,
   "order": 2,
   "aliases": {"has":["taipei"],"is":["tpe"]},
   "artwork": "artwork/portrait-eight/taipei",

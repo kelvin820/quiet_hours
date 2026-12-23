@@ -6,14 +6,14 @@ import vm from 'node:vm';
 const src=f=>readFile(new URL('../'+f,import.meta.url),'utf8');
 const sources=await Promise.all(['dist/two-cities/city-catalog.js','dist/paris-eight/portrait-art.js','dist/two-cities/day-plan.js','dist/two-cities/paired-model.js','dist/two-cities/weather-now.js','src/scene.js'].map(src));
 const flush=()=>new Promise(r=>setTimeout(r,5));
-function boot({stored={},size=[960,1080],ratio=1,whole=false,code=71}={}){
+function boot({stored={},size=[960,1080],ratio=1,whole=false,code=71,extra=''}={}){
   const store=new Map(Object.entries(stored).map(([k,v])=>[k,JSON.stringify(v)])),images=[],timers=[],errors=[];let failing=false;
   const make=()=>{const attrs=new Map(),classes=new Set(),listeners=new Map(),node={textContent:'',hidden:false,dataset:{},style:{setProperty(k,v){this[k]=v;}},children:[],listeners,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c,on){classes[on?'add':'delete'](c);}},append(...v){node.children.push(...v);v.forEach(c=>c.parent=node);},replaceChildren(...v){node.children=v;},remove(){node.parent.children.splice(node.parent.children.indexOf(node),1);},focus(){},getAttribute:k=>attrs.get(k)??null,setAttribute:(k,v)=>attrs.set(k,String(v)),addEventListener:(k,f)=>listeners.set(k,f),getBoundingClientRect:()=>({left:0,top:0,width:100,height:50}),getContext:()=>new Proxy({},{get:(t,k)=>t[k]??(()=>({addColorStop(){}}))})};return node;};
   const parts={},root=Object.assign(make(),{clientWidth:size[0],clientHeight:size[1],querySelector:q=>parts[/"([\w-]+)"/.exec(q)[1]]??=make()});root.querySelector('[data-part="panel"]').hidden=true;
   class Image{constructor(){Object.assign(this,make());}set src(v){images.push(v);queueMicrotask(()=>failing?this.onerror():this.onload());}}
   const SceneArt={widths:[960,1182],url:(c,s,w)=>`art/${c}/${s}-${w}.webp`};
   const context=vm.createContext({document:{hidden:false,createElement:make},Image,SceneArt,WindowLabel:{choose:()=>({ink:true,veil:.2}),room:()=>120},Postcard:{haze:()=>({})},Intl,Date,devicePixelRatio:ratio,AbortController,fetch:async()=>({ok:true,json:async()=>({current:{time:Math.floor(Date.now()/1000),temperature_2m:3.4,weather_code:code,cloud_cover:90,is_day:0}})}),localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},setTimeout:(fn,ms)=>timers.push({fn,ms}),clearTimeout(){},queueMicrotask,console:{error:e=>errors.push(e)}});
-  for(const source of sources)vm.runInContext(source,context);
+  sources.forEach((source,i)=>{if(i===2)vm.runInContext(extra,context);vm.runInContext(source,context);});
   const picked=[],w=context.SceneWindow.create(root,{whole,reduced:()=>true,onPick:i=>picked.push(i)});
   return {w,root,parts,images,timers,errors,picked,api:context.SceneWindow,fail:v=>failing=v,saved:k=>JSON.parse(store.get(k)??'null'),scene:()=>parts.scenery.children.at(-1)?.dataset.scene};
 }
@@ -56,4 +56,10 @@ test('while previewing, sun or moon follows the clock; at the real time it follo
 test('on a phone the label stands beside a landmark, and only there',async()=>{
  const phone=boot({size:[390,421]}),{w,root}=phone;w.resize();w.load('mexicocity');w.update(at('2026-12-23T19:00:00Z'));await flush();assert.equal(phone.scene(),'noon');assert.ok(root.classList.contains('tucked'));assert.equal(root.style['--tuck'],'120px');
  w.update(at('2026-12-23T14:30:00Z'));await flush();assert.equal(phone.scene(),'breakfast');assert.equal(root.classList.contains('tucked'),false);
+});
+test('a scene chosen from another season stays on screen until the time moves on',async()=>{
+ const {w,scene,parts,picked}=boot({extra:"CityCatalog.paris.scenes.push({...CityCatalog.paris.scenes[3],id:'autumn-test',season:'autumn'});PortraitArt.paris['autumn-test']=PortraitArt.paris.morning;"});const chosen=8,t=Date.now()+40*86400000;
+ w.load('paris');w.update(t,{select:chosen});await flush();assert.equal(scene(),'autumn-test');w.update(t+200);w.update(t+400);await flush();assert.equal(scene(),'autumn-test');w.update(t+3600000);await flush();assert.notEqual(scene(),'autumn-test');
+ // The list is in order of the day, so its places are not the scene numbers.
+ w.openPanel(true);const at=parts.scenes.children.findIndex(n=>n.dataset.scene==='8');assert.equal(at,4);parts.scenes.children[at].listeners.get('click')();assert.deepEqual(picked,[8]);
 });

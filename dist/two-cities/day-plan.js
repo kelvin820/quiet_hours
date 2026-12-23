@@ -5,6 +5,22 @@ globalThis.DayPlan=(()=>{
  const FIXED=[0,300,420,540,720,840,1020,1140,1440],SHORTEST=20;
  // Scenes by period. A period may hold any number of them, in any order in the file.
  const PERIODS=Object.fromEntries(Object.entries(C).map(([city,{scenes}])=>[city,FIXED.slice(1).map((end,slot)=>scenes.flatMap((s,i)=>s.start>=FIXED[slot]&&s.start<end?[i]:[]))]));
+ // Scenes painted for a season ("season" in the city file) only come up in that season.
+ // A set of four or more takes the place of the leafy outdoor scenes; fewer, or an evergreen city, share the day with them.
+ const NAMES={spring:'春',summer:'夏',autumn:'秋',winter:'冬',newyear:'過年'},ORDER=['winter','spring','summer','autumn'];
+ const NEW_YEAR={2027:[1,6],2028:[0,26],2029:[1,13],2030:[1,3],2031:[0,23],2032:[1,11]};
+ function seasons(city,day){
+  const date=new Date(day*DAY),year=NEW_YEAR[date.getUTCFullYear()],turn=C[city].point[0]<0?2:0,found=[ORDER[(Math.floor((date.getUTCMonth()+1)%12/3)+turn)%4]];
+  if(year){const days=day-Date.UTC(date.getUTCFullYear(),...year)/DAY;if(days>=-14&&days<=15)found.push('newyear');}
+  return found;
+ }
+ // A city may start with a few scenes: an empty period borrows from the one whose light is closest.
+ const BORROW=[[7,1,6],[2,3,0],[3,1,4],[2,4,5],[5,3,2],[4,3,6],[5,7,4],[0,6,5]];
+ function scenesFor(city,day){
+  const now=seasons(city,day),{scenes,evergreen}=C[city],dressed=!evergreen&&scenes.filter(s=>now.includes(s.season)).length>=4;
+  const own=PERIODS[city].map(list=>list.filter(i=>scenes[i].season?now.includes(scenes[i].season):!dressed||scenes[i].kind==='window'));
+  return own.map((list,slot)=>list.length?list:BORROW[slot].concat(own.map((_,n)=>n)).map(n=>own[n]).find(l=>l.length)||[]);
+ }
  const formatters={},days=new Map(),recent=new Map();
  function local(city,instant){
   const f=formatters[city]??=new Intl.DateTimeFormat('en-GB',{timeZone:C[city].zone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
@@ -33,11 +49,12 @@ globalThis.DayPlan=(()=>{
   const edges=cuts(city,day),plan=[];
   // Scenes that share a period take turns daily, so the same hour shows a
   // different scene tomorrow while a whole day still contains them all.
-  PERIODS[city].forEach((list,slot)=>list.forEach((_,part)=>{
+  scenesFor(city,day).forEach((list,slot)=>list.forEach((_,part)=>{
    const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/list.length);
-   plan.push(Object.freeze({index:list[(part+day)%list.length],start:cut(part),end:cut(part+1)}));
+   const index=list[(part+day)%list.length],last=plan.at(-1);
+   if(last?.index===index)last.end=cut(part+1);else plan.push({index,start:cut(part),end:cut(part+1)});
   }));
-  if(days.size>40)days.clear();days.set(key,Object.freeze(plan));return days.get(key);
+  if(days.size>40)days.clear();plan.forEach(Object.freeze);days.set(key,Object.freeze(plan));return days.get(key);
  }
  const has=(city,count)=>Boolean(C[city])&&(count===undefined||C[city].scenes.length===count);
  function segments(city,instant){
@@ -58,5 +75,5 @@ globalThis.DayPlan=(()=>{
  function guest(host){let seen=[];try{const saved=JSON.parse(localStorage.getItem(SEEN));if(Array.isArray(saved))seen=saved;}catch{}
   const next=draw(host,seen);try{localStorage.setItem(SEEN,JSON.stringify(next.seen));}catch{}return next.city;}
  const home=(zone=Intl.DateTimeFormat().resolvedOptions().timeZone)=>Object.keys(C).find(c=>C[c].zone===zone)||'taipei';
- return Object.freeze({FIXED,has,sun,daylight,segments,at,calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
+ return Object.freeze({FIXED,has,sun,daylight,segments,at,seasons,seasonName:key=>NAMES[key]||'',calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
 })();

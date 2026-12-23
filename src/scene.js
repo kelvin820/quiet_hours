@@ -21,7 +21,7 @@ globalThis.SceneWindow=(()=>{
   const parts={},part=name=>parts[name]??=root.querySelector('[data-part="'+name+'"]');
   const setText=(name,value)=>{if(part(name).textContent!==value)part(name).textContent=value;};
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
-  let instant=Date.now(),sunUp=null,minute=0,index=0,held=false,wanted=null,request=0,weatherMode='auto';
+  let instant=Date.now(),sunUp=null,minute=0,index=0,held=false,wanted=null,visiting=null,request=0,weatherMode='auto';
   let current=null,previous=null,effectTime=0,weather={rain:0,cloud:0,snow:0,fog:0},moving=true;
   let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
   const images=new Map();
@@ -37,7 +37,7 @@ globalThis.SceneWindow=(()=>{
   }
   const segments=()=>DayPlan.segments(city,instant);
   const indexNow=()=>segments().find(s=>minute>=s.start&&minute<s.end).index;
-  const nextIndex=(from=index)=>{const plan=segments();return plan[(plan.findIndex(s=>s.index===from)+1)%plan.length].index;};
+  const nextIndex=(from=index)=>{const plan=segments();const at=plan.findIndex(s=>s.index===from);return plan[((at<0?plan.findIndex(s=>minute>=s.start&&minute<s.end):at)+1)%plan.length].index;};
 
   const size=()=>[root.clientWidth,root.clientHeight];
   const place=scene=>layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
@@ -147,9 +147,9 @@ globalThis.SceneWindow=(()=>{
   function build(){
    const button=(html,data)=>{const node=element('button');node.innerHTML=html;Object.assign(node.dataset,data);return node;};
    const kinds=[button('即時',{weather:'auto'}),...Object.entries(WEATHERS).map(([kind,name])=>button(WeatherNow.icon(kind)+'<span>'+name+'</span>',{weather:kind}))];
-   const order=DayPlan.byPeriod(city),options=order.map(i=>{const s=scenes[i];const node=button(`<img src="${base+SceneArt.url(city,s.id,SceneArt.widths[0])}" alt="" loading="lazy" width="960" height="1080"><strong>${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small>`,{scene:String(i)});node.className='scene-option';return node;});
+   const order=DayPlan.byPeriod(city),options=order.map(i=>{const s=scenes[i];const node=button(`<img src="${base+SceneArt.url(city,s.id,SceneArt.widths[0])}" alt="" loading="lazy" width="960" height="1080"><strong>${s.season?DayPlan.seasonName(s.season)+' · ':''}${s.period} · ${s.place.split(' · ')[0]}</strong><small>${s.title}</small>`,{scene:String(i)});node.className='scene-option';return node;});
    for(const node of kinds)node.addEventListener('click',()=>{weatherMode=node.dataset.weather;save();if(weatherMode==='auto')refreshWeather();if(!moving)settle();paint();});
-   options.forEach((node,i)=>node.addEventListener('click',()=>{openPanel(false);onPick(i);}));
+   options.forEach((node,i)=>node.addEventListener('click',()=>{openPanel(false);onPick(order[i]);}));
    part('weathers').replaceChildren(...kinds);part('scenes').replaceChildren(...options);setText('panel-title',CityCatalog[city].name+' · 選景與天氣');built=[...kinds,...options];
   }
   function openPanel(open){if(open&&!built)build();part('panel').hidden=!open;if(open){paint();part('close').focus();}}
@@ -163,12 +163,15 @@ globalThis.SceneWindow=(()=>{
    load(next,options={}){
     city=next;daily=options.daily===true;scenes=CityCatalog[city].scenes;masks=PortraitArt[city];const timeZone=CityCatalog[city].zone;
     dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'long',day:'numeric',weekday:'short'});timeFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-    openPanel(false);built=null;wanted=null;request++;reading=null;weatherFailed=false;images.clear();index=0;restore();if(!moving)settle();
+    openPanel(false);built=null;wanted=visiting=null;request++;reading=null;weatherFailed=false;images.clear();index=0;restore();if(!moving)settle();
     relabel();refreshWeather();
    },
    update(at,{select=null,release=false}={}){
+    // A scene chosen from another season stays until the time moves elsewhere.
+    if(release||Math.abs(at-instant)>5000||Math.abs(at-Date.now())<1000)visiting=null;
     instant=at;minute=PairedDay.minute(city,at);sunUp=Math.abs(at-Date.now())>600000?DayPlan.daylight(city,at):null;if(release&&held){held=false;save();}
-    index=scenes[select]?select:held?index:indexNow();if(select!==null)save();if(wanted!==index)show(index);paint();
+    if(scenes[select])visiting=segments().some(s=>s.index===select)?null:select;
+    index=scenes[select]?select:held?index:visiting??indexNow();if(select!==null)save();if(wanted!==index)show(index);paint();
    },
    hold(){held=!held;if(!held)index=indexNow();save();if(wanted!==index)show(index);paint();},
    resize(){const [w,h]=size();root.classList.toggle('compact',w<=560||h<=470);if(!current)return;arrange(current);if(previous)arrange(previous);draw(current);label();if(current.city===city&&neededWidth(current.scene)>current.imageWidth)show(index);},
