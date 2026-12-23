@@ -41,7 +41,7 @@ globalThis.Album=(()=>{
  // Counts quiet looking at the present moment. The caller only ticks while live and visible.
  function watcher(album,{today,snapshot,onCard=()=>{},onCat=()=>{}}){
   let day=today(),seconds=album.watch?.day===day?album.watch.seconds:0,stored=seconds;const seen=new Map();
-  return {tick(dt,scenes){
+  return {remaining:()=>Math.ceil(CARD_SECONDS-seconds),tick(dt,scenes){
    const now=today();if(now!==day){day=now;seconds=stored=0;}
    for(const {city,scene} of scenes){const key=city+'/'+scene;if(album.cats[key]!==undefined)continue;const total=(seen.get(key)||0)+dt;seen.set(key,total);if(total>=CAT_SECONDS){seen.delete(key);if(album.meet(city,scene,day))onCat(key);}}
    if(album.card(day))return;seconds=Math.min(CARD_SECONDS,seconds+dt);
