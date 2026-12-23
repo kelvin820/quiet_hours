@@ -36,7 +36,7 @@ test('blocked storage keeps the album for this visit and says it was not saved',
  const album=Album.open({getItem(){throw Error('no');},setItem(){throw Error('no');}});assert.equal(album.put(card(1)),true);assert.equal(album.saved,false);assert.equal(album.cards.length,1);album.write(1,'還在');assert.equal(album.card(1).note,'還在');
 });
 test('every scene has a cat to meet, and the older sheet is intact',async()=>{
- let n=0;for(const [city,c] of Object.entries(CityCatalog))for(const s of c.scenes){const [x0,y0,x1,y1]=PortraitArt[city][s.id].cat;assert.ok(x0>=0&&y0>=0&&x1<=1&&y1<=1&&x1>x0&&y1>y0,city+'/'+s.id);n++;}assert.ok(n>=112);
+ let n=0;for(const [city,c] of Object.entries(CityCatalog))for(const s of c.scenes){const [x0,y0,x1,y1]=PortraitArt[city][s.id].cat;assert.ok(x0>=0&&y0>=0&&x1<=1&&y1<=1&&x1>x0&&y1>y0,city+'/'+s.id);n++;}assert.ok(n>=128);
  const jpg=await readFile(at('assets/cats.jpg'));let i=2;while(jpg[i+1]<0xc0||jpg[i+1]>0xc2)i+=2+jpg.readUInt16BE(i+2);assert.deepEqual([jpg.readUInt16BE(i+7),jpg.readUInt16BE(i+5)],[1584,1152]);
 });
 test('window labels choose dark ink on bright skies and cream on dark ones, always readable',()=>{
