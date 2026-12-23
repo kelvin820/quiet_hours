@@ -82,5 +82,5 @@ test('production server revalidates code, caches artwork and serves audio ranges
 });
 test('install manifest and share card point at real files',async()=>{
  const m=JSON.parse(await readFile(new URL('../dist/manifest.webmanifest',import.meta.url),'utf8'));for(const i of m.icons){const png=await readFile(new URL('../dist/'+i.src,import.meta.url));assert.equal(png.readUInt32BE(16)+'x'+png.readUInt32BE(20),i.sizes);}
- for(const page of ['index.html','two-cities/index.html']){const html=await readFile(new URL('../dist/'+page,import.meta.url),'utf8');assert.match(html,/assets\/share-card\.jpg/);assert.match(html,/manifest\.webmanifest/);assert.match(html,/next\/app\.\w+\.js/);}
+ for(const page of ['index.html','two-cities/index.html']){const html=await readFile(new URL('../dist/'+page,import.meta.url),'utf8');assert.match(html,/assets\/share-card\.jpg/);assert.match(html,/manifest\.webmanifest/);assert.match(html,/apple-mobile-web-app-status-bar-style" content="black-translucent/);assert.match(html,/next\/app\.\w+\.js/);}
 });
