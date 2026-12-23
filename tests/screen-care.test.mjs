@@ -18,3 +18,6 @@ test('black rest wakes on input without passing the wake click through',()=>{
  let prevented=false,stopped=false;events.get('pointerdown')({preventDefault(){prevented=true;},stopImmediatePropagation(){stopped=true;}});assert.equal(classes.has('care-rest'),false);assert.equal(classes.has('care-dim'),false);assert.ok(prevented&&stopped);
  document.hidden=true;events.get('visibilitychange')();now+=3600000;document.hidden=false;events.get('visibilitychange')();assert.equal(classes.has('care-rest'),false);
 });
+test('the drifting painting is never centred by its own size, which iPhone forgets to update when turned',async()=>{
+ for(const file of ['dist/two-cities/screen-care.css','dist/paris-eight/paris.css','src/scene.css']){const css=await readFile(new URL('../'+file,import.meta.url),'utf8');for(const rule of css.match(/(?:\.world|@keyframes care-scene)[^\n]*/g)??[])assert.doesNotMatch(rule,/translate\(-50%/,file);}
+});
