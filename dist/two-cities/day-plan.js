@@ -42,7 +42,10 @@ globalThis.DayPlan=(()=>{
   const s=sun(day,C[city].point);if(!s)return FIXED;
   const rise=Math.round(local(city,s.rise).minute),set=Math.round(local(city,s.set).minute),dawnEnd=rise+45;
   const edges=[0,rise-45,dawnEnd,Math.max(540,dawnEnd+45),720,840,set-60,set+30,1440];
-  return edges.slice(1).every((v,i)=>v-edges[i]>=SHORTEST)?edges:FIXED;
+  const fits=list=>list.slice(1).every((v,i)=>v-list[i]>=SHORTEST);if(fits(edges))return edges;
+  // On a short northern day the hours between dawn and dusk are shared out evenly.
+  const daytime=set-60-dawnEnd,short=[0,rise-45,...[0,1,2,3,4].map(n=>dawnEnd+Math.round(daytime*n/4)),set+30,1440];
+  return fits(short)?short:FIXED;
  }
  function forDay(city,day){
   const key=city+day;if(days.has(key))return days.get(key);

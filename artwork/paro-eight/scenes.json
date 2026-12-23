@@ -1,0 +1,47 @@
+{
+ "city": "不丹",
+ "english": "Bhutan",
+ "country": "不丹 Bhutan",
+ "zone": "Asia/Thimphu",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/10-paro-azores.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Calm means plain painted sky, ceiling or wall, never an erased area: trunks, branches, walls and roofs that reach it continue naturally out of the frame; nothing is chopped off, fades out or dissolves into the sky. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nPARO VALLEY, BHUTAN, IN DRY SUNNY WINTER: bare golden terraces, blue pine, rammed-earth white farmhouses with carved painted timber windows, crisp mountain sun. Everyday farm life. No monks posing, masked dance, yaks in front, Tibetan-poster color overload or written prayer text; prayer flags only as distant plain colored cloth.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "09:00",
+   "title": "辣椒曬成一片，太陽剛剛好",
+   "place": "農舍意象 · 木窗與曬辣椒",
+   "caption": "這裡的辣椒是菜，不是調味料。",
+   "cat": "橘白貓側躺在木廊曬太陽，伸長四腳，尾巴攤在身後",
+   "prompt": "09:00 on the upper wooden gallery of a BHUTANESE FARMHOUSE in PARO. LEFT: a white rammed-earth wall and one complete trefoil-topped timber window frame with restrained faded floral painting. RIGHT: strings of deep-red dried CHILLIES hanging from a beam and a round bamboo tray of chillies on a stool at the side. BACK-RIGHT: pale-gold terraced fields, a clear small river and blue-pine hills at x52-85%, y22-42% in brilliant winter sun. ONE small ORANGE-AND-WHITE cat lying on its SIDE on sunlit floorboards at x46%, y66%, legs stretched, complete tail spread behind, away from the chillies. NO people, writing, flags, flower pots, cafe seat or temple. Bottom: broad smooth dark planks with bright sun patches."
+  },
+  {
+   "id": "afternoon",
+   "time": "14:30",
+   "title": "線走一次，花樣長一格",
+   "place": "織布間意象 · 午後的織布機",
+   "caption": "三個月織一塊，急不來的。",
+   "cat": "三花貓坐在織布機旁，用一隻前腳碰毛線球，尾巴平放",
+   "prompt": "14:30 in a modest BHUTANESE WEAVING ROOM. RIGHT: a complete traditional wooden floor loom holding a half-woven cloth in madder red, mustard and indigo small geometric bands. LEFT: low shelf with natural-dyed yarn skeins and one bamboo basket. BACK-LEFT: a small deep carved window with angled dusty winter light, bare willow outside. ONE small CALICO cat SITTING on the floor beside the loom at x46%, y65%, gently touching ONE loose ball of cream wool with a front paw, not tangled, complete tail flat behind. NO people, sewing machine, written banner, tourist shop piles, sofa, tea table, brass lamp. Bottom: simple packed-clay floor with a plain woven grass mat."
+  },
+  {
+   "id": "sunset",
+   "time": "16:50",
+   "title": "走到這裡，剛好可以喘一口氣",
+   "place": "虎穴寺意象 · 山徑歇腳臺",
+   "caption": "寺在懸崖上，心在胸口跳。",
+   "cat": "黑貓坐在石臺上望向對面山崖，尾巴垂在石臺邊",
+   "prompt": "16:50 at a resting terrace on the mountain path facing PARO TAKTSANG, BHUTAN. BACK-RIGHT: the complete small cluster of white TIGER'S NEST monastery buildings with dark-red bands and gold roofs clinging to a sheer gray cliff at x54-80%, y20-42%, last peach sunlight on the rock, a wisp of blue valley mist. LEFT: twisted oak and blue pine with hanging pale lichen. FOREGROUND: a broad low dry-stone resting platform with one plain wooden walking stick. ONE small BLACK cat SITTING on the wide stone platform at x45%, y62%, gazing across, complete tail draped over the front stone, far from the drop. NO people, prayer-flag curtain, horses, signs, stairs crowd. Bottom: level stony mountain path with dry pine needles."
+  },
+  {
+   "id": "evening",
+   "time": "19:30",
+   "title": "柴火小聲說話，奶茶要慢慢攪",
+   "place": "農家廚房意象 · 柴爐旁",
+   "caption": "鹹的奶茶，第二碗才會懂。",
+   "cat": "巧克力棕貓縮成麵包狀趴在爐旁木板上，尾巴貼著身體",
+   "prompt": "19:30 in a BHUTANESE FARMHOUSE KITCHEN at night, camera low and diagonal. RIGHT-BACK: a sturdy mud-and-iron WOOD STOVE with a small orange opening, a blackened kettle and thin steam. LEFT: dark timber shelves with wooden bowls, a tall slim cylindrical butter-tea churn leaning in the corner, dried corn cobs hanging. BACK-LEFT: a tiny window with blue night and a mountain edge. ONE small CHOCOLATE-BROWN cat resting as a LOAF on a low sleeping platform board beside the stove at x45%, y64%, paws tucked, eyes soft, complete tail against its side, safely away from the fire. NO people, altar, written cloth, electric appliances, coffee cup, sofa. Bottom: dark polished wide floor planks catching orange light."
+  }
+ ]
+}
