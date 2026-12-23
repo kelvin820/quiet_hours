@@ -31,12 +31,14 @@ const artFile=(city,scene,width,mark)=>`art/${city.id}/${scene.id}-${width}.${ma
 
 // Cities from before WebP have a page and JPEGs of their own; newer ones get a generated page.
 const hasOwnPage=city=>existsSync(path.join(root,'dist',city.path,'portrait'));
+// That page needs a scene for every period, so a city that starts with four does without.
+const STARTS=[0,300,420,540,720,840,1020,1140],fullDay=city=>STARTS.every((start,i)=>city.scenes.some(s=>!s.season&&s.start>=start&&s.start<(STARTS[i+1]??1440)));
 
 function dataFiles(cities,art){
   // The current site keeps eight of Taipei's paintings in an older folder.
   const marks=new Map(art.jobs.map(j=>[j.scene,j.mark]));
-  const asset=(city,scene,source)=>!hasOwnPage(city)?'../'+artFile(city,scene,WIDTHS.at(-1),marks.get(source)):(city.id==='taipei'&&!scene.artwork?'../taipei-eight/':'')+'portrait/'+scene.id+'.jpg';
-  const catalog=Object.fromEntries(cities.map(city=>[city.id,{name:city.name,english:city.english.toUpperCase(),zone:city.zone,path:city.path,point:city.point,aliases:city.aliases,scenes:city.scenes.map(source=>{const {mask,artwork,...scene}=source;return {...scene,asset:asset(city,{...scene,artwork},source)};})}]));
+  const asset=(city,scene,source)=>!hasOwnPage(city)||scene.season?'../'+artFile(city,scene,WIDTHS.at(-1),marks.get(source)):(city.id==='taipei'&&!scene.artwork?'../taipei-eight/':'')+'portrait/'+scene.id+'.jpg';
+  const catalog=Object.fromEntries(cities.map(city=>[city.id,{name:city.name,english:city.english.toUpperCase(),zone:city.zone,path:city.path,point:city.point,...(city.evergreen?{evergreen:true}:{}),aliases:city.aliases,scenes:city.scenes.map(source=>{const {mask,artwork,...scene}=source;return {...scene,asset:asset(city,{...scene,artwork},source)};})}]));
   const masks={ratio:8/9,...Object.fromEntries(cities.map(city=>[city.id,Object.fromEntries(city.scenes.map(s=>[s.id,s.mask]))]))};
   const list=(value,indent)=>Object.entries(value).map(([k,v])=>indent+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n');
   return {
@@ -99,7 +101,7 @@ export async function render(){
   });
   const older='<meta name="robots" content="noindex"><link rel="canonical" href="'+HOME+'">';
   // Newer cities borrow Shanghai's page.
-  const single=await text('dist/shanghai-eight/index.html'),pages=Object.fromEntries(cities.filter(c=>!hasOwnPage(c)).flatMap(c=>[
+  const single=await text('dist/shanghai-eight/index.html'),pages=Object.fromEntries(cities.filter(c=>!hasOwnPage(c)&&fullDay(c)).flatMap(c=>[
     [c.path+'/index.html',single.replaceAll('上海',c.name).replaceAll('SHANGHAI',c.english.toUpperCase())],
     [c.path+'/scene-model.js',NOTE+"globalThis.CityDay=makeCityDay('"+c.id+"');\n"]
   ]));

@@ -10,7 +10,7 @@ globalThis.CityCatalog={
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"把暮光留給塞納河","place":"巴黎聖母院 · 河岸長椅","caption":"天色慢慢變成玫瑰色，河水接住最後的光。","cat":"銀灰虎斑貓在長椅上看水","light":"sunset","weather":"cloud","focus":0.64,"kind":"river","asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"散場以後，還有一杯茶","place":"巴黎歌劇院 · 夜間露臺","caption":"城市亮起燈，今晚再多坐一會兒。","cat":"橘白貓蜷在藤椅上","light":"night","weather":"rain","focus":0.66,"kind":"awning","asset":"portrait/evening.jpg"}
  ]},
- "taipei":{"name":"臺北","english":"TAIPEI","zone":"Asia/Taipei","path":"taipei-sixteen","point":[25.033,121.5654],"aliases":{"has":["taipei"],"is":["tpe"]},"scenes":[
+ "taipei":{"name":"臺北","english":"TAIPEI","zone":"Asia/Taipei","path":"taipei-sixteen","point":[25.033,121.5654],"evergreen":true,"aliases":{"has":["taipei"],"is":["tpe"]},"scenes":[
   {"id":"midnight","start":0,"end":150,"period":"深夜","title":"城市睡了，留一盞燈","place":"臺北公寓 · 窗外的 101","caption":"把書闔上，遠處的城市還亮著幾扇窗。","cat":"炭灰貓在地墊上睡著","light":"night","weather":"cloud","focus":0.7,"kind":"window","asset":"../taipei-eight/portrait/midnight.jpg"},
   {"id":"yangmingshan","start":150,"end":300,"period":"深夜","title":"山上，城市還沒醒","place":"陽明山 · 山邊茶屋","caption":"山下的燈，還替夜晚留著位置。","cat":"白貓在木地板上伸懶腰","light":"night","weather":"cloud","focus":0.7,"kind":"awning","asset":"portrait/yangmingshan.jpg"},
   {"id":"dawn","start":300,"end":360,"period":"晨曦","title":"河邊，今天慢慢開始","place":"大稻埕碼頭 · 淡水河岸","caption":"帶一杯熱茶，等河面接住第一道光。","cat":"奶油橘貓在長椅上看河","light":"dawn","weather":"sun","focus":0.65,"kind":"river","asset":"../taipei-eight/portrait/dawn.jpg"},

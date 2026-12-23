@@ -8,11 +8,13 @@ globalThis.PairedDay=(()=>{
     const plan=globalThis.DayPlan,periods=C[city]?.scenes;
     if(!zones[city]||!Number.isInteger(index)||index<0||index>=periods.length)throw new RangeError('Invalid city or scene');
     const base=Math.ceil(instant/60000)*60000;
+    // A scene from another season is not in the coming days; its own hours are used instead.
+    const coming=plan&&[0,1,2].some(d=>plan.segments(city,base+d*86400000).some(s=>s.index===index));
     let best=null,distance=Infinity,entered=false;
     // Search the next occurrence in actual UTC minutes. This also handles
     // nonexistent/repeated local times on the Paris clock-change day.
     for(let step=0;step<=2880;step++){
-      const candidate=base+step*60000,found=plan?plan.at(city,candidate):{...periods[index],index,minute:minute(city,candidate)};
+      const candidate=base+step*60000,found=coming?plan.at(city,candidate):{...periods[index],index,minute:minute(city,candidate)};
       if(found.index===index&&found.minute>=found.start&&found.minute<found.end){entered=true;const delta=Math.abs(found.minute-(found.start+found.end)/2);if(delta<distance){distance=delta;best=candidate;}if(delta===0)return candidate;}
       else if(entered)break;
     }
