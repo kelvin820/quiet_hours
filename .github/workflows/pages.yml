@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first.outputs.page_url || steps.second.outputs.page_url || steps.third.outputs.page_url }}
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -32,6 +32,23 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      # GitHub sometimes reports the upload as missing for a short while, so wait and try again.
       - name: Deploy website
-        id: deployment
+        id: first
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before the second attempt
+        if: steps.first.outcome == 'failure'
+        run: sleep 45
+      - name: Deploy website (second attempt)
+        id: second
+        if: steps.first.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before the last attempt
+        if: steps.second.outcome == 'failure'
+        run: sleep 120
+      - name: Deploy website (last attempt)
+        id: third
+        if: steps.second.outcome == 'failure'
         uses: actions/deploy-pages@v4

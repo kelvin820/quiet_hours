@@ -1,6 +1,6 @@
 /* Current model weather from Open-Meteo; city coordinates, no geolocation. */
 globalThis.WeatherNow=(()=>{
- const points={paris:[48.8566,2.3522],taipei:[25.033,121.5654],sf:[37.7749,-122.4194],london:[51.5074,-.1278],nyc:[40.7128,-74.0060],kyoto:[35.02107,135.75385],venice:[45.43713,12.33265],istanbul:[41.01384,28.94966],sydney:[-33.86785,151.20732],shanghai:[31.22222,121.45806]},TTL=900000,MAX_AGE=21600000,inflight=new Map();
+ const TTL=900000,MAX_AGE=21600000,inflight=new Map();
  const rainy=new Set([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]),snowy=new Set([71,73,75,77,85,86]);
  // A small local SVG family: rounded silhouettes, warm light and soft blue rain.
  const sun='<circle cx="24" cy="24" r="8" fill="#f7cc76"/><path d="M24 9v-4m0 38v-4M9 24H5m38 0h-4M13.4 13.4l-2.8-2.8m26.8 26.8-2.8-2.8m0-21.2 2.8-2.8M10.6 37.4l2.8-2.8" stroke="#f7cc76"/>';
@@ -37,7 +37,7 @@ globalThis.WeatherNow=(()=>{
   const reading={temperature:c.temperature_2m,code:c.weather_code,cloudCover:c.cloud_cover,isDay:c.is_day===1,observedAt:c.time*1000};
   describe(reading.code,reading.isDay);if(!valid(reading,now))throw new TypeError('Weather response outside valid range');return reading;
  }
- function url(city){if(!points[city])throw new RangeError('Unknown weather city');const [lat,lon]=points[city];return 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,cloud_cover,is_day&temperature_unit=celsius&timeformat=unixtime&forecast_days=1';}
+ function url(city){const point=globalThis.CityCatalog?.[city]?.point;if(!point)throw new RangeError('Unknown weather city');const [lat,lon]=point;return 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,cloud_cover,is_day&temperature_unit=celsius&timeformat=unixtime&forecast_days=1';}
  async function load(city,{fetcher=globalThis.fetch,storage=globalThis.localStorage,now=()=>Date.now()}={}){
   const endpoint=url(city),key='quiet-hours.weather.v1.'+city;let cached=null;
   try{const value=JSON.parse(storage?.getItem(key));if(valid(value?.reading,now())&&Number.isFinite(value.fetchedAt)&&value.fetchedAt<=now()+300000){describe(value.reading.code,value.reading.isDay);cached=value;}}catch{}

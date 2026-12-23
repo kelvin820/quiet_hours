@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+await import('../dist/two-cities/city-catalog.js');
 await import('../dist/two-cities/weather-now.js');
 const W=WeatherNow,base=Date.parse('2026-12-14T00:00:00Z');
 const body=(code=3)=>({current:{time:base/1000,temperature_2m:18.5,weather_code:code,cloud_cover:100,is_day:1}});

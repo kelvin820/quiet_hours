@@ -6,7 +6,7 @@ globalThis.Postcard=(()=>{
  const dateIn=(city,at)=>new Intl.DateTimeFormat('zh-TW',{timeZone:C[city].zone,month:'long',day:'numeric',weekday:'short'}).format(new Date(at));
  const weatherText=w=>w?w.t+'° '+WeatherNow.describe(w.code,w.day).label:'';
  const describe=card=>dayText(card.day)+'。'+['left','right'].map(k=>{const s=card[k],scene=Album.sceneOf(s.city,s.scene);return [C[s.city].name+' '+timeIn(s.city,card.at),weatherText(s.weather),scene.place,scene.cat].filter(Boolean).join('，');}).join('；')+(card.note?'。'+card.note:'');
- const imageUrl=(base,city,id)=>base+C[city].path+'/'+(Album.sceneOf(city,id).asset||'portrait/'+id+'.jpg');
+ const imageUrl=(base,city,id)=>globalThis.SceneArt?base+SceneArt.url(city,id,1182):base+C[city].path+'/'+(Album.sceneOf(city,id).asset||'portrait/'+id+'.jpg');
  const load=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Image unavailable'));image.src=src;});
  // The same outdoor areas used by the live windows, so rain never falls indoors.
  let art;const areas=base=>art??=new Promise(resolve=>{if(globalThis.PortraitArt)return resolve(PortraitArt);const s=document.createElement('script');s.src=base+'paris-eight/portrait-art.js';s.onload=()=>resolve(globalThis.PortraitArt||null);s.onerror=()=>{art=null;resolve(null);};document.head.append(s);});
@@ -46,7 +46,7 @@ globalThis.Postcard=(()=>{
  // Safari may clear a site that has not been opened for a while; an installed copy keeps its own album.
  const needsCopy=()=>/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent||'')&&!(navigator.standalone||globalThis.matchMedia?.('(display-mode: standalone)').matches);
  function attach({base,today,snapshot,isLive,wake,onOpen}){
-  const $=id=>document.getElementById(id),album=Album.open(),keys=Object.entries(C).flatMap(([city,c])=>c.scenes.map(s=>city+'/'+s.id));let shown=null,token=0,noticeTimer,writeTimer,pending=null;
+  const $=id=>document.getElementById(id),album=Album.open(),keys=Object.entries(C).flatMap(([city,c])=>c.scenes.map(s=>city+'/'+s.id));const rows=Math.ceil(keys.length/11);let shown=null,token=0,noticeTimer,writeTimer,pending=null;
   const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
   const watch=Album.watcher(album,{today,snapshot,onCard(){if($('postcards').hidden){$('cards-button').classList.add('fresh');$('cards-button').setAttribute('aria-label','明信片與遇見的貓，今天的明信片到了');$('card-notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$('card-notice').hidden=true;},12000);}else show(today());},onCat(){if(!$('postcards').hidden)cats();}});
   function flush(){clearTimeout(writeTimer);if(!pending)return;const {day,value}=pending;pending=null;album.write(day,value);if(shown===day)render();}
@@ -56,7 +56,7 @@ globalThis.Postcard=(()=>{
    if(missing)text('card-empty',cards.length?'今天的明信片還沒到。看著此刻滿一分鐘，它就會收進來。':'看著此刻滿一分鐘，今天的明信片就會收進這裡。每天最多一張，沒來的日子不會留空格。');
    if(!card){shown=null;return;}shown=card.day;const at=cards.indexOf(card);text('card-date',dayText(card.day));$('card-prev').disabled=at===0;$('card-next').disabled=at===cards.length-1;$('card-text').value=card.note||'';$('card-renew').hidden=card.day!==today();render();}
   function cats(){const met=Object.entries(album.cats).sort((a,b)=>b[1]-a[1]);text('cat-count',met.length?'遇見 '+met.length+' 隻，一共 '+keys.length+' 隻':'');text('cat-hint',met.length?'在真實的時刻看到牠，才算遇見。預覽時不計。':'每一景都有一隻貓。在真實的時刻看到牠，就會記在這裡。');
-   $('cats').replaceChildren(...met.map(([key,day])=>{const [city,id]=key.split('/'),scene=Album.sceneOf(city,id),n=keys.indexOf(key),item=document.createElement('li'),face=document.createElement('span'),words=document.createElement('span'),place=document.createElement('small');face.className='cat-face';face.style.backgroundImage='url("'+base+'assets/cats.jpg")';face.style.backgroundPosition=(n%11)*10+'% '+Math.floor(n/11)*100/7+'%';words.textContent=scene.cat;place.textContent=C[city].name+' · '+scene.period+' · '+new Intl.DateTimeFormat('zh-TW',{timeZone:'UTC',month:'numeric',day:'numeric'}).format(new Date(day*DAY));words.append(place);item.append(face,words);return item;}));}
+   $('cats').replaceChildren(...met.map(([key,day])=>{const [city,id]=key.split('/'),scene=Album.sceneOf(city,id),n=keys.indexOf(key),item=document.createElement('li'),face=document.createElement('span'),words=document.createElement('span'),place=document.createElement('small');face.className='cat-face';face.style.backgroundImage='url("'+base+(globalThis.SceneArt?.cats||'assets/cats.jpg')+'")';face.style.backgroundPosition=(n%11)*10+'% '+Math.floor(n/11)*100/(rows-1)+'%';face.style.backgroundSize='1100% '+rows*100+'%';words.textContent=scene.cat;place.textContent=C[city].name+' · '+scene.period+' · '+new Intl.DateTimeFormat('zh-TW',{timeZone:'UTC',month:'numeric',day:'numeric'}).format(new Date(day*DAY));words.append(place);item.append(face,words);return item;}));}
   function setOpen(open){if(open===!$('postcards').hidden)return;if(open){onOpen();album.reload();$('postcards').hidden=false;$('card-notice').hidden=true;$('cards-button').classList.remove('fresh');$('cards-button').setAttribute('aria-label','明信片與遇見的貓');text('card-status','');show(today());cats();$('copy-tip').hidden=!(album.cards.length>=3&&needsCopy());$('close-cards').focus();}
    else{flush();$('postcards').hidden=true;$('cards-button').focus();}$('cards-button').setAttribute('aria-expanded',String(open));wake();}
   const step=n=>{const cards=album.cards,next=cards[cards.findIndex(c=>c.day===shown)+n];if(next)show(next.day);wake();};
@@ -73,5 +73,5 @@ globalThis.Postcard=(()=>{
   globalThis.window?.addEventListener('storage',event=>{if(event.key===Album.KEY)album.reload();});
   return {tick:watch.tick,close:()=>setOpen(false),isOpen:()=>!$('postcards').hidden,flush};
  }
- return Object.freeze({draw,describe,attach,dayText,timeIn});
+ return Object.freeze({haze,draw,describe,attach,dayText,timeIn});
 })();

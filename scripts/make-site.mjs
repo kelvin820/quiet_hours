@@ -1,0 +1,105 @@
+// Everything about a city lives in cities/<id>.json. This writes the rest:
+// city data for the current site, WebP artwork, and the one-page player.
+//   npm run site
+import {createHash} from 'node:crypto';
+import {mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+
+export const root=fileURLToPath(new URL('../',import.meta.url));
+export const WIDTHS=[960,1182];
+const WEBP={quality:81,effort:5},TILE=144,COLUMNS=11;
+// Change this when the encoding above changes, so every file gets a new name.
+const ENCODING='webp-81';
+const hash=(...parts)=>{const h=createHash('sha256');for(const part of parts)h.update(part);return h.digest('hex').slice(0,10);};
+const text=async file=>(await readFile(path.join(root,file),'utf8')).replaceAll('\r\n','\n');
+const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+
+export async function loadCities(){
+  const files=(await readdir(path.join(root,'cities'))).filter(f=>f.endsWith('.json'));
+  const cities=await Promise.all(files.map(async file=>({id:file.slice(0,-5),...JSON.parse(await text('cities/'+file))})));
+  cities.sort((a,b)=>a.order-b.order);
+  for(const key of ['order','daily'])if(new Set(cities.map(c=>c[key])).size!==cities.length)throw Error('Two cities share the same "'+key+'"');
+  return cities;
+}
+const original=(city,scene)=>(scene.artwork||city.artwork)+'/'+scene.id+'.png';
+const artFile=(city,scene,width,mark)=>`art/${city.id}/${scene.id}-${width}.${mark}.webp`;
+
+function dataFiles(cities){
+  const note='/* Generated from cities/*.json by scripts/make-site.mjs. Do not edit. */\n';
+  // The current site keeps eight of Taipei's paintings in an older folder.
+  const asset=(city,scene)=>(city.id==='taipei'&&!scene.artwork?'../taipei-eight/':'')+'portrait/'+scene.id+'.jpg';
+  const catalog=Object.fromEntries(cities.map(city=>[city.id,{name:city.name,english:city.english.toUpperCase(),zone:city.zone,path:city.path,point:city.point,daily:city.daily,aliases:city.aliases,scenes:city.scenes.map(({mask,artwork,...scene})=>({...scene,asset:asset(city,{...scene,artwork})}))}]));
+  const masks={ratio:8/9,...Object.fromEntries(cities.map(city=>[city.id,Object.fromEntries(city.scenes.map(s=>[s.id,s.mask]))]))};
+  const list=(value,indent)=>Object.entries(value).map(([k,v])=>indent+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n');
+  return {
+    'two-cities/city-catalog.js':note+'globalThis.CityCatalog={\n'+Object.entries(catalog).map(([id,{scenes,...rest}])=>' '+JSON.stringify(id)+':{'+JSON.stringify(rest).slice(1,-1)+',"scenes":[\n'+scenes.map(s=>'  '+JSON.stringify(s)).join(',\n')+'\n ]}').join(',\n')+'\n};\n',
+    'paris-eight/portrait-art.js':note+'globalThis.PortraitArt={\n'+Object.entries(masks).map(([id,value])=>typeof value==='number'?' "'+id+'":'+value:' '+JSON.stringify(id)+':{\n'+list(value,'  ')+'\n }').join(',\n')+'\n};\n'
+  };
+}
+
+// File names carry the fingerprint of the original, so browsers may keep them for good.
+async function artwork(cities){
+  const jobs=cities.flatMap(city=>city.scenes.map(scene=>({city,scene,source:original(city,scene)})));
+  await Promise.all(jobs.map(async job=>{job.mark=hash(ENCODING,await readFile(path.join(root,job.source)));}));
+  const sheet='art/cats.'+hash(ENCODING,...jobs.map(j=>j.mark+j.scene.mask.cat))+'.webp';
+  return {jobs,sheet};
+}
+async function encode({jobs,sheet},write){
+  const {default:sharp}=await import('sharp');let made=0;
+  const save=async(file,make)=>{if(existsSync(path.join(root,'dist',file)))return;made++;await write(file,await make());};
+  for(let i=0;i<jobs.length;i+=4)await Promise.all(jobs.slice(i,i+4).map(async({city,scene,source,mark})=>{
+    const file=path.join(root,source),{width,height}=await sharp(file).metadata();
+    if(Math.abs(width/height-8/9)>.002)throw Error('Artwork must be 8:9: '+source);
+    for(const size of WIDTHS)await save(artFile(city,scene,size,mark),()=>sharp(file).resize({width:size,height:Math.round(size*9/8),fit:'fill',withoutEnlargement:true}).webp(WEBP).toBuffer());
+  }));
+  await save(sheet,async()=>{
+    const faces=await Promise.all(jobs.map(async({scene,source},i)=>{
+      const file=path.join(root,source),{width:w,height:h}=await sharp(file).metadata(),[x0,y0,x1,y1]=scene.mask.cat;
+      const side=Math.round(Math.min(w,1.12*Math.max((x1-x0)*w,(y1-y0)*h))),near=(middle,size)=>Math.round(Math.max(0,Math.min(size-side,middle*size-side/2)));
+      return {input:await sharp(file).extract({left:near((x0+x1)/2,w),top:near((y0+y1)/2,h),width:side,height:side}).resize(TILE,TILE).toBuffer(),left:i%COLUMNS*TILE,top:Math.floor(i/COLUMNS)*TILE};
+    }));
+    return sharp({create:{width:COLUMNS*TILE,height:Math.ceil(jobs.length/COLUMNS)*TILE,channels:3,background:'#33483b'}}).composite(faces).webp(WEBP).toBuffer();
+  });
+  return made;
+}
+
+const PLAYER=['two-cities/day-plan.js','two-cities/paired-model.js','two-cities/ambience.js','two-cities/visit.js','two-cities/weather-now.js','two-cities/window-label.js','two-cities/album.js','two-cities/postcard.js','two-cities/screen-care.js'].map(f=>'dist/'+f).concat('src/scene.js','src/player.js');
+const STYLE=['dist/two-cities/paired.css','dist/two-cities/screen-care.css','src/scene.css'];
+
+// Text files of the site, as {path in dist: content}. Nothing is written here.
+export async function render(){
+  const cities=await loadCities(),art=await artwork(cities),data=dataFiles(cities);
+  const marks=Object.groupBy(art.jobs,j=>j.city.id),names=cities.map(c=>c.name),total=art.jobs.length;
+  const artData='globalThis.SceneArt={widths:'+JSON.stringify(WIDTHS)+',cats:'+JSON.stringify(art.sheet)+',marks:'+JSON.stringify(Object.fromEntries(Object.entries(marks).map(([id,jobs])=>[id,Object.fromEntries(jobs.map(j=>[j.scene.id,j.mark]))])))+',url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp"};\n';
+  const js=[data['two-cities/city-catalog.js'],data['paris-eight/portrait-art.js'],artData,...await Promise.all(PLAYER.map(text))].join('\n');
+  const css=(await Promise.all(STYLE.map(text))).join('\n');
+  const script='app.'+hash(js)+'.js',style='app.'+hash(css)+'.css';
+  const fill=(page,values)=>page.replace(/\{\{(\w+)\}\}/g,(_,key)=>{if(!(key in values))throw Error('Unknown placeholder '+key);return values[key];});
+  const page=fill(await text('src/page.html'),{
+    base:'../',script,style,names:names.slice(0,-1).join('、')+'與'+names.at(-1),
+    options:cities.map(c=>`<option value="${c.id}">${c.name} ${c.english}</option>`).join(''),
+    links:cities.map(c=>`<a href="?city=${c.id}">單看${c.name}</a>`).join('')
+  });
+  const gallery=fill(await text('src/gallery.html'),{
+    total:String(total),style:'../'+style,
+    sections:cities.map(c=>`<section id="${c.id}"><h2>${c.english.toUpperCase()} · ${c.name}</h2><div class="gallery">`+marks[c.id].map(({scene,mark},i)=>`<figure><img src="../../${artFile(c,scene,WIDTHS[0],mark)}" alt="${escape(scene.place+'，'+scene.cat)}" width="960" height="1080" loading="lazy"><figcaption><small>${String(i+1).padStart(2,'0')} / ${String(c.scenes.length).padStart(2,'0')}</small>${escape(scene.place)}</figcaption></figure>`).join('')+'</div></section>').join('\n')
+  });
+  return {cities,art,files:{...data,['next/'+script]:js,['next/'+style]:css,'next/index.html':page,'next/gallery/index.html':gallery}};
+}
+
+async function make(){
+  const {art,files}=await render();
+  const write=async(file,content)=>{const target=path.join(root,'dist',file);await mkdir(path.dirname(target),{recursive:true});await writeFile(target,content);};
+  const made=await encode(art,write);
+  for(const [file,content] of Object.entries(files))await write(file,content);
+  // Only the two generated folders are tidied; nothing else in dist is touched.
+  const keep=new Set([...Object.keys(files),art.sheet,...art.jobs.flatMap(j=>WIDTHS.map(w=>artFile(j.city,j.scene,w,j.mark)))]);let removed=0;
+  for(const folder of ['art','next'])for(const entry of await readdir(path.join(root,'dist',folder),{recursive:true,withFileTypes:true})){
+    if(!entry.isFile())continue;const full=path.join(entry.parentPath,entry.name);
+    if(!keep.has(path.relative(path.join(root,'dist'),full).replaceAll('\\','/'))){await rm(full);removed++;}
+  }
+  console.log(`${art.jobs.length} scenes · ${made} images encoded · ${Object.keys(files).length} text files · ${removed} old files removed`);
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await make();

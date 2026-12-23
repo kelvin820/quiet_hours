@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {locations,searchLocations,resolveLocation} from '../dist/locations.js';
-import {featuredCityIds} from '../dist/featured-city-ids.js';
+import {locations,searchLocations,resolveLocation} from '../src/world/locations.js';
+import {featuredCityIds} from '../src/world/featured-city-ids.js';
 
 test('catalog has broad worldwide coverage and exactly sixteen featured cities',()=>{assert(Object.keys(locations).length>=100);assert.deepEqual(Object.values(locations).filter(c=>c.featured).map(c=>c.id).sort(),[...featuredCityIds].sort());for(const [id,c]of Object.entries(locations)){assert.equal(c.id,id);assert(Number.isFinite(c.lat)&&Math.abs(c.lat)<=90,id);assert(Number.isFinite(c.lon)&&Math.abs(c.lon)<=180,id);assert.doesNotThrow(()=>new Intl.DateTimeFormat('en',{timeZone:c.zone}).format(new Date()),id);}});
 test('priority city and airport aliases resolve exactly to the intended city',()=>{for(const [code,id]of Object.entries({TPE:'taipei',TSA:'taipei',SFO:'sanfrancisco',LAS:'lasvegas',MUC:'munich',PAR:'paris',CDG:'paris',ORY:'paris',LON:'london',LHR:'london',LGW:'london',LCY:'london',BCN:'barcelona',NYC:'newyork',JFK:'newyork',LGA:'newyork',EWR:'newyork'})){assert.equal(resolveLocation(code)?.id,id,code);assert.equal(searchLocations(code)[0]?.id,id,code);}});
