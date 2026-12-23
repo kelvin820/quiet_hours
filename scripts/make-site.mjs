@@ -75,7 +75,7 @@ const PLAYER=['two-cities/day-plan.js','two-cities/paired-model.js','two-cities/
 const STYLE=['dist/two-cities/paired.css','dist/two-cities/screen-care.css','src/scene.css'];
 
 // Who made the music, for the panel on every page.
-const LICENSES={'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/'};
+const LICENSES={'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/','樂器取樣 CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/'};
 const songs=page=>page.replace(/(<details class="credits">.*?<ul>).*?(<\/ul>)/s,(_,a,b)=>a+Object.values(globalThis.Ambience.tracks).filter(t=>t.source).map(t=>`<li><a href="${t.source}" target="_blank" rel="noopener">${t.name}</a> · ${t.by} · <a href="${LICENSES[t.license]}" target="_blank" rel="noopener">${t.license}</a></li>`).join('')+'<li>播放時調整了音量並加上淡入淡出。</li>'+b);
 
 // Text files of the site, as {path in dist: content}. Nothing is written here.
