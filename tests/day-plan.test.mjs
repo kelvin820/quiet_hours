@@ -31,11 +31,20 @@ test('the same hour in Taipei alternates between two scenes on neighbouring days
 test('next-scene previews land inside the requested scene for every city and scene',()=>{
  const start=Date.parse('2026-12-22T13:36:00Z');for(const city of Object.keys(C))C[city].scenes.forEach((_,i)=>{const t=M.nextInstant(city,start,i);assert.ok(t>=start);assert.equal(D.at(city,t).index,i,city+'/'+i);});
 });
-test('the daily window visits all nine other cities before repeating and never shows the host',()=>{
- assert.deepEqual([...D.ROTATION].sort(),Object.keys(C).sort());
- for(const host of Object.keys(C)){const seen=Array.from({length:9},(_,i)=>D.guest(host,DEC22+i));assert.equal(new Set(seen).size,9);assert.equal(seen.includes(host),false);assert.equal(D.guest(host,DEC22+9),seen[0]);}
+test('random visits show every other city before any comes back, and never the host',()=>{
+ for(const host of Object.keys(C)){const others=Object.keys(C).length-1;let seen=[],shown=[];for(let i=0;i<others*2;i++){const next=D.draw(host,seen);seen=next.seen;shown.push(next.city);assert.notEqual(shown[i],shown[i-1]);}
+  assert.equal(shown.includes(host),false);assert.equal(new Set(shown.slice(0,others)).size,others);}
+ // A city added later is new to everyone, so it turns up next.
+ const all=Object.keys(C).filter(c=>!['taipei','rio'].includes(c));assert.equal(D.draw('taipei',all).city,'rio');assert.notEqual(D.draw('taipei',['mars',7]).city,'taipei');
 });
-test('a daily visitor at a fixed hour meets at least ten different scenes in thirty days',()=>{
- for(const hour of [7.5,9,12.5,18.5,21.5,23]){const seen=new Set();for(let d=0;d<30;d++){const t=Date.UTC(2027,0,4+d)+(hour-8)*3600000;for(const city of ['taipei',D.guest('taipei',Date.UTC(2027,0,4+d)/DAY)])seen.add(city+D.at(city,t).index);}assert.ok(seen.size>=10,hour+': '+seen.size);}
+test('a period may hold any number of scenes, listed in any order',async()=>{
+ const vm=await import('node:vm'),{readFile}=await import('node:fs/promises');
+ const times=[[0,300],[300,420],[420,540],[540,720],[720,840],[840,1020],[1020,1140],[1140,1440],[450,480],[480,540],[0,150]],context=vm.createContext({Intl,Date,CityCatalog:{taipei:{zone:'Asia/Taipei',point:[25.04,121.56],scenes:times.map(([start,end],i)=>({id:'s'+i,start,end}))}}});
+ vm.runInContext(await readFile(new URL('../dist/two-cities/day-plan.js',import.meta.url),'utf8'),context);const plan=context.DayPlan,breakfast=new Set();
+ for(let d=0;d<3;d++){const day=plan.segments('taipei',Date.parse('2026-12-22T00:00:00Z')+d*DAY);assert.equal(day[0].start,0);assert.equal(day.at(-1).end,1440);day.slice(1).forEach((s,i)=>assert.equal(s.start,day[i].end));assert.equal(new Set(day.map(s=>s.index)).size,11);breakfast.add(day[3].index);}
+ assert.deepEqual([...breakfast].sort(),[2,8,9]);assert.deepEqual([...plan.byPeriod('taipei')],[0,10,1,2,8,9,3,4,5,6,7]);
+});
+test('a visitor at a fixed hour meets at least ten different scenes in thirty visits',()=>{
+ for(const hour of [7.5,9,12.5,18.5,21.5,23]){const seen=new Set();let past=[];for(let d=0;d<30;d++){const t=Date.UTC(2027,0,4+d)+(hour-8)*3600000;const next=D.draw('taipei',past);past=next.seen;for(const city of ['taipei',next.city])seen.add(city+D.at(city,t).index);}assert.ok(seen.size>=10,hour+': '+seen.size);}
 });
 test('home is the visitor city when its time zone is painted, otherwise Taipei',()=>{assert.equal(D.home('Europe/London'),'london');assert.equal(D.home('Asia/Taipei'),'taipei');assert.equal(D.home('America/Chicago'),'taipei');});

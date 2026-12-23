@@ -63,7 +63,8 @@ test('changing the other side keeps the daily window and never duplicates a city
  for(const host of ['paris','shanghai','kyoto','nyc']){const app=boot();app.choose('right-city',host);assert.equal(app.saved(PREF).host,host);assert.equal(city(app,'right'),host);assert.notEqual(city(app,'left'),host);}
 });
 test('a daily window survives swapping sides and reloading',()=>{
- const app=boot(),guest=city(app,'left');app.click('swap');assert.equal(app.get('right-city').value,'daily');const again=boot({stored:{[PREF]:app.saved(PREF)}});assert.equal(city(again,'right'),guest);assert.equal(city(again,'left'),'taipei');
+ const app=boot();app.click('swap');assert.equal(app.get('right-city').value,'daily');const again=boot({stored:{[PREF]:app.saved(PREF)}});assert.equal(city(again,'left'),'taipei');assert.notEqual(city(again,'right'),'taipei');
+ const next=boot({stored:{'quiet-hours.seen-cities.v1':[city(app,'left')]}});assert.notEqual(city(next,'left'),city(app,'left'));
 });
 test('earlier visitors keep their pair, are asked, and an old bookmark stops freezing the window',()=>{
  const search='?left=sydney&right=taipei',stored={[V2]:{left:'sydney',right:'taipei'}},app=boot({search,stored});

@@ -6,19 +6,19 @@
  const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;},attr=(id,key,value)=>{value=String(value);if($(id).getAttribute(key)!==value)$(id).setAttribute(key,value);};
  document.body.classList.toggle('single',Boolean(only));if(only)$('right').remove();
 
- // Which two cities. daily: one window changes city every day. pinned: the visitor chose both.
+ // Which two cities. daily: one window shows a random city, another one on every visit and every midnight. pinned: the visitor chose both.
  // link: the address names a pair, shown for this visit without changing a choice.
  const PREF='quiet-hours.pair.v3',saved=read(PREF),pairOf=value=>{const left=cityOf(value?.left),right=cityOf(value?.right);return left&&right&&left!==right?{left,right}:null;};
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right),oldPair=pairOf(read('quiet-hours.pair.v2')),asked={left:cityOf(params.get('left')),right:cityOf(params.get('right'))};
  let kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
  if(saved?.mode==='daily'){host=cityOf(saved.host)||host;dailySlot=saved.side==='right'?'right':'left';bookmark=pairOf(saved.bookmark);}
- const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host,today),[other(dailySlot)]:host});
+ const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host),[other(dailySlot)]:host});
  if(only){kind='single';slots={left:only};}
  // Earlier versions wrote the pair into every address, so an old bookmark of a
  // visitor who has since chosen the daily window must not freeze it again.
  else if((asked.left||asked.right)&&!samePair(asked,bookmark)){
-  const start=savedPair||dailyPair();slots={left:asked.left||start.left,right:asked.right||start.right};
-  if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)],today);}
+  const start=savedPair||(asked.left&&asked.right?asked:dailyPair());slots={left:asked.left||start.left,right:asked.right||start.right};
+  if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)]);}
   kind=samePair(slots,savedPair)?'pinned':'link';
  }else if(savedPair){kind='pinned';slots=savedPair;}else slots=dailyPair();
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
@@ -35,10 +35,10 @@
  function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));}
  function loadSlot(slot){windows[slot].load(slots[slot],{daily:kind==='daily'&&slot===dailySlot});}
  function setSlot(slot,city){if(slots[slot]===city)return;slots[slot]=city;loadSlot(slot);}
- function startDaily(slot,nextHost){kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
-  // Load even the same city again, because a daily window forgets its hold.
-  slots[slot]=DayPlan.guest(host,today);loadSlot(slot);savePair();}
- function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily')setSlot(dailySlot,DayPlan.guest(host,today));}
+ function startDaily(slot,nextHost){const stay=kind==='daily'&&slots[slot]!==nextHost;kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
+  // Choosing a new city for the other window leaves the random one as it is.
+  if(!stay){slots[slot]=DayPlan.guest(host);loadSlot(slot);}savePair();}
+ function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily')setSlot(dailySlot,DayPlan.guest(host));}
  function jump(slot,index){instant=M.nextInstant(slots[slot],instant,index);mode='preview';sync(slot,index);ui();wake();}
  const next=slot=>jump(slot,windows[slot].nextIndex());
  function goLive(release){instant=Date.now();mode='live';sync(null,null,release);ui();}
@@ -66,7 +66,7 @@
    else if(!picked)return;
    else if(kind==='daily'&&physical!==dailySlot)startDaily(dailySlot,picked);
    else{const before=slots[physical],changed=kind==='daily';kind='pinned';slots[physical]=picked;if(slots[other(physical)]===picked)setSlot(other(physical),before);if(changed||before!==picked)loadSlot(physical);savePair();}
-   closeOffer();music.follow();sync();ui();wake();});
+   closeOffer();sync();ui();wake();});
   $(side+'-next').addEventListener('click',()=>next(slot()));
   $(side+'-hold').addEventListener('click',()=>{windows[slot()].hold();ui();wake();});
   $(side+'-scenes').addEventListener('click',()=>{setAbout(false);closePanels();windows[slot()].openPanel(true);wake();});
@@ -90,13 +90,12 @@
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}
  function offerDaily(){if(only||saved||!oldPair)return;const times=(read('quiet-hours.daily-offer')||0)+1;write('quiet-hours.daily-offer',times);if(times>3)return;$('daily-offer').hidden=false;offerTimer=setTimeout(closeOffer,30000);}
- $('offer-daily').addEventListener('click',()=>{const pair={...slots},home=DayPlan.home(),keep=slots.left===home?'left':'right';bookmark=pair;startDaily(other(keep),slots[keep]);closeOffer();music.follow();sync();ui();wake();});
+ $('offer-daily').addEventListener('click',()=>{const pair={...slots},home=DayPlan.home(),keep=slots.left===home?'left':'right';bookmark=pair;startDaily(other(keep),slots[keep]);closeOffer();sync();ui();wake();});
  $('offer-keep').addEventListener('click',()=>{kind='pinned';savePair();closeOffer();wake();});
- const music=(()=>{let player=null;const choice=()=>Ambience.pick(Object.values(slots),today);
+ (()=>{let player=null;
   function show({playing,name,error}){attr('music','aria-pressed',playing);attr('music','aria-label',playing?'暫停音樂':'播放音樂');attr('music','title',playing?'播放中 · '+name:'播放音樂');text('music-name',error?'音樂未能播放，請再試一次':playing?'播放中 · '+name:'未播放');}
-  $('music').addEventListener('click',()=>{player??=Ambience.create({base,onState:show});if(player.isPlaying())player.pause();else{text('music-name','準備音樂…');player.setVolume($('music-volume').value/100);player.play(choice());}wake();});
-  $('music-volume').addEventListener('input',()=>{player?.setVolume($('music-volume').value/100);wake();});
-  return {follow(){if(player?.isPlaying())player.play(choice());}};})();
+  $('music').addEventListener('click',()=>{player??=Ambience.create({base,onState:show});if(player.isPlaying())player.pause();else{text('music-name','準備音樂…');player.setVolume($('music-volume').value/100);player.play();}wake();});
+  $('music-volume').addEventListener('input',()=>{player?.setVolume($('music-volume').value/100);wake();});})();
  // The browser drops a wake lock whenever the page is hidden, so ask again on return.
  const awake=(()=>{const box=$('keep-awake'),supported='wakeLock' in navigator;let lock=null;box.disabled=!supported;if(!supported)text('awake-note','這個瀏覽器不支援，請調整系統的螢幕關閉時間。');box.checked=supported&&read('quiet-hours.keep-awake')===true;
   async function update(){if(!supported||document.hidden)return;if(!box.checked){await lock?.release();lock=null;return;}if(lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen');text('awake-note','');if(!box.checked)update();}catch{text('awake-note','系統目前不允許，可能是省電模式。');}}

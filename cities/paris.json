@@ -5,7 +5,6 @@
   "point": [48.8566,2.3522],
   "path": "paris-eight",
   "order": 1,
-  "daily": 2,
   "aliases": {"has":["paris"],"is":["cdg"]},
   "artwork": "artwork/portrait-eight/paris",
   "scenes": [

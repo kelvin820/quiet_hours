@@ -5,7 +5,6 @@
   "point": [37.7749,-122.4194],
   "path": "sf-eight",
   "order": 3,
-  "daily": 3,
   "aliases": {"has":["san_francisco","los_angeles"],"is":["sf","sfo"]},
   "artwork": "artwork/city-expansion/sf",
   "scenes": [

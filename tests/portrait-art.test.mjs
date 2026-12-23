@@ -56,14 +56,14 @@ test('Shanghai has eight new native portrait originals and web files',async()=>{
  for(const id of ids){const png=await readFile(new URL('../artwork/shanghai-eight/'+id+'.png',import.meta.url));assert.ok(Math.abs(png.readUInt32BE(16)/png.readUInt32BE(20)-8/9)<.002);const jpg=await readFile(new URL('../dist/shanghai-eight/portrait/'+id+'.jpg',import.meta.url));assert.equal(jpg[0],255);assert.equal(jpg[1],216);assert.ok(jpg.length>100000);}
 });
 
-test('Shanghai framing keeps the whole cat and landmark on ultrawide and 16:10 halves',async()=>{
+test('framing keeps the whole cat and landmark on ultrawide and 16:10 halves in newer cities',async()=>{
  await import('../dist/two-cities/city-catalog.js');
  // Same arithmetic as paris.js, including the 1.02 screen-care scale and its drift of up to 0.45%.
- for(const scene of globalThis.CityCatalog.shanghai.scenes)for(const [vw,vh] of [[960,1080],[1280,1080],[960,1200],[390,422]]){
+ for(const city of ['shanghai','marrakech','lisbon','rio'])for(const scene of globalThis.CityCatalog[city].scenes)for(const [vw,vh] of [[960,1080],[1280,1080],[960,1200],[390,422]]){
   const w=Math.max(vw,vh*8/9),h=Math.max(vh,vw*9/8),fx=scene.portraitFocusX??.5,fy=scene.portraitFocusY??.5;
   const cx=vw/2+(.5-fx)*Math.max(0,w-vw),cy=vh/2+(.5-fy)*Math.max(0,h-vh);
-  for(const [name,[x0,y0,x1,y1]] of Object.entries({cat:art.shanghai[scene.id].cat,landmark:scene.landmarkBounds})){
-   const left=cx+(x0-.5)*w*1.02,right=cx+(x1-.5)*w*1.02,top=cy+(y0-.5)*h*1.02,bottom=cy+(y1-.5)*h*1.02,label=[scene.id,name,vw,vh].join(' ');
+  for(const [name,[x0,y0,x1,y1]] of Object.entries({cat:art[city][scene.id].cat,...(scene.landmarkBounds?{landmark:scene.landmarkBounds}:{})})){
+   const left=cx+(x0-.5)*w*1.02,right=cx+(x1-.5)*w*1.02,top=cy+(y0-.5)*h*1.02,bottom=cy+(y1-.5)*h*1.02,label=[city,scene.id,name,vw,vh].join(' ');
    assert.ok(left>=.0046*w&&right<=vw-.0046*w,label+' horizontal');assert.ok(top>=.0036*h&&bottom<=vh-.0036*h,label+' vertical');
   }
  }

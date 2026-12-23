@@ -5,7 +5,6 @@
   "point": [40.7128,-74.006],
   "path": "nyc-eight",
   "order": 5,
-  "daily": 8,
   "aliases": {"has":["new_york","new york"],"is":["nyc","ny","jfk","ewr","lga","newyork"]},
   "artwork": "artwork/nyc-eight",
   "scenes": [

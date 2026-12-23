@@ -18,12 +18,12 @@ test('every scene has WebP artwork in both widths, and the cats share one sheet'
 test('each city file is complete, so a new city needs no other edits',()=>{
  for(const city of cities){
   assert.doesNotThrow(()=>new Intl.DateTimeFormat('en',{timeZone:city.zone}),city.id);assert.ok(Math.abs(city.point[0])<=90&&Math.abs(city.point[1])<=180,city.id);
-  assert.equal(city.scenes.length%8,0,city.id);assert.equal(city.scenes[0].start,0);assert.equal(city.scenes.at(-1).end,1440);city.scenes.slice(1).forEach((s,i)=>assert.equal(s.start,city.scenes[i].end,city.id+'/'+s.id));
+  assert.equal(new Set(city.scenes.map(s=>s.id)).size,city.scenes.length);const periods=[0,300,420,540,720,840,1020,1140,1440];periods.slice(1).forEach((end,i)=>assert.ok(city.scenes.some(s=>s.start>=periods[i]&&s.end<=end),city.id+' has no scene from minute '+periods[i]));for(const s of city.scenes)assert.ok(periods.slice(1).some((end,i)=>s.start>=periods[i]&&s.start<s.end&&s.end<=end),city.id+'/'+s.id);
   for(const s of city.scenes){assert.ok(s.title&&s.place&&s.caption&&s.cat&&['night','dawn','morning','day','afternoon','sunset'].includes(s.light),city.id+'/'+s.id);assert.equal(s.mask.cat.length,4);assert.ok(s.mask.rain.length&&s.mask.sky.length);}
  }
 });
 test('the page offers every city and only loads files that exist',async()=>{
- const page=files['next/index.html'];for(const {id} of cities){assert.equal(page.split('<option value="'+id+'">').length,3);assert.ok(page.includes('href="?city='+id+'"'));}
+ const page=files['next/index.html'];for(const {id} of cities){  for(const p of [page,files['index.html'],files['two-cities/index.html']])assert.equal(p.split('<option value="'+id+'">').length,3);assert.ok(page.includes('href="?city='+id+'"'));}
  assert.doesNotMatch(page,/\{\{|iframe/);for(const [,link] of page.matchAll(/(?:src|href)="([^"?#:]+\.\w+)"/g))await stat(new URL(link,dist('next/')));
  // Parts the window component asks for must exist in both windows.
  const source=await readFile(new URL('../src/scene.js',import.meta.url),'utf8');for(const [,name] of source.matchAll(/(?:part|setText)\('([\w-]+)'/g))assert.equal(page.split('data-part="'+name+'"').length,3,name);
@@ -31,7 +31,7 @@ test('the page offers every city and only loads files that exist',async()=>{
 });
 test('old city and airport names still lead to the right city',async()=>{
  await import('../dist/two-cities/city-catalog.js');await import('../dist/two-cities/paired-model.js');
- for(const [name,id] of Object.entries({SHA:'shanghai',PVG:'shanghai','上海':'shanghai',Sydney:'sydney','悉尼':'sydney','伊斯坦布爾':'istanbul',SAW:'istanbul',Venezia:'venice','威尼斯':'venice',kyoto:'kyoto',TPE:'taipei','Asia/Taipei':'taipei',sfo:'sf','America/Los_Angeles':'sf','San_Francisco':'sf',JFK:'nyc','New York':'nyc',nyc:'nyc',LHR:'london',CDG:'paris','París':'paris'}))assert.equal(PairedDay.cityOf(name),id,name);
+ for(const [name,id] of Object.entries({SHA:'shanghai',PVG:'shanghai','上海':'shanghai',Sydney:'sydney',Lisboa:'lisbon','Rio de Janeiro':'rio',GIG:'rio','馬拉喀什':'marrakech',Marrakesh:'marrakech','悉尼':'sydney','伊斯坦布爾':'istanbul',SAW:'istanbul',Venezia:'venice','威尼斯':'venice',kyoto:'kyoto',TPE:'taipei','Asia/Taipei':'taipei',sfo:'sf','America/Los_Angeles':'sf','San_Francisco':'sf',JFK:'nyc','New York':'nyc',nyc:'nyc',LHR:'london',CDG:'paris','París':'paris'}))assert.equal(PairedDay.cityOf(name),id,name);
  for(const bad of ['mars','',null,undefined])assert.equal(PairedDay.cityOf(bad),null);
 });
 test('files named after their content are kept for good; the page is always checked',async()=>{

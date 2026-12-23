@@ -16,26 +16,31 @@ const hash=(...parts)=>{const h=createHash('sha256');for(const part of parts)h.u
 const text=async file=>(await readFile(path.join(root,file),'utf8')).replaceAll('\r\n','\n');
 const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 
+const NOTE='/* Generated from cities/*.json by scripts/make-site.mjs. Do not edit. */\n';
+
 export async function loadCities(){
   const files=(await readdir(path.join(root,'cities'))).filter(f=>f.endsWith('.json'));
   const cities=await Promise.all(files.map(async file=>({id:file.slice(0,-5),...JSON.parse(await text('cities/'+file))})));
   cities.sort((a,b)=>a.order-b.order);
-  for(const key of ['order','daily'])if(new Set(cities.map(c=>c[key])).size!==cities.length)throw Error('Two cities share the same "'+key+'"');
+  if(new Set(cities.map(c=>c.order)).size!==cities.length)throw Error('Two cities share the same "order"');
   return cities;
 }
 const original=(city,scene)=>(scene.artwork||city.artwork)+'/'+scene.id+'.png';
 const artFile=(city,scene,width,mark)=>`art/${city.id}/${scene.id}-${width}.${mark}.webp`;
 
-function dataFiles(cities){
-  const note='/* Generated from cities/*.json by scripts/make-site.mjs. Do not edit. */\n';
+// Cities from before WebP have a page and JPEGs of their own; newer ones get a generated page.
+const hasOwnPage=city=>existsSync(path.join(root,'dist',city.path,'portrait'));
+
+function dataFiles(cities,art){
   // The current site keeps eight of Taipei's paintings in an older folder.
-  const asset=(city,scene)=>(city.id==='taipei'&&!scene.artwork?'../taipei-eight/':'')+'portrait/'+scene.id+'.jpg';
-  const catalog=Object.fromEntries(cities.map(city=>[city.id,{name:city.name,english:city.english.toUpperCase(),zone:city.zone,path:city.path,point:city.point,daily:city.daily,aliases:city.aliases,scenes:city.scenes.map(({mask,artwork,...scene})=>({...scene,asset:asset(city,{...scene,artwork})}))}]));
+  const marks=new Map(art.jobs.map(j=>[j.scene,j.mark]));
+  const asset=(city,scene,source)=>!hasOwnPage(city)?'../'+artFile(city,scene,WIDTHS.at(-1),marks.get(source)):(city.id==='taipei'&&!scene.artwork?'../taipei-eight/':'')+'portrait/'+scene.id+'.jpg';
+  const catalog=Object.fromEntries(cities.map(city=>[city.id,{name:city.name,english:city.english.toUpperCase(),zone:city.zone,path:city.path,point:city.point,aliases:city.aliases,scenes:city.scenes.map(source=>{const {mask,artwork,...scene}=source;return {...scene,asset:asset(city,{...scene,artwork},source)};})}]));
   const masks={ratio:8/9,...Object.fromEntries(cities.map(city=>[city.id,Object.fromEntries(city.scenes.map(s=>[s.id,s.mask]))]))};
   const list=(value,indent)=>Object.entries(value).map(([k,v])=>indent+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n');
   return {
-    'two-cities/city-catalog.js':note+'globalThis.CityCatalog={\n'+Object.entries(catalog).map(([id,{scenes,...rest}])=>' '+JSON.stringify(id)+':{'+JSON.stringify(rest).slice(1,-1)+',"scenes":[\n'+scenes.map(s=>'  '+JSON.stringify(s)).join(',\n')+'\n ]}').join(',\n')+'\n};\n',
-    'paris-eight/portrait-art.js':note+'globalThis.PortraitArt={\n'+Object.entries(masks).map(([id,value])=>typeof value==='number'?' "'+id+'":'+value:' '+JSON.stringify(id)+':{\n'+list(value,'  ')+'\n }').join(',\n')+'\n};\n'
+    'two-cities/city-catalog.js':NOTE+'globalThis.CityCatalog={\n'+Object.entries(catalog).map(([id,{scenes,...rest}])=>' '+JSON.stringify(id)+':{'+JSON.stringify(rest).slice(1,-1)+',"scenes":[\n'+scenes.map(s=>'  '+JSON.stringify(s)).join(',\n')+'\n ]}').join(',\n')+'\n};\n',
+    'paris-eight/portrait-art.js':NOTE+'globalThis.PortraitArt={\n'+Object.entries(masks).map(([id,value])=>typeof value==='number'?' "'+id+'":'+value:' '+JSON.stringify(id)+':{\n'+list(value,'  ')+'\n }').join(',\n')+'\n};\n'
   };
 }
 
@@ -70,23 +75,30 @@ const STYLE=['dist/two-cities/paired.css','dist/two-cities/screen-care.css','src
 
 // Text files of the site, as {path in dist: content}. Nothing is written here.
 export async function render(){
-  const cities=await loadCities(),art=await artwork(cities),data=dataFiles(cities);
+  const cities=await loadCities(),art=await artwork(cities),data=dataFiles(cities,art);
   const marks=Object.groupBy(art.jobs,j=>j.city.id),names=cities.map(c=>c.name),total=art.jobs.length;
-  const artData='globalThis.SceneArt={widths:'+JSON.stringify(WIDTHS)+',cats:'+JSON.stringify(art.sheet)+',marks:'+JSON.stringify(Object.fromEntries(Object.entries(marks).map(([id,jobs])=>[id,Object.fromEntries(jobs.map(j=>[j.scene.id,j.mark]))])))+',url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp"};\n';
+  const artData=NOTE+'globalThis.SceneArt={widths:'+JSON.stringify(WIDTHS)+',cats:'+JSON.stringify(art.sheet)+',marks:'+JSON.stringify(Object.fromEntries(Object.entries(marks).map(([id,jobs])=>[id,Object.fromEntries(jobs.map(j=>[j.scene.id,j.mark]))])))+',url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp"};\n';
   const js=[data['two-cities/city-catalog.js'],data['paris-eight/portrait-art.js'],artData,...await Promise.all(PLAYER.map(text))].join('\n');
   const css=(await Promise.all(STYLE.map(text))).join('\n');
   const script='app.'+hash(js)+'.js',style='app.'+hash(css)+'.css';
   const fill=(page,values)=>page.replace(/\{\{(\w+)\}\}/g,(_,key)=>{if(!(key in values))throw Error('Unknown placeholder '+key);return values[key];});
+  const list=names.slice(0,-1).join('、')+'與'+names.at(-1),options=cities.map(c=>`<option value="${c.id}">${c.name} ${c.english}</option>`).join('');
   const page=fill(await text('src/page.html'),{
-    base:'../',script,style,names:names.slice(0,-1).join('、')+'與'+names.at(-1),
-    options:cities.map(c=>`<option value="${c.id}">${c.name} ${c.english}</option>`).join(''),
+    base:'../',script,style,names:list,options,
     links:cities.map(c=>`<a href="?city=${c.id}">單看${c.name}</a>`).join('')
   });
-  const gallery=fill(await text('src/gallery.html'),{
-    total:String(total),style:'../'+style,
-    sections:cities.map(c=>`<section id="${c.id}"><h2>${c.english.toUpperCase()} · ${c.name}</h2><div class="gallery">`+marks[c.id].map(({scene,mark},i)=>`<figure><img src="../../${artFile(c,scene,WIDTHS[0],mark)}" alt="${escape(scene.place+'，'+scene.cat)}" width="960" height="1080" loading="lazy"><figcaption><small>${String(i+1).padStart(2,'0')} / ${String(c.scenes.length).padStart(2,'0')}</small>${escape(scene.place)}</figcaption></figure>`).join('')+'</div></section>').join('\n')
+  const galleryPage=await text('src/gallery.html'),gallery=(up,sheet,robots)=>fill(galleryPage,{
+    total:String(total),up,robots,style:sheet,
+    sections:cities.map(c=>`<section id="${c.id}"><h2>${c.english.toUpperCase()} · ${c.name}</h2><div class="gallery">`+marks[c.id].toSorted((a,b)=>a.scene.start-b.scene.start).map(({scene,mark},i)=>`<figure><img src="${up}${artFile(c,scene,WIDTHS[0],mark)}" alt="${escape(scene.place+'，'+scene.cat)}" width="960" height="1080" loading="lazy"><figcaption><small>${String(i+1).padStart(2,'0')} / ${String(c.scenes.length).padStart(2,'0')}</small>${escape(scene.place)}</figcaption></figure>`).join('')+'</div></section>').join('\n')
   });
-  return {cities,art,files:{...data,['next/'+script]:js,['next/'+style]:css,'next/index.html':page,'next/gallery/index.html':gallery}};
+  // The current home page: only its list of cities is generated.
+  const home=page=>page.replace(/(<option value="daily">[^<]*<\/option>)(?:<option [^>]*>[^<]*<\/option>)*/g,(_,first)=>first+options).replace(/(<meta name="description" content=")[^"]*?(的生活片刻。)/,(_,a,b)=>a+list+b);
+  // Newer cities borrow Shanghai's page.
+  const single=await text('dist/shanghai-eight/index.html'),pages=Object.fromEntries(cities.filter(c=>!hasOwnPage(c)).flatMap(c=>[
+    [c.path+'/index.html',single.replaceAll('上海',c.name).replaceAll('SHANGHAI',c.english.toUpperCase())],
+    [c.path+'/scene-model.js',NOTE+"globalThis.CityDay=makeCityDay('"+c.id+"');\n"]
+  ]));
+  return {cities,art,files:{...data,...pages,'two-cities/scene-art.js':artData,'index.html':home(await text('dist/index.html')),'two-cities/index.html':home(await text('dist/two-cities/index.html')),'portrait-gallery/index.html':gallery('../','../next/'+style,''),['next/'+script]:js,['next/'+style]:css,'next/index.html':page,'next/gallery/index.html':gallery('../../','../'+style,'<meta name="robots" content="noindex">')}};
 }
 
 async function make(){

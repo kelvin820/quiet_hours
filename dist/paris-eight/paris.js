@@ -156,7 +156,7 @@
     const condition=weatherMode==='auto'?(weatherReading?WeatherNow.describe(weatherReading.code,weatherReading.isDay):null):{icon:weatherMode==='sun'?(scene.light==='night'?'moon':'sun'):weatherMode};
     const iconName=condition?.icon||'unavailable',iconNode=$('weather-icon');
     if(iconNode.dataset.icon!==iconName){iconNode.dataset.icon=iconName;iconNode.innerHTML=WeatherNow.icon(iconName);}
-    if(embedded){const line=dateFormat.format(new Date(sharedInstant))+(daily?' · 今天的窗':'')+(state.held?' · 固定風景':'');if(windowDate.textContent!==line)windowDate.textContent=line;}
+    if(embedded){const line=dateFormat.format(new Date(sharedInstant))+(daily?' · 隨機':'')+(state.held?' · 固定風景':'');if(windowDate.textContent!==line)windowDate.textContent=line;}
     const description=weatherMode!=='auto'?'示範 · '+{sun:scene.light==='night'?'晴夜':'晴天',cloud:'多雲',rain:'下雨'}[weatherMode]:weatherReading?(weatherReading.stale?'舊資料 · ':embedded?'':'目前 · ')+Math.round(weatherReading.temperature)+'° · '+WeatherNow.describe(weatherReading.code,weatherReading.isDay).label:weatherFailed?'天氣暫不可用':'天氣連線中…';
     setText('weather-text',description);
     setAttr($('weather-text'),'title',weatherMode!=='auto'?'手動氣象示範':weatherTitle);

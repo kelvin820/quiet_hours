@@ -1,0 +1,101 @@
+{
+  "city": "里斯本",
+  "english": "Lisbon",
+  "localName": "Lisboa",
+  "zone": "Europe/Lisbon",
+  "status": "artwork-preview",
+  "generation": "Built-in imagegen, eight individual new illustrations, text-only art direction. Existing cities preserved.",
+  "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for one half of a 16:9 dual-city clock. LISBON, PORTUGAL, contemporary ordinary neighborhood life. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective and softly observed natural colors. Make the place genuinely lived-in through practical objects, materials, wear and specific spatial layout. This is not a tourist poster or luxurious themed hotel. Every scene has its OWN floor plan, furniture, foreground heights and camera direction; no reusable European reading room, giant arched window, sofa plus rustic table, brass lamp, or decorative flowers formula. ONE small anatomically natural painted full-body cat with complete tail and credible contact shadow, same paint and light as environment, not a photoreal cutout or cartoon sticker. Follow this scene's particular cat action. Cat must fit well inside x20-80%, y48-76%, away from all outer edges, not large in the frame. Important recognizable architecture, vehicle or skyline should be modest, fully visible and safe inside x15-85%, y18-48%, with no cut-off spires. Top 10% quiet enough for a small label, bottom 18% simple complete floor/paving for UI. Single full-bleed image, no collage, border, words, numbers, readable signs, logos, clock, UI, watermark. No painted rain streaks; weather will be added separately. A charming quiet place with everyday use, not sterile, not ornamental clutter. Scene-specific direction:",
+  "sources": [
+    {
+      "title": "Visit Lisboa: Alfama",
+      "url": "https://www.visitlisboa.com/en/places/alfama"
+    },
+    {
+      "title": "Visit Portugal: Lisbon by Tram",
+      "url": "https://www.visitportugal.com/en/destinos/lisboa-regi%C3%A3o/320317"
+    },
+    {
+      "title": "Visit Lisboa: Ribeira das Naus",
+      "url": "https://www.visitlisboa.com/en/places/ribeira-das-naus"
+    },
+    {
+      "title": "Visit Lisboa: Tagus Route",
+      "url": "https://www.visitlisboa.com/en/lisbon-stories/15-tagus-route/pois"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "midnight",
+      "time": "02:00",
+      "title": "樓梯間留一盞燈",
+      "place": "Alfama 老公寓 · 夜間樓梯轉角",
+      "space": "折返樓梯、藍白磁磚半牆、窄木門、雨傘桶與帆布買菜袋；沒有桌椅窗景組合",
+      "cat": "三花貓坐在寬階面，舉起一隻前腳洗臉，尾巴貼著身旁",
+      "prompt": "02:00 inside a modest old ALFAMA apartment STAIR LANDING, viewed diagonally across a switchback staircase, clear strong changes of level instead of a living room. Warm dim practical oval wall light, simple blue-and-white azulejo half-height wall, worn pale limestone steps, tall plain green-painted timber apartment door in upper middle, narrow iron balustrade ascending to the RIGHT. A galvanized umbrella stand, folded reusable canvas grocery bag and one pair of everyday shoes tuck by a door on LEFT. A small high unframed opening shows only navy night and a tiny red-tile roof patch; not a giant exterior landmark window. ONE small CALICO cat SITTING on a broad middle stair tread around x53%, y63%, grooming its cheek with ONE raised front paw, other front paw supporting weight, full tail resting neatly alongside, natural cat posture and face. Warm amber against cool worn tile, soft shadows on steps, no rugs, sofa, brass desk lamp, round table or tourist Fado decor. Quiet lower foreground is a complete broad stone landing, no objects at bottom edge."
+    },
+    {
+      "id": "dawn",
+      "time": "06:00",
+      "title": "晾衣繩上的第一道光",
+      "place": "Alfama 山坡住家 · 清晨陽臺",
+      "space": "狹長斜向陽臺、細鐵欄杆、可折曬衣架與洗衣盆，遠處層疊紅瓦與河面",
+      "cat": "橘白貓從晾著的床單下走過，四腳有自然步幅，尾巴輕輕翹起",
+      "prompt": "06:00 on a narrow ALFAMA household BALCONY at soft pale blue and peach dawn, looking diagonally down over stepping red-tile rooftops to a slim silvery TAGUS river horizon. Upper middle a complete modest white dome inspired by Lisbon's NATIONAL PANTHEON among rooftops, distant and within safe central skyline area. Thin dark iron balcony rail angles away on RIGHT; LEFT an ordinary fold-out metal drying rack holds a plain white sheet and one faded blue shirt, a blue plastic laundry basin and simple clothespins below. The balcony is safely deep enough for walking, no cat balancing on railing. ONE orange-and-white cat WALKING naturally across the central balcony floor under the loose sheet hem around x52%, y63%, relaxed alternating stride, head and all four paws unobstructed, entire tail visible beyond sheet. Muted ochre facade, worn small terracotta floor tiles, cool river light and a first warm strip on laundry, no table, chair, teapot, plants in decorative rows or arched window. Bottom floor quiet and complete."
+    },
+    {
+      "id": "breakfast",
+      "time": "08:00",
+      "title": "電車經過，咖啡剛好",
+      "place": "老城街角 · 鄰里 Pastelaria",
+      "space": "右側玻璃糕點櫃、左側不鏽鋼咖啡機、黑白小地磚與低門檻；街上電車完整入景",
+      "cat": "黑貓端坐在門檻內，背向店內抬頭看街上的電車，尾巴彎在身旁",
+      "prompt": "08:00 in a small ordinary Lisbon neighborhood PASTELARIA, looking diagonally through its broad OPEN shopfront directly onto a narrow street. Foreground RIGHT a low angled glass pastry display case with a few distinct small golden pastel de nata custard tarts on plain trays, not giant oversized desserts; LEFT a compact practical stainless-steel espresso machine behind a shallow counter, two used white espresso cups and folded dish towel. Worn small black-and-cream floor tiles and a broad low stone entrance threshold centrally. Upper middle a COMPLETE modest recognizable vintage YELLOW Lisbon tram passing across the street, full roof and vehicle body clear, a little overhead wire, blue-white tiled house facade behind; no tram number or readable sign. ONE small BLACK cat SITTING upright just inside dry doorway around x49%, y63%, front paws together, full tail curved neatly on floor, head turned slightly UP toward tram. Cat stays away from food surfaces. Warm morning sunlight crosses tile floor, bakery glow, scuffed useful small shop rather than luxury cafe; no reading desk, sofa, brass lamp or decorative vase."
+    },
+    {
+      "id": "morning",
+      "time": "10:30",
+      "title": "坡道口，買菜回來了",
+      "place": "Bica 坡道意象 · 住家門前小階臺",
+      "space": "陡坡與旁側石階交錯，綠色窄門、買菜紙袋、小羅勒盆，低處黃色纜車與完整坡街",
+      "cat": "灰虎斑坐在石階，探頭聞買菜紙袋，尾巴伸在身後",
+      "prompt": "10:30 at the small raised front landing of an ordinary LISBON BICA hillside home, camera looks DIAGONALLY DOWN a steep narrow street. Distinct changing levels: pale limestone side steps descend from central foreground toward upper-middle street; a simple green straight timber door and a single little basil pot against blue-green tiled wall on RIGHT. A reusable plain brown paper grocery bag sits open on a broad DRY central step with just a loaf and a few leafy vegetables visible, no text. Upper-middle a modest COMPLETE yellow BICA-style historic funicular vehicle stands on sloping rails between ochre and pale pink narrow houses; depiction is an artistic neighborhood scene, no number/signage, vehicle completely visible inside skyline zone, not a tram cutting across flat street. ONE small gray tabby CROUCHING low beside the grocery bag around x49%, y62%, neck bent forward to SNIFF its rim, all paws grounded and complete long tail laid alongside stone step, face still partly visible in profile. Strong late morning angular sunlight on worn limestone, hillside rhythm, practical doorway, no table, chairs, hanging laundry, generic arch or cafe decor."
+    },
+    {
+      "id": "noon",
+      "time": "13:00",
+      "title": "午飯在小廚房慢慢等",
+      "place": "老公寓 · 一人份家常廚房",
+      "space": "狹長廚房、薄荷色層板櫃、瀝水架、淺色方桌與葡式磁磚；沒有客廳家具",
+      "cat": "奶油白貓在空木椅上睡熟，一隻前腳自然垂過椅緣，尾巴留在座面",
+      "prompt": "13:00 inside a modest lived-in LISBON apartment GALLEY KITCHEN, view lengthwise from short end, practical and compact. RIGHT a run of faded mint laminate cupboards, white enamel sink, metal dish draining rack with two plates and dish towel, a simple stove with a small saucepan. LEFT a narrow pale yellow FORMICA-topped rectangular table with just one plate, partly sliced tomato, bread and a plain water glass, no decorative coffee tableau. Muted blue-white geometric Portuguese ceramic tile backsplash, cream walls, old linoleum or tiny dull cream-gray tiles on floor. Upper-middle a SMALL RECTANGULAR partly open kitchen casement reveals a modest complete patch of old red rooftops and a leafy hill, not a giant postcard landmark; daylight comes from the side, no arch framing. ONE cream-white cat fully ASLEEP sprawled lengthwise on an EMPTY simple wooden chair central-left around x43%, y64%, one front paw hanging naturally over seat edge, entire body including hindquarters and tail resting along chair seat, relaxed small head, believable support. Everyday cooking in progress, tiny kitchen floor space quiet at bottom, no sofa, floor cushions, brass lamp or fancy plants."
+    },
+    {
+      "id": "afternoon",
+      "time": "15:30",
+      "title": "輪子停一下，午後繼續",
+      "place": "Alcântara 街區意象 · 單車修理鋪",
+      "space": "半開鐵捲門、側邊吊掛單車、零件盒、低工作凳與灰水泥地，門外港區街道",
+      "cat": "黑白貓在工作凳下趴著，兩隻前腳交疊，頭抬起望向門外",
+      "prompt": "15:30 in a tiny ordinary neighborhood BICYCLE REPAIR SHOP inspired by Lisbon ALCANTARA, view from LOW eye level across a working cement floor toward a wide half-raised metal ROLL-UP door. LEFT a repaired bicycle held sideways in a simple wall mount, one spare wheel and organized small open parts bins, a pump and cleaning rag; RIGHT a practical low metal mechanic stool and a plain tool board, no wood artisan desk, leather goods, boxes or souvenir display. Upper middle opening shows a short quiet port-neighborhood street of low pastel industrial facades, a glimpse of red steel structure suggesting distant 25 de Abril approach is optional and very small, no impossible giant bridge through window. ONE tuxedo black-and-white cat LYING BELLY-DOWN at rest beneath/just in front of the low stool around x57%, y63%, front paws clearly CROSSED, head lifted looking toward street, hindquarters and full tail visible extending sideways, enough negative space around it. Strong slanting afternoon stripe on cool gray concrete, dusty workshop blue and subdued rust tones, lived-in active repair tools but no person, no table-and-tea setup. Bottom floor quiet."
+    },
+    {
+      "id": "sunset",
+      "time": "18:00",
+      "title": "河面收下最後的金光",
+      "place": "Ribeira das Naus · 河岸寬石階",
+      "space": "開放河面與寬石階形成水平層次，折起的單車帽與帆布袋，遠處渡輪與大橋",
+      "cat": "銀灰虎斑在寬石階伸懶腰，前腿向前探、臀部抬高，尾巴彎向旁邊",
+      "prompt": "18:00 on the broad safe dry pale-STONE riverfront STEPS of LISBON RIBEIRA DAS NAUS, open airy horizontal composition, looking west over golden TAGUS water. Upper-middle a modest COMPLETE recognizable red 25 DE ABRIL suspension bridge silhouette with full two towers below quiet pink-peach sky, distant and not dominating frame, one small ferry across the river. Lower mid-frame broad limestone step surfaces form clear horizontal terraces, one plain navy canvas bag and a bicycle helmet resting to RIGHT, no tables, chair, teapot, railing, potted flowers or gazebo. ONE small SILVER-GRAY tabby performing a natural long FORWARD STRETCH on the wide central dry stone step around x43%, y62%, front paws reaching forward, chest low, hindquarters raised, complete relaxed tail curved gently to side, entire body safely away from water or frame edge. Warm sunset light rakes stone texture and cat fur, soft river reflections, distant bank muted, quiet resident's pause after cycling. Bottom 18% simple dry stone paving, not cut-off cat or water."
+    },
+    {
+      "id": "evening",
+      "time": "21:00",
+      "title": "鄰居的燈還亮著",
+      "place": "Graça 住家意象 · 夜間共用小院",
+      "space": "住家共用小院、外廊樓梯、綠色摺椅與洗衣水槽，小方桌上未收的骨牌，暖窗與夜空",
+      "cat": "薑黃長毛貓在暖石地翻著肚子放鬆，前腳鬆鬆彎起，一隻後腳伸開，尾巴完整攤在旁邊",
+      "prompt": "21:00 in a modest SHARED RESIDENTIAL COURTYARD inspired by Lisbon GRACA, view obliquely across an open-air domestic patio, not a restaurant or Moroccan riad. Faded butter-yellow and pale blue plaster house walls, simple straight external stair with GREEN metal rails on LEFT, small upper-middle patch of navy sky and complete row of a few warm lit square apartment windows, red roof edges. RIGHT foreground a plain small square zinc-topped folding game table with a few blank ivory-and-black domino pieces left midgame and two green metal folding chairs pushed back, no lettering or numbers readable. A practical stone laundry sink against back wall, little basil pots irregularly by doors, black-and-white Portuguese pavement in small worn patches, not ornamental fountain or tiled palace. ONE small ginger LONGHAIRED cat relaxing in a natural BELLY-UP sideways roll on the warm DRY courtyard paving centrally around x48%, y64%, front paws loosely curled, one hind leg tucked and the other comfortably extended, head turned sideways on the stone, exactly four anatomically correct legs and complete fluffy tail laid alongside, convincing weight and grounded contact shadow. Cat is small and safely within the central safe zone, not on a wall or chair, not upright, not a humanlike pose. One warm basic wall light, soft indigo night, lived-in peaceful communal space. Quiet lower floor, no lavish lanterns, sofa or giant arched window."
+    }
+  ]
+}

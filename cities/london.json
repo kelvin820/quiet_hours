@@ -5,7 +5,6 @@
   "point": [51.5074,-0.1278],
   "path": "london-eight",
   "order": 4,
-  "daily": 5,
   "aliases": {"has":["london"],"is":["lhr","lgw"]},
   "artwork": "artwork/london-eight",
   "scenes": [
