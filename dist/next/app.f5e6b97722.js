@@ -94,7 +94,7 @@ globalThis.CityCatalog={
   {"id":"breakfast","start":420,"end":540,"period":"早餐","title":"石板街醒了，早餐先吃慢一點","place":"岩石區 · 街角早餐店","caption":"吐司和一杯咖啡，把今天慢慢打開。","cat":"橘白貓走過門前石階，尾巴輕輕翹起","light":"morning","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.28,0.2,0.83,0.56],"asset":"portrait/breakfast.jpg"},
   {"id":"morning","start":540,"end":720,"period":"上午","title":"校園樹蔭裡，讀完這一頁","place":"雪梨大學 · 砂岩迴廊閱讀角落","caption":"書先停在膝上，讓風把樹影慢慢帶過去。","cat":"銀灰虎斑貓趴在長椅上，一隻前腳向前伸","light":"day","weather":"cloud","kind":"open","focus":0.5,"landmarkBounds":[0.27,0.16,0.89,0.45],"asset":"portrait/morning.jpg"},
   {"id":"noon","start":720,"end":840,"period":"正午","title":"圓頂對街，留一段午餐時間","place":"維多利亞女王大廈 · 街角午餐座位","caption":"一份三明治，看街上來來去去的人。","cat":"三花貓坐在空椅上，抬起前腳洗臉","light":"day","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.32,0.125,0.8,0.495],"portraitFocusY":0.43,"asset":"portrait/noon.jpg"},
-  {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"海邊的午後，咖啡還沒喝完","place":"邦代海灘 · 海風咖啡座","caption":"把書停在這一頁，聽浪聲再多一會兒。","cat":"黑貓側躺在遮蔭椅上，枕著前腳打盹","light":"afternoon","weather":"rain","kind":"river","focus":0.5,"landmarkBounds":[0.18,0.245,0.92,0.46],"asset":"portrait/afternoon.jpg"},
+  {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"海邊的午後，咖啡還沒喝完","place":"邦代海灘 · 海風咖啡座","caption":"把書停在這一頁，聽浪聲再多一會兒。","cat":"黑貓側躺在遮蔭椅上，枕著前腳打盹","light":"afternoon","weather":"rain","kind":"river","sound":"waves","focus":0.5,"landmarkBounds":[0.18,0.245,0.92,0.46],"asset":"portrait/afternoon.jpg"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"碼頭邊，等最後一道暖光","place":"曼利碼頭 · 港邊茶歇","caption":"看渡輪靠岸，今天可以慢慢走回去。","cat":"橘色長毛貓站在長椅上，望著遠處的渡輪","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.2,0.22,0.89,0.37],"asset":"portrait/sunset.jpg"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"城市的燈亮了，再坐一會兒","place":"雪梨塔 · 城市茶房窗邊","caption":"窗外還有腳步聲，茶杯先陪你安靜一下。","cat":"灰白貓坐在窗邊，回頭看向你","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.635,0.195,0.705,0.435],"asset":"portrait/evening.jpg"}
  ]},
@@ -135,7 +135,7 @@ globalThis.CityCatalog={
   {"id":"morning","start":540,"end":720,"period":"上午","title":"陶土還濕，先洗一把臉","place":"Santa Teresa 意象 · 半戶外陶藝工作間","caption":"碗慢慢晾乾，手邊的事也慢慢來。","cat":"三花貓坐在矮臺邊的乾布墊上，舉起一隻前腳洗臉，尾巴平放在旁邊","light":"day","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.52,0.21,0.7,0.3],"asset":"../art/rio/morning-1182.5c982ce072.webp"},
   {"id":"noon","start":720,"end":840,"period":"正午","title":"吊床空著，涼地板剛剛好","place":"住家意象 · 午後通風的小客廳","caption":"風扇轉著，什麼都不用趕。","cat":"奶油色短毛貓側躺在涼水泥地，前腳鬆鬆伸開，後腿放鬆，尾巴完整留在旁邊","light":"day","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.128,0.215,0.25,0.31],"asset":"../art/rio/noon-1182.b6b6bb34a6.webp"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"雨停了，還想再坐一會兒","place":"街坊意象 · 雨後的候車亭","caption":"車還沒來，剛好把這陣雨聽完。","cat":"銀灰虎斑縮著四腳坐成麵包狀，耳朵立著，尾巴貼著身體，留在乾燥座面上","light":"afternoon","weather":"rain","kind":"open","focus":0.5,"landmarkBounds":[0.72,0.285,0.88,0.36],"asset":"../art/rio/afternoon-1182.829ba2f11e.webp"},
-  {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"陽傘收起，海風還在","place":"Copacabana 海邊意象 · 收攤前的小亭","caption":"喝完這顆椰子，再沿著海邊走回去。","cat":"棕虎斑在步道上伸懶腰，前腿向前探，臀部抬高，尾巴自然彎向側面","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.46,0.27,0.58,0.33],"asset":"../art/rio/sunset-1182.6d49747db5.webp"},
+  {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"陽傘收起，海風還在","place":"Copacabana 海邊意象 · 收攤前的小亭","caption":"喝完這顆椰子，再沿著海邊走回去。","cat":"棕虎斑在步道上伸懶腰，前腿向前探，臀部抬高，尾巴自然彎向側面","light":"sunset","weather":"cloud","kind":"river","sound":"waves","focus":0.5,"landmarkBounds":[0.46,0.27,0.58,0.33],"asset":"../art/rio/sunset-1182.6d49747db5.webp"},
   {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"球場的燈，比晚風慢一點","place":"街坊意象 · 夜間小球場外","caption":"比賽踢完了，還捨不得回家。","cat":"薑黃長毛貓四腳站在寬看臺上，身體朝向球場，回頭看向觀者，蓬鬆尾巴完整可見","light":"night","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.4,0.13,0.52,0.21],"portraitFocusY":0.35,"asset":"../art/rio/evening-1182.4468c87b91.webp"}
  ]}
 };
@@ -376,12 +376,14 @@ globalThis.PairedDay=(()=>{
   return Object.freeze({zones,cityOf,minute,indexAt,nextInstant,advance,difference,differenceBetween});
 })();
 
-/* Optional background music: every visit starts with the homecoming suite, played in this order, each song leading into the next.
+/* Optional background music: two suites, each played in this order and then again from its first song.
+   The homecoming suite is the default and never mixes with the other one.
    Nothing downloads until play. To add a song, put the file in assets/music and name it here.
    gain evens out loudness (1 is the level of the first two songs; gain × peak × 0.6 stays below 1). */
 globalThis.Ambience=(()=>{
  // The suite: old Taiwanese tunes, arranged for this site and played on CC0 instrument samples. lap is its short hand-over in seconds.
- const suite=(name,file,gain,by)=>({name,file:`assets/music/${file}.mp3`,gain,lap:3,by:by+'，Quiet Hours 編曲',license:'樂器取樣 CC0 1.0',source:'https://github.com/sgossner/VSCO-2-CE'});
+ const suite=(name,file,gain,by)=>({set:'home',name,file:`assets/music/${file}.mp3`,gain,lap:3,by:by+'，Quiet Hours 編曲',license:'樂器取樣 CC0 1.0',source:'https://github.com/sgossner/VSCO-2-CE'});
+ const suites={home:'回家組曲',second:'組曲 2'};
  const tracks={
   wang:suite('望春風','wang-chun-feng',1.13,'鄧雨賢 作曲'),
   moli:suite('六月茉莉','liu-yue-mo-li',1.08,'台灣民謠'),
@@ -390,6 +392,9 @@ globalThis.Ambience=(()=>{
   yueye:suite('月夜愁','yue-ye-chou',1.12,'鄧雨賢 作曲'),
   manmian:suite('滿面春風','man-mian-chun-feng',1.11,'鄧雨賢 作曲'),
   bahtsang:suite('燒肉粽','shao-rou-zong',1.2,'張邱東松 作曲'),
+  dusk:{name:'Returning at Dusk',file:'assets/music/returning-at-dusk.mp3',gain:.9},
+  threshold:{name:'Stillness at the Threshold',file:'assets/music/stillness-at-the-threshold.mp3',gain:.86},
+  ajar:{name:'The Door Left Ajar',file:'assets/music/the-door-left-ajar.mp3',gain:.87},
   paris:{name:'Afternoon by the Seine',file:'assets/music/paris-afternoon-seine.mp3',gain:1},
   taipei:{name:'淡水河岸的暮色',file:'assets/music/taipei-riverside-dusk.mp3',gain:1},
   morning:{name:'Morning',file:'assets/music/morning.mp3',gain:2,by:'Kevin MacLeod',license:'CC BY 4.0',source:'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003'},
@@ -400,11 +405,14 @@ globalThis.Ambience=(()=>{
   winter:{name:'Winter Blues',file:'assets/music/winter-blues.mp3',gain:1,by:'HoliznaCC0',license:'CC0 1.0',source:'https://opengameart.org/content/sad-lo-fi-lofi-collectioni'}
  };
  // Seconds: fade in, fade out, usual overlap between songs, and how early the next one starts loading.
- const IN=3,OUT=1.6,CROSS=9,AHEAD=40;
- // The song after this one; the first song when there is none, and again after the last.
- function next(track){const list=Object.keys(tracks);return list[(list.indexOf(track)+1)%list.length];}
+ const IN=3,OUT=1.6,CROSS=9,AHEAD=40,SUITE='quiet-hours.suite.v1';
+ const setOf=track=>tracks[track]?.set||'second';
+ // The song after this one in its suite, then its first song again. Without a song: the suite's first.
+ function next(track,set=setOf(track)){const list=Object.keys(tracks).filter(t=>setOf(t)===set);return list[(list.indexOf(track)+1)%list.length];}
+ const saved=()=>{try{const set=localStorage.getItem(SUITE);return Object.hasOwn(suites,set)?set:'home';}catch{return 'home';}};
+ const save=set=>{try{localStorage.setItem(SUITE,set);}catch{}};
  function create({base='',onState=()=>{},newAudio=()=>new Audio(),Context=globalThis.AudioContext||globalThis.webkitAudioContext}={}){
-  let context=null,decks=null,active=0,playing=false,volume=.25,token=0,stopTimer,upcoming=null,crossing=false,alone=false;
+  let context=null,decks=null,active=0,playing=false,volume=.25,token=0,stopTimer,upcoming=null,crossing=false,alone=false,set=saved();
   const lap=deck=>tracks[deck.track].lap??CROSS;
   const report=error=>onState({playing,name:decks?.[active].track?tracks[decks[active].track].name:'',error:Boolean(error)});
   // The sound engine moves the volume, so a busy page cannot make a fade step or stall.
@@ -420,7 +428,7 @@ globalThis.Ambience=(()=>{
     const current=()=>playing&&decks[active]===deck;
     audio.addEventListener('timeupdate',()=>{if(current())watch(deck);});
     // The next song could not start by itself: use this player, which may already play.
-    audio.addEventListener('ended',()=>{if(current()&&!crossing)begin(active,upcoming||next(deck.track),token);});
+    audio.addEventListener('ended',()=>{if(current()&&!crossing)begin(active,upcoming||next(deck.track,set),token);});
     audio.addEventListener('error',()=>{if(!current()||!deck.track)return;playing=false;token++;report(true);});
     // After a gap in the download, come back gently.
     audio.addEventListener('waiting',()=>{if(current()&&deck.heard)level(deck,0,.4);});
@@ -437,18 +445,25 @@ globalThis.Ambience=(()=>{
   }
   function watch(deck){
    const left=deck.audio.duration-deck.audio.currentTime;if(!(left<AHEAD))return;
-   const other=decks[1-active];if(!upcoming){upcoming=next(deck.track);other.track=null;level(other,0,.05);load(other,upcoming);other.audio.preload='auto';other.audio.load?.();}
+   const other=decks[1-active];if(!upcoming){upcoming=next(deck.track,set);other.track=null;level(other,0,.05);load(other,upcoming);other.audio.preload='auto';other.audio.load?.();}
    if(left<lap(deck)&&!crossing&&!alone)cross(deck);
   }
-  async function cross(from){
-   const request=token;crossing=true;
-   try{if(await begin(1-active,upcoming,request,lap(from)/1.5)){level(from,0,lap(from));setTimeout(()=>{if(decks[active]!==from)from.audio.pause();},lap(from)*1200);}}
-   catch{alone=true;if(from.audio.ended&&request===token)begin(active,upcoming,request).catch(()=>{playing=false;report(true);});}
-   finally{crossing=false;}
+  async function cross(from,time=lap(from),now=false){
+   const request=token;crossing=request;
+   try{if(await begin(1-active,upcoming,request,time/1.5)){level(from,0,time);setTimeout(()=>{if(decks[active]!==from)from.audio.pause();},time*1200);}}
+   catch{if(request!==token)return;alone=true;if(now||from.audio.ended)begin(active,upcoming,request).catch(()=>{playing=false;report(true);});}
+   finally{if(crossing===request)crossing=false;}
+  }
+  // Changing suites while a song plays: blend into the first song of the other suite.
+  function choose(id){
+   if(!Object.hasOwn(suites,id)||id===set)return;set=id;if(!playing)return;
+   token++;const from=decks[active],other=decks[1-active];upcoming=null;level(other,0,.05);
+   if(setOf(from.track)===set){other.audio.pause();other.track=null;return;}
+   upcoming=next(null,set);if(alone)begin(active,upcoming,token).catch(()=>{playing=false;report(true);});else cross(from,OUT,true);
   }
   async function play(){
    const request=++token;clearTimeout(stopTimer);open();context?.resume?.()?.catch?.(()=>{});playing=true;
-   try{await begin(active,decks[active].track||next(null),request);}
+   try{await begin(active,setOf(decks[active].track)===set&&decks[active].track||next(null,set),request);}
    catch{if(request===token){playing=false;report(true);}}
   }
   function pause(){
@@ -457,9 +472,9 @@ globalThis.Ambience=(()=>{
   }
   // Phones stop the sound engine during a call or in the background.
   globalThis.document?.addEventListener?.('visibilitychange',()=>{if(playing&&!document.hidden)context?.resume?.()?.catch?.(()=>{});});
-  return {play,pause,isPlaying:()=>playing,setVolume(value){volume=Math.max(0,Math.min(1,value));if(playing&&decks[active].heard)level(decks[active],volume,.4);}};
+  return {play,pause,choose,isPlaying:()=>playing,setVolume(value){volume=Math.max(0,Math.min(1,value));if(playing&&decks[active].heard)level(decks[active],volume,.4);}};
  }
- return Object.freeze({tracks,next,create});
+ return Object.freeze({tracks,suites,next,saved,save,create});
 })();
 
 /* Remembers only the first day this browser opened the site, to answer one
@@ -709,6 +724,138 @@ globalThis.ScreenCare=(()=>{
  return Object.freeze({state,apply,attach});
 })();
 
+/* The sound outside each window: rain, water, waves, wind, birds, crickets, a distant street.
+   Everything is made here from noise and simple tones, so nothing is downloaded or borrowed.
+   The left window is heard a little to the left, the right one a little to the right. */
+globalThis.Surround=(()=>{
+ const RATE=24000,JOIN=1.5,LOUD=.08,SECONDS={rain:9,water:13,waves:23,wind:17,birds:29,crickets:11,street:19},KINDS=Object.keys(SECONDS);
+ // What can be heard, from 0 to 1. effect is the weather on screen; t is the real temperature, if known.
+ function mix(scene,effect='cloud',t=null){
+  const level=Object.fromEntries(KINDS.map(k=>[k,0])),night=scene.light==='night',indoors=scene.kind==='window',wet=effect==='rain',snow=effect==='snow';
+  const water=scene.kind==='river'||Boolean(scene.water);
+  if(wet)level.rain=indoors?.8:1;
+  if(scene.sound==='waves')level.waves=.9;else if(water&&!indoors)level.water=wet?.35:.6;
+  level.wind=snow?.5:effect==='fog'?.2:wet?.12:scene.kind==='open'||water?.18:.06;
+  if(!wet&&!snow){
+   if(['dawn','morning'].includes(scene.light))level.birds=indoors?.25:.45;
+   // Crickets sing on warm nights only.
+   if(night&&(t===null||t>=16)&&!indoors)level.crickets=.3;
+  }
+  if(['awning','arcade'].includes(scene.kind))level.street=night?.3:.55;else if(indoors)level.street=.3;else if(!water)level.street=.2;
+  if(snow)level.street*=.4;
+  return {level,muffled:indoors};
+ }
+
+ function noise(seed){let s=seed>>>0;return ()=>((s=(s*1664525+1013904223)>>>0)/2147483648)-1;}
+ const smooth=(rate,hz)=>{const a=1-Math.exp(-2*Math.PI*hz/rate);let y=0;return x=>y+=a*(x-y);};
+ // A short tone gliding between two pitches, added around the end of the loop.
+ function tone(out,rate,at,length,from,to,loud,shape=p=>Math.sin(Math.PI*p)){
+  const n=Math.floor(length*rate),start=Math.floor(at*rate);let phase=0;
+  for(let i=0;i<n;i++){const p=i/n;phase+=2*Math.PI*(from+(to-from)*p)/rate;out[(start+i)%out.length]+=Math.sin(phase)*loud*shape(p);}
+ }
+ const PAINT={
+  rain(rate,seconds,white){const low=smooth(rate,500),top=smooth(rate,4200),soft=smooth(rate,4200),slow=smooth(rate,.5);return ()=>{const x=white(),y=soft(top(x-low(x)));return y*(1+6*slow(white()));};},
+  water(rate,seconds,white){const a=smooth(rate,650),c=smooth(rate,800),b=smooth(rate,160),slow=smooth(rate,.7);return ()=>{const x=c(a(white()));return (x-b(x))*(.7+18*Math.abs(slow(white())));};},
+  waves(rate,seconds,white){const deep=smooth(rate,260),mid=smooth(rate,1500),swell=p=>p<.28?(p/.28)**2:Math.exp(-(p-.28)*4.2)-Math.exp(-3.03)*(p-.28)/.72;
+   return i=>{const t=i/rate/seconds,x=white(),e=Math.max(.08,swell(t*2%1)*(t%1<.5?1:.75));return deep(x)*2.2*(.35+.65*e)+mid(x)*e*e*1.6;};},
+  wind(rate,seconds,white){const a=smooth(rate,480),b=smooth(rate,170),c=smooth(rate,480),slow=smooth(rate,.25);return ()=>{const x=c(a(white()));return (x-b(x))*(.5+30*Math.abs(slow(white())));};},
+  street(rate,seconds,white){const a=smooth(rate,300),b=smooth(rate,300),c=smooth(rate,55),slow=smooth(rate,.2);return ()=>{const x=b(a(white()));return (x-c(x))*(.8+22*Math.abs(slow(white())));};}
+ };
+ const EXTRA={
+  rain(out,rate,seconds,r){for(let i=0;i<seconds*38;i++){const f=1500+r()*2600;tone(out,rate,r()*seconds,.006+r()*.012,f,f*.8,.05+r()*.16,p=>(1-p)**2);}},
+  water(out,rate,seconds,r){for(let i=0;i<seconds*2.2;i++){const f=330+r()*420;tone(out,rate,r()*seconds,.05+r()*.07,f,f*1.7,.02+r()*.035);}},
+  birds(out,rate,seconds,r){for(let call=0;call<9;call++){const at=(call+r()*.7)*seconds/9,f=2500+r()*1900,far=.25+r()*.75,notes=2+Math.floor(r()*4),gap=.11+r()*.09;
+   for(let n=0;n<notes;n++){const rise=r()>.45?1.22:.82;tone(out,rate,at+n*gap,.05+r()*.06,f*(1+r()*.12),f*rise,.3*far);}}},
+  crickets(out,rate,seconds){for(const [f,every,loud,shift] of [[4150,.55,.3,0],[4480,.6875,.16,.21]])for(let at=shift;at<seconds;at+=every)for(let n=0;n<3;n++)tone(out,rate,at+n*.042,.03,f,f,loud);}
+ };
+ // One seamless loop, evened out to the same loudness.
+ function render(kind,rate=RATE){
+  const seconds=SECONDS[kind],n=Math.floor(seconds*rate),join=Math.floor(JOIN*rate),out=new Float32Array(n),index=KINDS.indexOf(kind);
+  if(PAINT[kind]){
+   const next=PAINT[kind](rate,seconds,noise(97+index*7919)),warm=rate;for(let i=0;i<warm;i++)next(n-warm+i);
+   // The end runs on over the beginning, so the loop has no seam.
+   for(let i=0;i<n+join;i++){const x=next(i);if(i<n)out[i]=i<join?x*Math.sin(Math.PI/2*i/join):x;else out[i-n]+=x*Math.cos(Math.PI/2*(i-n)/join);}
+  }
+  const scale=(level)=>{let sum=0;for(const x of out)sum+=x*x;const k=level/Math.sqrt(sum/n||1);for(let i=0;i<n;i++)out[i]*=k;};
+  if(PAINT[kind])scale(LOUD);const r=noise(31+index*104729);EXTRA[kind]?.(out,rate,seconds,()=>(r()+1)/2);
+  if(!PAINT[kind])scale(LOUD*.5);
+  let peak=0;for(const x of out)peak=Math.max(peak,Math.abs(x));if(peak>.9)for(let i=0;i<n;i++)out[i]*=.9/peak;
+  return out;
+ }
+
+ function create({Context=globalThis.AudioContext||globalThis.webkitAudioContext}={}){
+  let context=null,master,on=false,volume=.4,held=false,stopTimer;const buffers={},windows=[];
+  const glide=(param,value,seconds)=>{const now=context.currentTime;param.cancelScheduledValues(now);param.setTargetAtTime(value,now,seconds/4);};
+  function open(){
+   if(context||!Context)return Boolean(context);
+   try{context=new Context();}catch{return false;}
+   master=context.createGain();master.gain.value=0;master.connect(context.destination);return true;
+  }
+  const resume=()=>context.resume?.()?.catch?.(()=>{});
+  function voice(place,kind){
+   if(place.voices[kind])return place.voices[kind];
+   let buffer=buffers[kind];if(!buffer){const data=render(kind);buffer=buffers[kind]=context.createBuffer(1,data.length,RATE);buffer.getChannelData(0).set(data);}
+   const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer;source.loop=true;gain.gain.value=0;source.connect(gain).connect(place.filter);
+   // Two windows with the same rain must not sound like one.
+   source.start(0,place.index*SECONDS[kind]*.43);return place.voices[kind]=gain;
+  }
+  function apply(place){
+   if(!on||!place?.wanted)return;
+   if(!place.filter){place.filter=context.createBiquadFilter();place.filter.type='lowpass';place.pan=context.createStereoPanner?.();(place.pan?place.filter.connect(place.pan):place.filter).connect(master);}
+   glide(place.filter.frequency,place.wanted.muffled?1300:11000,2);if(place.pan)glide(place.pan.pan,place.side,1);
+   for(const kind of KINDS)if(place.wanted.level[kind]>0||place.voices[kind])glide(voice(place,kind).gain,place.wanted.level[kind],3);
+  }
+  // side: -1 left, 0 middle, 1 right.
+  function hear(index,wanted,side=0){
+   const place=windows[index]??={index,voices:{},key:''},key=JSON.stringify([wanted,side]);if(place.key===key)return;
+   place.key=key;place.wanted=wanted;place.side=side*.45;apply(place);
+  }
+  function play(){if(!open())return false;clearTimeout(stopTimer);on=true;resume();windows.forEach(apply);glide(master.gain,volume,2);return true;}
+  const rest=()=>{clearTimeout(stopTimer);stopTimer=setTimeout(()=>{if(!on&&!held)context.suspend?.()?.catch?.(()=>{});},4500);};
+  function stop(){if(!on)return;on=false;glide(master.gain,0,1.5);rest();}
+  // A timer that will ring keeps the sound engine awake from the click that started it.
+  function hold(value){if(value===held)return;if(value&&!open())return;held=value;if(held)resume();else if(context&&!on)rest();}
+  function chime(){
+   if(!open())return;resume();const now=context.currentTime+.05;
+   for(const [i,f] of [523.25,783.99,1046.5].entries()){const o=context.createOscillator(),g=context.createGain(),at=now+i*.35;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.13/(i+1),at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+3.5);o.connect(g).connect(context.destination);o.start(at);o.stop(at+3.6);}
+  }
+  globalThis.document?.addEventListener?.('visibilitychange',()=>{if(context&&(on||held)&&!document.hidden)resume();});
+  return {play,stop,hear,hold,chime,isPlaying:()=>on,setVolume(value){volume=Math.max(0,Math.min(1,value));if(on)glide(master.gain,volume,.4);}};
+ }
+ return Object.freeze({KINDS,RATE,mix,render,create});
+})();
+
+/* Two kinds of quiet time. sleep: the picture darkens, the sound fades, then everything rests.
+   focus: nothing changes until a soft chime. The end time survives a reload of the same tab. */
+globalThis.QuietTimer=(()=>{
+ const KEY='quiet-hours.timer.v1',MINUTE=60000,KINDS=['sleep','focus'];
+ // The sound fades over the last fifth, but never for less than one or more than eight minutes.
+ function state({kind,start,end},now){
+  const total=end-start,left=Math.max(0,end-now),done=left===0;if(kind==='focus')return {left,done,dark:0,sound:1};
+  const fade=Math.min(total,Math.max(MINUTE,Math.min(8*MINUTE,total/5))),p=Math.min(1,left/fade);
+  return {left,done,dark:.72*Math.min(1,Math.max(0,1-left/total)),sound:p*p*(3-2*p)};
+ }
+ const valid=v=>KINDS.includes(v?.kind)&&Number.isFinite(v.start)&&Number.isFinite(v.end)&&v.end>v.start&&v.end-v.start<=180*MINUTE;
+ function load(now,storage=globalThis.sessionStorage){try{const v=JSON.parse(storage.getItem(KEY));return valid(v)&&v.start<=now&&v.end>now?{kind:v.kind,start:v.start,end:v.end}:null;}catch{return null;}}
+ function save(value,storage=globalThis.sessionStorage){try{if(value)storage.setItem(KEY,JSON.stringify(value));else storage.removeItem(KEY);}catch{}}
+ const label=({kind},left)=>(kind==='sleep'?'睡前':'專注')+' · '+(left>=MINUTE?'還有 '+Math.ceil(left/MINUTE)+' 分':'最後一分鐘');
+ return Object.freeze({state,load,save,label});
+})();
+
+/* Windows with a name: whose city it is, and a link that hands your own window to someone.
+   Names stay in this browser. In a link they sit after the #, which browsers never send to a server. */
+globalThis.WindowNames=(()=>{
+ const KEY='quiet-hours.names.v1',MAX=12;
+ const clean=value=>typeof value==='string'?[...value.replace(/\p{C}/gu,'').replace(/\s+/g,' ').trim()].slice(0,MAX).join('').trim():'';
+ const title=name=>name?(name.endsWith('窗')?name:name+'的窗'):'';
+ function load(storage=globalThis.localStorage){const names={};try{for(const [city,name] of Object.entries(JSON.parse(storage.getItem(KEY))||{}))if(Object.hasOwn(CityCatalog,city)&&clean(name))names[city]=clean(name);}catch{}return names;}
+ function save(names,storage=globalThis.localStorage){try{storage.setItem(KEY,JSON.stringify(names));}catch{}}
+ // The receiver sees the sender's city on the left, and their own on the right when it is known.
+ function link(home,{mine,theirs=null,from}){const url=new URL(home);url.search='';url.hash='';url.searchParams.set('left',mine);if(theirs&&theirs!==mine)url.searchParams.set('right',theirs);url.hash='from='+encodeURIComponent(clean(from));return String(url);}
+ const sender=hash=>clean(new URLSearchParams((hash||'').replace(/^#/,'')).get('from')||'');
+ return Object.freeze({MAX,clean,title,load,save,link,sender});
+})();
+
 /* One window: a city's paintings, its weather, and the label in the sky.
    The player owns time and tells each window which moment to show. */
 globalThis.SceneWindow=(()=>{
@@ -728,7 +875,7 @@ globalThis.SceneWindow=(()=>{
  function trace(ctx,points,w,h){points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h));ctx.closePath();}
  function clip(ctx,regions,w,h){ctx.beginPath();for(const points of regions)trace(ctx,points,w,h);ctx.clip();}
 
- function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{}}={}){
+ function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>''}={}){
   const parts={},part=name=>parts[name]??=root.querySelector('[data-part="'+name+'"]');
   const setText=(name,value)=>{if(part(name).textContent!==value)part(name).textContent=value;};
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
@@ -797,6 +944,10 @@ globalThis.SceneWindow=(()=>{
    }catch(error){if(token!==request)return;part('loading').hidden=true;part('error').hidden=false;retryTimer=setTimeout(()=>show(index),RETRY);console.error(error);}
   }
 
+  // A window named after someone shows that name, with the city in the line beside it.
+  const cityLabel=()=>nameOf(city)||CityCatalog[city].name;
+  function relabel(){if(!city)return;setText('city',cityLabel());root.setAttribute('aria-label',cityLabel()+' · '+scenes.length+' 景');paint();if(current)label();}
+
   const condition=()=>reading?WeatherNow.describe(reading.code,reading.isDay):null;
   const effect=()=>weatherMode==='auto'?condition()?.effect||'cloud':weatherMode;
   const target=kind=>effect()===kind?1:0;
@@ -831,7 +982,7 @@ globalThis.SceneWindow=(()=>{
 
   function paint(){
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
-   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
+   setText('clock',clock(minute));setText('date',(nameOf(city)?CityCatalog[city].name+' · ':'')+dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
    setText('title',scene.title);setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
@@ -855,15 +1006,15 @@ globalThis.SceneWindow=(()=>{
   part('close').addEventListener('click',()=>openPanel(false));part('retry').addEventListener('click',()=>show(index));
 
   return {
-   root,openPanel,refreshWeather,nextIndex,
+   root,openPanel,refreshWeather,nextIndex,relabel,
    get city(){return city;},get held(){return held;},get index(){return index;},isPanelOpen:()=>!part('panel').hidden,
    // What is really on screen; null while a new city is still loading.
-   status(){if(!city||current?.city!==city)return null;const fresh=reading&&!reading.stale;return {index:current.index,held,weather:fresh?{t:Math.round(reading.temperature),code:reading.code,day:reading.isDay}:null};},
+   status(){if(!city||current?.city!==city)return null;const fresh=reading&&!reading.stale;return {index:current.index,held,effect:effect(),weather:fresh?{t:Math.round(reading.temperature),code:reading.code,day:reading.isDay}:null};},
    load(next,options={}){
     city=next;daily=options.daily===true;scenes=CityCatalog[city].scenes;masks=PortraitArt[city];const timeZone=CityCatalog[city].zone;
     dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'long',day:'numeric',weekday:'short'});timeFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
     openPanel(false);built=null;wanted=null;request++;reading=null;weatherFailed=false;images.clear();index=0;restore();if(!moving)settle();
-    setText('city',CityCatalog[city].name);root.setAttribute('aria-label',CityCatalog[city].name+' · '+scenes.length+' 景');refreshWeather();
+    relabel();refreshWeather();
    },
    update(at,{select=null,release=false}={}){
     instant=at;minute=PairedDay.minute(city,at);if(release&&held){held=false;save();}
@@ -881,7 +1032,7 @@ globalThis.SceneWindow=(()=>{
 
 /* The page: one clock and one animation loop for both windows. */
 (()=>{
- const $=id=>document.getElementById(id),M=PairedDay,C=CityCatalog,cityOf=M.cityOf,{base='',trial}=$('cities').dataset;
+ const $=id=>document.getElementById(id),M=PairedDay,C=CityCatalog,cityOf=M.cityOf,{base=''}=$('cities').dataset;
  const params=new URLSearchParams(location.search),only=cityOf(params.get('city')),keys=only?['left']:['left','right'],other=slot=>slot==='left'?'right':'left';
  const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}},write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
  const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;},attr=(id,key,value)=>{value=String(value);if($(id).getAttribute(key)!==value)$(id).setAttribute(key,value);};
@@ -891,6 +1042,8 @@ globalThis.SceneWindow=(()=>{
  // link: the address names a pair, shown for this visit without changing a choice.
  const PREF='quiet-hours.pair.v3',saved=read(PREF),pairOf=value=>{const left=cityOf(value?.left),right=cityOf(value?.right);return left&&right&&left!==right?{left,right}:null;};
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right),oldPair=pairOf(read('quiet-hours.pair.v2')),asked={left:cityOf(params.get('left')),right:cityOf(params.get('right'))};
+ // Names given to cities, and a window someone sent with this link (see names.js).
+ const names=WindowNames.load(),from=only?'':WindowNames.sender(location.hash);let gift=null;
  let kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
  if(saved?.mode==='daily'){host=cityOf(saved.host)||host;dailySlot=saved.side==='right'?'right':'left';bookmark=pairOf(saved.bookmark);}
  const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host),[other(dailySlot)]:host});
@@ -902,16 +1055,18 @@ globalThis.SceneWindow=(()=>{
   if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)]);}
   kind=samePair(slots,savedPair)?'pinned':'link';
  }else if(savedPair){kind='pinned';slots=savedPair;}else slots=dailyPair();
+ if(from&&asked.left&&Object.values(slots).includes(asked.left)&&!(kind==='pinned'&&names[asked.left]===from))gift={city:asked.left,name:from};
+ const nameOf=city=>WindowNames.title(gift?.city===city?gift.name:names[city]);
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
  function showPair(){if(only)return;const pair=shownPair(),side=sideOf(dailySlot);
-  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);history.replaceState(null,'',url);}catch{}
+  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
   for(const key of keys)$(key+'-city').value=kind==='daily'&&key===side?'daily':pair[key];}
- function savePair(){if(kind==='daily')write(PREF,{mode:'daily',host,side:sideOf(dailySlot),...(bookmark?{bookmark}:{})});else if(kind==='pinned')write(PREF,{mode:'pinned',...shownPair()});showPair();}
+ function savePair(){dropGift();if(kind==='daily')write(PREF,{mode:'daily',host,side:sideOf(dailySlot),...(bookmark?{bookmark}:{})});else if(kind==='pinned')write(PREF,{mode:'pinned',...shownPair()});showPair();}
 
  // Time: live follows the clock, tour passes a day in two minutes, preview is a glance.
  let instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),windows={};
- for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index)});
+ for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf});
  const each=fn=>{for(const slot of keys)fn(windows[slot],slot);};
  function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));}
  function loadSlot(slot){windows[slot].load(slots[slot],{daily:kind==='daily'&&slot===dailySlot});}
@@ -930,11 +1085,11 @@ globalThis.SceneWindow=(()=>{
  const panelOpen=()=>!$('about').hidden||keys.some(slot=>windows[slot].isPanelOpen());
  function wake(){care?.activity();armReturn();clearTimeout(aboutTimer);if(panelOpen())aboutTimer=setTimeout(()=>{closePanels();setAbout(false);},20000);
   document.body.classList.remove('quiet-idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(panelOpen()||cards?.isOpen()||document.querySelector(':focus-visible'))return;document.body.classList.add('quiet-idle');},4500);}
- function setAbout(open){if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
+ function setAbout(open){if(open)fillNames();if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
  function ui(){
   if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
   text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live');
-  each((w,slot)=>{const side=sideOf(slot);text(side+'-hold',w.held?'恢復換景':'固定此景');attr(side+'-hold','aria-pressed',w.held);});
+  each((w,slot)=>{const side=sideOf(slot);if(!only)text(side+'-name-city',C[slots[slot]].name);text(side+'-hold',w.held?'恢復換景':'固定此景');attr(side+'-hold','aria-pressed',w.held);});
   const local=new Date(instant),minutes=local.getHours()*60+local.getMinutes();if(!scrubTimer&&!$('about').hidden)$('scrub').value=minutes;text('scrub-time',mode==='live'?'此刻':SceneWindow.clock(minutes));
  }
  // What each window shows right now, for cards and for cats met in real time.
@@ -960,7 +1115,8 @@ globalThis.SceneWindow=(()=>{
  $('motion').checked=!reducedMotion.matches;const setMotion=()=>each(w=>w.setMotion($('motion').checked));$('motion').addEventListener('change',()=>{setMotion();wake();});reducedMotion.addEventListener('change',event=>{$('motion').checked=!event.matches;setMotion();});
  async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else text('mode','目前已使用頁面滿版');}catch{text('mode','目前已使用頁面滿版');}wake();}
  $('fullscreen').addEventListener('click',fullscreen);document.addEventListener('fullscreenchange',()=>{text('fullscreen',document.fullscreenElement?'退出全螢幕':'全螢幕');});
- document.addEventListener('keydown',event=>{wake();
+ document.addEventListener('input',wake);
+ document.addEventListener('keydown',event=>{if(timer.rise()){event.preventDefault();return;}wake();
   if(event.key==='Escape'){if(cards?.isOpen())cards.close();else if(keys.some(slot=>windows[slot].isPanelOpen()))closePanels();else setAbout(false);return;}
   if(event.ctrlKey||event.metaKey||event.altKey||event.target?.closest?.('button,a,input,select,summary'))return;const key=event.key.toLowerCase();
   if(key==='arrowright'){event.preventDefault();next(active);}else if(key==='h'){windows[active].hold();ui();}else if(key==='f')fullscreen();});
@@ -970,29 +1126,81 @@ globalThis.SceneWindow=(()=>{
 
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}
- function offerDaily(){if(only||saved||!oldPair)return;const times=(read('quiet-hours.daily-offer')||0)+1;write('quiet-hours.daily-offer',times);if(times>3)return;$('daily-offer').hidden=false;offerTimer=setTimeout(closeOffer,30000);}
+ function offerDaily(){if(only||gift||saved||!oldPair)return;const times=(read('quiet-hours.daily-offer')||0)+1;write('quiet-hours.daily-offer',times);if(times>3)return;$('daily-offer').hidden=false;offerTimer=setTimeout(closeOffer,30000);}
  $('offer-daily').addEventListener('click',()=>{const pair={...slots},home=DayPlan.home(),keep=slots.left===home?'left':'right';bookmark=pair;startDaily(other(keep),slots[keep]);closeOffer();sync();ui();wake();});
  $('offer-keep').addEventListener('click',()=>{kind='pinned';savePair();closeOffer();wake();});
- (()=>{let player=null;
+ // Names: written by the visitor, or brought by a link and kept only if they say so.
+ function fillNames(){if(only)return;for(const side of keys)$(side+'-name').value=names[slots[shown()[keys.indexOf(side)]]]||'';}
+ if(!only)for(const side of keys)$(side+'-name').addEventListener('change',()=>{const city=slots[shown()[keys.indexOf(side)]],name=WindowNames.clean($(side+'-name').value);if(name)names[city]=name;else delete names[city];WindowNames.save(names);fillNames();each(w=>w.relabel());wake();});
+ const mine=()=>{const home=DayPlan.home();return kind==='daily'?host:Object.values(slots).includes(home)?home:shownPair().right;};
+ const SIGN='quiet-hours.signature.v1';$('share-name').value=WindowNames.clean(read(SIGN));
+ function prepareShare(){$('share-city').value=mine();}prepareShare();
+ async function shareWindow(){
+  const name=WindowNames.clean($('share-name').value),city=cityOf($('share-city').value);wake();
+  if(!name){text('share-note','先寫下你的名字，對方才知道是誰的窗。');$('share-name').focus();return;}
+  write(SIGN,name);const pair=Object.values(slots),theirs=kind!=='daily'&&pair.includes(city)?pair.find(c=>c!==city):null;
+  const url=WindowNames.link(new URL(base||'./',location.href),{mine:city,theirs,from:name});
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'兩地之間',text:WindowNames.title(name)+'，看得見'+C[city].name+'此刻的天色。',url});text('share-note','');return;}catch(error){if(error?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);text('share-note','連結已複製，貼給對方就可以。');}catch{text('share-note','請複製這個連結：'+url);}
+ }
+ $('share-window').addEventListener('click',shareWindow);
+ function dropGift(){if(!gift)return;gift=null;$('gift').hidden=true;each(w=>w.relabel());}
+ let giftKept=false;
+ function showGift(){if(!gift)return;text('gift-text',gift.name+'把'+C[gift.city].name+'的窗傳給你。那裡現在是 '+SceneWindow.clock(M.minute(gift.city,Date.now()))+'。');$('gift').hidden=false;}
+ $('gift-keep').addEventListener('click',()=>{
+  if(giftKept){$('gift').hidden=true;setAbout(true);$('names').open=true;prepareShare();$('share-name').focus();return;}
+  giftKept=true;names[gift.city]=gift.name;WindowNames.save(names);kind='pinned';savePair();$('gift').hidden=false;text('gift-text','留下了，以後打開都看得見。也把你的窗傳回去嗎？');text('gift-keep','傳回去');text('gift-later','先不用');sync();ui();wake();});
+ $('gift-later').addEventListener('click',()=>{$('gift').hidden=true;if(!giftKept){gift=null;giftSeen();}wake();});
+ function giftSeen(){showPair();each(w=>w.relabel());}
+
+ // Music, the sound outside the windows, and one timer that may lower both.
+ const sound=(()=>{let player=null,share=1;const outside=Surround.create(),OUT='quiet-hours.outside.v1',kept=read(OUT);
+  const musicLevel=()=>$('music-volume').value/100*share,outsideLevel=()=>$('outside-volume').value/100*share;
   function show({playing,name,error}){attr('music','aria-pressed',playing);attr('music','aria-label',playing?'暫停音樂':'播放音樂');attr('music','title',playing?'播放中 · '+name:'播放音樂');text('music-name',error?'音樂未能播放，請再試一次':playing?'播放中 · '+name:'未播放');}
-  $('music').addEventListener('click',()=>{player??=Ambience.create({base,onState:show});if(player.isPlaying())player.pause();else{text('music-name','準備音樂…');player.setVolume($('music-volume').value/100);player.play();}wake();});
-  $('music-volume').addEventListener('input',()=>{player?.setVolume($('music-volume').value/100);wake();});})();
+  $('music').addEventListener('click',()=>{player??=Ambience.create({base,onState:show});if(player.isPlaying())player.pause();else{text('music-name','準備音樂…');player.setVolume(musicLevel());player.play();}wake();});
+  $('music-suite').value=Ambience.saved();$('music-suite').addEventListener('change',()=>{const set=$('music-suite').value;Ambience.save(set);player?.choose(set);wake();});
+  $('music-volume').addEventListener('input',()=>{player?.setVolume(musicLevel());wake();});
+  $('outside').checked=kept?.on===true;if(Number.isFinite(kept?.volume))$('outside-volume').value=Math.max(0,Math.min(100,kept.volume));
+  const keep=()=>write(OUT,{on:$('outside').checked,volume:Number($('outside-volume').value)});
+  function begin(){if(!$('outside').checked||outside.isPlaying())return;listen();outside.setVolume(outsideLevel());text('outside-note',outside.play()?'':'這個瀏覽器無法播放');}
+  function listen(){if(!$('outside').checked)return;for(const slot of keys){const v=windows[slot].status();if(v)outside.hear(keys.indexOf(slot),Surround.mix(C[slots[slot]].scenes[v.index],v.effect,v.weather?.t??null),only?0:sideOf(slot)==='left'?-1:1);}}
+  $('outside').addEventListener('change',()=>{keep();if($('outside').checked)begin();else outside.stop();wake();});
+  $('outside-volume').addEventListener('input',()=>{keep();outside.setVolume(outsideLevel());wake();});
+  // Browsers allow sound only after a touch or a key, so a remembered choice waits for one.
+  if($('outside').checked)for(const type of ['click','keydown'])document.addEventListener(type,begin,{once:true});
+  return {listen,hold:outside.hold,chime:outside.chime,
+   lower(value){if(value===share)return;share=value;player?.setVolume(musicLevel());outside.setVolume(outsideLevel());},
+   stop(){player?.isPlaying()&&player.pause();outside.stop();},resume:begin};})();
+ const timer=(()=>{let now=QuietTimer.load(Date.now()),noticeTimer;const title=document.title;let asleep=false;
+  const dark=value=>{document.body.style.setProperty('--dark',value.toFixed(3));document.body.classList.toggle('dusky',value>.25);};
+  function paint(){const s=now&&QuietTimer.state(now,Date.now());$('timer-chip').hidden=!s;$('timer-stop').hidden=!s;if(s)text('timer-chip',QuietTimer.label(now,s.left));
+   for(const k of ['sleep','focus'])attr(k+'-start','aria-pressed',now?.kind===k);dark(s?s.dark:0);sound.lower(s?s.sound:1);return s;}
+  function closeNotice(){clearTimeout(noticeTimer);$('timer-notice').hidden=true;document.title=title;}
+  function clear(){now=null;QuietTimer.save(null);sound.hold(false);paint();}
+  function rest(){sound.stop();clear();asleep=true;document.body.classList.add('asleep');cards.close();setAboutQuietly();closePanels();awake.update();}
+  function rise(){if(!asleep)return false;asleep=false;document.body.classList.remove('asleep');awake.update();sound.resume();goLive(false);wake();return true;}
+  function ring(){const minutes=Math.round((now.end-now.start)/60000);sound.chime();clear();text('timer-notice',minutes+' 分鐘到了，抬頭看看遠方');$('timer-notice').hidden=false;if(document.hidden)document.title='時間到了 · 兩地之間';noticeTimer=setTimeout(closeNotice,60000);}
+  function tick(){if(!now)return;if(paint().done){if(now.kind==='sleep')rest();else ring();}}
+  function start(k){closeNotice();const at=Date.now();now={kind:k,start:at,end:at+Number($(k+'-minutes').value)*60000};QuietTimer.save(now);sound.hold(k==='focus');paint();setAbout(false);}
+  for(const k of ['sleep','focus'])$(k+'-start').addEventListener('click',()=>start(k));
+  $('timer-stop').addEventListener('click',()=>{clear();wake();});$('timer-chip').addEventListener('click',()=>setAbout($('about').hidden));$('timer-notice').addEventListener('click',()=>{closeNotice();wake();});
+  $('night').addEventListener('click',rise);setInterval(tick,1000);paint();
+  return {rise,isAsleep:()=>asleep};})();
  // The browser drops a wake lock whenever the page is hidden, so ask again on return.
  const awake=(()=>{const box=$('keep-awake'),supported='wakeLock' in navigator;let lock=null;box.disabled=!supported;if(!supported)text('awake-note','這個瀏覽器不支援，請調整系統的螢幕關閉時間。');box.checked=supported&&read('quiet-hours.keep-awake')===true;
-  async function update(){if(!supported||document.hidden)return;if(!box.checked){await lock?.release();lock=null;return;}if(lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen');text('awake-note','');if(!box.checked)update();}catch{text('awake-note','系統目前不允許，可能是省電模式。');}}
+  async function update(){if(!supported||document.hidden)return;if(!box.checked||timer.isAsleep()){await lock?.release();lock=null;return;}if(lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen');text('awake-note','');if(!box.checked||timer.isAsleep())update();}catch{text('awake-note','系統目前不允許，可能是省電模式。');}}
   box.addEventListener('change',()=>{write('quiet-hours.keep-awake',box.checked);update();wake();});return {update};})();
 
- function frame(stamp){requestAnimationFrame(frame);if(document.hidden){previous=0;return;}if(!previous)previous=stamp;const dt=Math.min((stamp-previous)/1000,.15);previous=stamp;
+ function frame(stamp){requestAnimationFrame(frame);if(document.hidden||timer.isAsleep()){previous=0;return;}if(!previous)previous=stamp;const dt=Math.min((stamp-previous)/1000,.15);previous=stamp;
   instant=M.advance(instant,dt,mode,Date.now());drawBudget+=dt;uiBudget+=dt;
   if(drawBudget>=1/24){const passed=drawBudget;drawBudget=0;each(w=>w.tick(passed));}
   if(uiBudget<.2)return;const passed=uiBudget;uiBudget=0;
-  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}sync();ui();}
+  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}sync();sound.listen();ui();}
 
  care=globalThis.ScreenCare?.attach()||null;
  cards=Postcard.attach({base,today:()=>DayPlan.calendarDay(),snapshot,isLive:()=>mode==='live',wake,onOpen(){setAboutQuietly();closePanels();closeOffer();}});
  function setAboutQuietly(){$('about').hidden=true;attr('about-button','aria-expanded',false);}
- setMotion();each((w,slot)=>{w.resize();loadSlot(slot);});sync();showPair();offerDaily();awake.update();
- // The trial address must not count as a visit.
- if(!trial)Visit.send(Visit.record(today,{existing:Boolean(saved||oldPair)}));
+ setMotion();each((w,slot)=>{w.resize();loadSlot(slot);});sync();showPair();offerDaily();showGift();awake.update();
+ Visit.send(Visit.record(today,{existing:Boolean(saved||oldPair)}));
  ui();wake();requestAnimationFrame(frame);
 })();
