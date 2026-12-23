@@ -94,7 +94,7 @@
   if(key==='arrowright'){event.preventDefault();next(active);}else if(key==='h'){windows[active].hold();ui();}else if(key==='f')fullscreen();});
  document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('pointerdown',wake,{passive:true});document.addEventListener('focusin',wake);
  document.addEventListener('visibilitychange',()=>{previous=0;awake.update();if(document.hidden)cards.flush();else each(w=>w.refreshWeather());});
- window.addEventListener('online',()=>each(w=>w.retry()));window.addEventListener('resize',()=>each(w=>w.resize()));
+ window.addEventListener('online',()=>each(w=>w.retry()));const measure=()=>each(w=>w.resize());window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
 
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}

@@ -1010,7 +1010,7 @@ globalThis.SceneWindow=(()=>{
   }
   function arrange(view){
    const {w,h,x,y}=place(view.scene),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null});
-   Object.assign(view.world.style,{width:w+'px',height:h+'px',left:'calc(50% + '+x+'px)',top:'calc(50% + '+y+'px)'});
+   Object.assign(view.world.style,{width:w+'px',height:h+'px',left:'calc(50% + '+(x-w/2)+'px)',top:'calc(50% + '+(y-h/2)+'px)'});
    view.canvas.width=Math.round(w*ratio);view.canvas.height=Math.round(h*ratio);view.ctx.setTransform(ratio,0,0,ratio,0,0);
   }
   // Read the painting behind the label: dark ink on bright skies, cream on dark ones,
@@ -1230,7 +1230,7 @@ globalThis.SceneWindow=(()=>{
   if(key==='arrowright'){event.preventDefault();next(active);}else if(key==='h'){windows[active].hold();ui();}else if(key==='f')fullscreen();});
  document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('pointerdown',wake,{passive:true});document.addEventListener('focusin',wake);
  document.addEventListener('visibilitychange',()=>{previous=0;awake.update();if(document.hidden)cards.flush();else each(w=>w.refreshWeather());});
- window.addEventListener('online',()=>each(w=>w.retry()));window.addEventListener('resize',()=>each(w=>w.resize()));
+ window.addEventListener('online',()=>each(w=>w.retry()));const measure=()=>each(w=>w.resize());window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
 
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}

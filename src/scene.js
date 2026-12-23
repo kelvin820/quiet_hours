@@ -56,7 +56,7 @@ globalThis.SceneWindow=(()=>{
   }
   function arrange(view){
    const {w,h,x,y}=place(view.scene),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null});
-   Object.assign(view.world.style,{width:w+'px',height:h+'px',left:'calc(50% + '+x+'px)',top:'calc(50% + '+y+'px)'});
+   Object.assign(view.world.style,{width:w+'px',height:h+'px',left:'calc(50% + '+(x-w/2)+'px)',top:'calc(50% + '+(y-h/2)+'px)'});
    view.canvas.width=Math.round(w*ratio);view.canvas.height=Math.round(h*ratio);view.ctx.setTransform(ratio,0,0,ratio,0,0);
   }
   // Read the painting behind the label: dark ink on bright skies, cream on dark ones,
