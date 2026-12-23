@@ -811,7 +811,7 @@ globalThis.SceneWindow=(()=>{
 
   function paint(){
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
-   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 隨機':'')+(held?' · 固定風景':''));
+   setText('clock',clock(minute));setText('date',dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
    setText('title',scene.title);setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
