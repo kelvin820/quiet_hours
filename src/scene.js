@@ -21,7 +21,7 @@ globalThis.SceneWindow=(()=>{
   const parts={},part=name=>parts[name]??=root.querySelector('[data-part="'+name+'"]');
   const setText=(name,value)=>{if(part(name).textContent!==value)part(name).textContent=value;};
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
-  let instant=Date.now(),minute=0,index=0,held=false,wanted=null,request=0,weatherMode='auto';
+  let instant=Date.now(),sunUp=null,minute=0,index=0,held=false,wanted=null,request=0,weatherMode='auto';
   let current=null,previous=null,effectTime=0,weather={rain:0,cloud:0,snow:0,fog:0},moving=true;
   let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
   const images=new Map();
@@ -62,10 +62,16 @@ globalThis.SceneWindow=(()=>{
   // Read the painting behind the label: dark ink on bright skies, cream on dark ones,
   // with only as much soft veil as the text needs.
   function label(){
-   let found={ink:false,veil:.5};
+   let found={ink:false,veil:.5};root.classList.remove('tucked');
    try{
-    const box=part('story').getBoundingClientRect(),art=current.world.getBoundingClientRect(),{image}=current,sample=element('canvas'),ctx=sample.getContext('2d',{willReadFrequently:true});sample.width=60;sample.height=20;
-    const kx=image.naturalWidth/art.width,ky=image.naturalHeight/art.height;ctx.drawImage(image,(box.left-art.left)*kx,(box.top-art.top)*ky,Math.max(260,box.width)*kx,Math.max(56,box.height)*ky,0,0,60,20);
+    const art=current.world.getBoundingClientRect(),mark=current.scene.landmarkBounds;
+    // On a phone the label stands beside a tower instead of in front of it.
+    if(mark&&!whole&&root.classList.contains('compact')){
+     const [x0,y0,x1,y1]=mark,space=WindowLabel.room(part('story').getBoundingClientRect(),{left:art.left+x0*art.width,right:art.left+x1*art.width,top:art.top+y0*art.height,bottom:art.top+y1*art.height});
+     if(space){root.style.setProperty('--tuck',space+'px');root.classList.add('tucked');}
+    }
+    const box=part('story').getBoundingClientRect(),{image}=current,sample=element('canvas'),ctx=sample.getContext('2d',{willReadFrequently:true});sample.width=60;sample.height=20;
+    const kx=image.naturalWidth/art.width,ky=image.naturalHeight/art.height;ctx.drawImage(image,(box.left-art.left)*kx,(box.top-art.top)*ky,Math.max(root.classList.contains('tucked')?0:260,box.width)*kx,Math.max(56,box.height)*ky,0,0,60,20);
     found=WindowLabel.choose(ctx.getImageData(0,0,60,20).data);
    }catch{}
    root.classList.toggle('ink',found.ink);root.style.setProperty('--veil',found.veil.toFixed(2));
@@ -90,7 +96,9 @@ globalThis.SceneWindow=(()=>{
   const cityLabel=()=>nameOf(city)||CityCatalog[city].name;
   function relabel(){if(!city)return;setText('city',cityLabel());root.setAttribute('aria-label',cityLabel()+' · '+scenes.length+' 景');paint();if(current)label();}
 
-  const condition=()=>reading?WeatherNow.describe(reading.code,reading.isDay):null;
+  // The weather is always today's, but sun or moon follows the moment on the clock.
+  const isDay=()=>sunUp??reading.isDay;
+  const condition=()=>reading?WeatherNow.describe(reading.code,isDay()):null;
   const effect=()=>weatherMode==='auto'?condition()?.effect||'cloud':weatherMode;
   const target=kind=>effect()===kind?1:0;
   const cloudTarget=()=>weatherMode==='auto'&&reading?Math.max(reading.code===3?.75:0,reading.cloudCover/100):effect()==='sun'?0:effect()==='cloud'?.7:1;
@@ -107,7 +115,7 @@ globalThis.SceneWindow=(()=>{
    ctx.save();clip(ctx,mask.sky,w,h);
    for(let i=0;i<3;i++){const x=((effectTime*.002+i*.31+.2)%1)*w,y=h*(.13+i*.035),g=ctx.createRadialGradient(x,y,1,x,y,w*.17);g.addColorStop(0,`rgba(216,226,227,${(night?.025:.055)+weather.cloud*.07})`);g.addColorStop(1,'rgba(216,226,227,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h*.4);}
    ctx.restore();
-   if(!night&&weather.cloud<.97&&(weatherMode!=='auto'||!reading||reading.isDay)){
+   if(!night&&weather.cloud<.97&&(weatherMode!=='auto'||!reading||isDay())){
     const warm=scene.light==='sunset'||scene.light==='dawn',x=w*(.55+Math.sin(effectTime*.006)*.13),y=h*.28,glow=ctx.createRadialGradient(x,y,0,x,y,w*.45);
     glow.addColorStop(0,`rgba(255,${warm?184:222},${warm?132:176},${(1-weather.cloud)*.10})`);glow.addColorStop(1,'rgba(255,221,162,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
    }
@@ -159,7 +167,7 @@ globalThis.SceneWindow=(()=>{
     relabel();refreshWeather();
    },
    update(at,{select=null,release=false}={}){
-    instant=at;minute=PairedDay.minute(city,at);if(release&&held){held=false;save();}
+    instant=at;minute=PairedDay.minute(city,at);sunUp=Math.abs(at-Date.now())>600000?DayPlan.daylight(city,at):null;if(release&&held){held=false;save();}
     index=scenes[select]?select:held?index:indexNow();if(select!==null)save();if(wanted!==index)show(index);paint();
    },
    hold(){held=!held;if(!held)index=indexNow();save();if(wanted!==index)show(index);paint();},

@@ -11,5 +11,12 @@ globalThis.WindowLabel=(()=>{
  }
  function needed(data,text,veil,bright){const own=luminance(...text);for(let alpha=0;alpha<MOST;alpha+=.04)if(contrast(own,hardest(data,veil,alpha,bright))>=TARGET)return alpha;return MOST;}
  function choose(data){const cream=needed(data,CREAM,DARK,true),ink=needed(data,INK,LIGHT,false);return ink<cream?{ink:true,veil:ink}:{ink:false,veil:cream};}
- return Object.freeze({choose,contrast,luminance,TARGET});
+ // A slim landmark mostly hidden behind the label: how wide the label may be to stand beside it, or 0 to leave it.
+ const HIDDEN=.4,NARROWEST=90;
+ function room(label,landmark){
+  const over=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c)),area=(landmark.right-landmark.left)*(landmark.bottom-landmark.top);
+  const covered=over(label.left,label.right,landmark.left,landmark.right)*over(label.top,label.bottom,landmark.top,landmark.bottom)/area,width=Math.floor(landmark.left-label.left-8);
+  return covered>=HIDDEN&&width>=NARROWEST?width:0;
+ }
+ return Object.freeze({choose,room,contrast,luminance,TARGET});
 })();
