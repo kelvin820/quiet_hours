@@ -1,7 +1,17 @@
 /* Optional background music: a random song on every visit, each one blending into the next.
-   Nothing downloads until play. To add a song, put the file in assets/music and name it here. */
+   Nothing downloads until play. To add a song, put the file in assets/music and name it here.
+   gain evens out loudness (1 is the level of the first two songs; gain × peak × 0.6 stays below 1). */
 globalThis.Ambience=(()=>{
- const tracks={paris:{name:'Afternoon by the Seine',file:'assets/music/paris-afternoon-seine.mp3'},taipei:{name:'淡水河岸的暮色',file:'assets/music/taipei-riverside-dusk.mp3'}};
+ const tracks={
+  paris:{name:'Afternoon by the Seine',file:'assets/music/paris-afternoon-seine.mp3',gain:1},
+  taipei:{name:'淡水河岸的暮色',file:'assets/music/taipei-riverside-dusk.mp3',gain:1},
+  morning:{name:'Morning',file:'assets/music/morning.mp3',gain:2,by:'Kevin MacLeod',license:'CC BY 4.0',source:'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003'},
+  evening:{name:'Evening',file:'assets/music/evening.mp3',gain:1.15,by:'Kevin MacLeod',license:'CC BY 4.0',source:'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300002'},
+  tale:{name:'Midnight Tale',file:'assets/music/midnight-tale.mp3',gain:1.65,by:'Kevin MacLeod',license:'CC BY 4.0',source:'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900004'},
+  gymnopedie:{name:'Gymnopédie No. 1',file:'assets/music/gymnopedie-1.mp3',gain:1.65,by:'Erik Satie 作曲，Kevin MacLeod',license:'CC BY 4.0',source:'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787'},
+  nocturne:{name:'Nocturne Op. 9 No. 2',file:'assets/music/nocturne-9-2.mp3',gain:1.7,by:'Frédéric Chopin 作曲，Musopen',license:'CC0 1.0',source:'https://archive.org/details/musopen-chopin'},
+  winter:{name:'Winter Blues',file:'assets/music/winter-blues.mp3',gain:1,by:'HoliznaCC0',license:'CC0 1.0',source:'https://opengameart.org/content/sad-lo-fi-lofi-collectioni'}
+ };
  // Seconds: fade in, fade out, overlap between songs, and how early the next one starts loading.
  const IN=3,OUT=1.6,CROSS=9,AHEAD=40,LAST='quiet-hours.last-song.v1';
  function pick(last,random=Math.random){const list=Object.keys(tracks).filter(t=>t!==last);return list[Math.floor(random()*list.length)]||last;}
@@ -11,8 +21,8 @@ globalThis.Ambience=(()=>{
   const report=error=>onState({playing,name:decks?.[active].track?tracks[decks[active].track].name:'',error:Boolean(error)});
   // The sound engine moves the volume, so a busy page cannot make a fade step or stall.
   // A new curve always starts from the level that is heard now.
-  function level(deck,value,seconds){
-   if(!deck.gain){deck.audio.volume=value;return;}
+  function level(deck,share,seconds){
+   const value=share*(tracks[deck.track]?.gain??1);if(!deck.gain){deck.audio.volume=Math.min(1,value);return;}
    const now=context.currentTime,g=deck.gain.gain;g.cancelScheduledValues(now);g.setTargetAtTime(value,now,seconds/5);
   }
   function open(){
