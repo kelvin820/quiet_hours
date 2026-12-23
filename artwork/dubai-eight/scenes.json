@@ -1,0 +1,47 @@
+{
+ "city": "杜拜",
+ "english": "Dubai",
+ "country": "阿拉伯聯合大公國 UAE",
+ "zone": "Asia/Dubai",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/07-dubai-fairbanks.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nDUBAI in its mild clear WINTER: soft gold sun, cool evening breeze, old creek-side quarter as well as an ordinary flat. No supercars, camels, falcons, gold-plated luxury, palm-island aerial or Arabic lettering.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "08:30",
+   "title": "風從塔上下來，巷子就涼了",
+   "place": "舊城意象 · 風塔下的巷弄",
+   "caption": "沒有冷氣的年代，房子會自己呼吸。",
+   "cat": "沙色貓走過巷子的陽光線，尾巴自然往後伸",
+   "prompt": "08:30 in a narrow lane of DUBAI'S AL FAHIDI historic quarter. BACK-RIGHT: one complete square WIND TOWER with wooden cross poles at x54-76%, y18-44%, against clean pale-blue sky. LEFT: a thick coral-stone and sand-plaster wall with a small carved dark-wood door. RIGHT: a high plain wall with a slim shaft of sun, one large clay water jar and a single frangipani tree. ONE small SAND-COLORED shorthaired cat WALKING across the line between sun and shade at x47%, y65%, natural alternating legs, complete tail behind. NO people, shop goods, lanterns, writing, skyscrapers, cafe or arch overgrown with vines. Bottom: tidy sand-colored paving blocks with a crisp diagonal shadow."
+  },
+  {
+   "id": "afternoon",
+   "time": "15:00",
+   "title": "打噴嚏之前，先聞到玫瑰",
+   "place": "香料市集意象 · 麻袋之間",
+   "caption": "番紅花、檸檬乾，還有說不出名字的。",
+   "cat": "黑白貓坐在空麻袋上打呵欠，尾巴垂在袋口旁",
+   "prompt": "15:00 in a shaded passage of the DEIRA SPICE SOUK, DUBAI, view diagonal along one stall. RIGHT: a stepped row of open burlap sacks filled with dried rosebuds, turmeric, dried black limes, cinnamon bark and green cardamom, all without labels. LEFT: a dark carved timber shopfront post and a small set of plain balance pans. BACK: an airy wooden-beamed roof with slats of sunlight reaching toward a bright creek-side opening. ONE small BLACK-AND-WHITE cat SITTING on a folded pile of empty sacks at x46%, y64%, mouth open in a small natural YAWN, eyes squeezed, complete tail hanging beside the pile, away from the spices. NO people, price cards, text, gold jewelry, hanging lamps. Bottom: smooth sandy stone floor with bars of light."
+  },
+  {
+   "id": "sunset",
+   "time": "17:35",
+   "title": "一塊錢的船票，載你到對岸",
+   "place": "杜拜河意象 · 木渡船碼頭",
+   "caption": "引擎噗噗噗，海鷗跟在後面。",
+   "cat": "橘貓趴在碼頭繩堆旁，抬頭看船，尾巴沿著地面伸直",
+   "prompt": "17:35 at an ABRA WATER-TAXI LANDING on DUBAI CREEK. BACK-RIGHT: one complete low wooden ABRA with a simple canopy and central bench at x46-84%, y30-46%, on apricot and teal water; beyond it old low buildings, two wind towers and one plain minaret in warm haze. LEFT: a thick timber bollard with looped rope, a few steps to the water. RIGHT: a cargo dhow's distant wooden stern. ONE small ORANGE cat LYING on its belly on the quay beside a flat coil of rope at x46%, y65%, head raised toward the boat, complete tail straight along the ground, well away from the edge. NO people, ticket signs, numbers, modern skyline wall, neon. Bottom: warm concrete-and-stone quay with long low light."
+  },
+  {
+   "id": "evening",
+   "time": "20:30",
+   "title": "最高的那盞燈，剛好當夜燈",
+   "place": "住家意象 · 陽臺外的哈里發塔",
+   "caption": "樓太高了，電梯裡可以聽完一首歌。",
+   "cat": "銀灰貓坐在陽臺地墊上，側頭看著夜景，尾巴繞在身旁",
+   "prompt": "20:30 on an ordinary mid-floor APARTMENT BALCONY in DUBAI, camera beside the balcony door and turned diagonally. RIGHT: a plain solid low parapet with slim rail, a clothes airer with two shirts at the side. BACK-RIGHT: the complete slender stepped BURJ KHALIFA at x60-70%, y18-44%, softly lit among a few modest towers, dark plum-blue sky. LEFT: a beige wall, one tall snake plant, warm light from a sliding door and a pair of sandals. ONE small SILVER-GRAY cat SITTING on a flat striped cotton mat at x46%, y65%, head turned toward the view, complete tail curled beside it, safely behind the solid parapet. NO people, laser show, fireworks, lounge sofa, hookah, brass lamp, text. Bottom: matte cream porcelain tiles."
+  }
+ ]
+}

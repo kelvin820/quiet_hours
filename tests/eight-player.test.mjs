@@ -123,7 +123,7 @@ test('automatic icons follow observed day/night while manual sun follows the pre
 });
 
 test('with real daylight the embedded player follows the parent plan in every city',async()=>{
- for(const [model,path] of [['london','london'],['paris','paris'],['home','taipei']]){const app=await boot(model,true,{plan:true});
+ for(const [model,path] of [['venice','venice'],['istanbul','istanbul'],['shanghai','shanghai']]){const app=await boot(model,true,{plan:true});
   await import('../dist/two-cities/city-catalog.js');await import('../dist/two-cities/day-plan.js');
   for(const iso of ['2026-12-22T15:50:00Z','2026-06-21T20:20:00Z','2026-12-23T01:10:00Z']){const instant=Date.parse(iso);app.sync({instant,mode:'preview'});await flush();const plan=DayPlan.at(path,instant);assert.equal(app.get('experience').dataset.scene,CityCatalog[path].scenes[plan.index].id,path+' '+iso);
    app.click('quick-next');const order=DayPlan.segments(path,instant),want=order[(order.findIndex(s=>s.index===plan.index)+1)%order.length].index;assert.equal(app.messages.filter(m=>m.command==='next').at(-1).index,want);}

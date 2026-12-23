@@ -22,7 +22,7 @@ function boot({search='',hash='',session={},stored={},zone='Asia/Taipei',date='2
 const PREF='quiet-hours.pair.v3',V2='quiet-hours.pair.v2',city=(app,slot)=>app.windows[slot].city;
 
 test('both windows share one instant; choosing a scene previews, and now releases both holds',()=>{
- const app=boot();assert.equal(app.last('left').at,app.last('right').at);app.windows.left.options.onPick(4);assert.equal(app.last('left').select,4);assert.equal(app.last('right').select,null);assert.equal(app.last('left').at,app.last('right').at);assert.match(app.get('difference').textContent,/^預覽中/);assert.equal(app.get('live').hidden,false);
+ const app=boot();assert.equal(app.last('left').at,app.last('right').at);app.windows.left.options.onPick(3);assert.equal(app.last('left').select,3);assert.equal(app.last('right').select,null);assert.equal(app.last('left').at,app.last('right').at);assert.match(app.get('difference').textContent,/^預覽中/);assert.equal(app.get('live').hidden,false);
  app.click('live');for(const slot of ['left','right'])assert.equal(app.last(slot).release,true);assert.equal(app.last('left').at,Date.parse('2026-12-22T21:36:00+08:00'));assert.equal(app.get('live').hidden,true);
 });
 test('a new visitor gets their own city and a daily window, with a clean address',()=>{

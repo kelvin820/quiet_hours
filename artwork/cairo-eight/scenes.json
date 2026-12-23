@@ -1,0 +1,47 @@
+{
+ "city": "開羅",
+ "english": "Cairo",
+ "country": "埃及 Egypt",
+ "zone": "Africa/Cairo",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/04-cairo-grandcanyon.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nCAIRO, EGYPT, in its mild dry winter: hazy honey light, dusty rose-beige buildings, cool evenings. Ordinary present-day streets and rooftops. No camels, pharaoh masks, belly dancers, flying carpets, invented hieroglyphs or Arabic lettering.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "08:00",
+   "title": "大餅鼓起來，像一顆小氣球",
+   "place": "街坊意象 · 清晨的大餅店",
+   "caption": "頂在頭上騎車，一個都不會掉。",
+   "cat": "巧克力棕貓蹲在空木架旁，伸長脖子往前看，尾巴放在身後",
+   "prompt": "08:00 outside a small CAIRO BALADI-BREAD BAKERY. RIGHT: an open dark doorway with warm oven glow and a simple metal chute. CENTER-BACK: large flat lattice trays of palm wood stacked with round puffed brown-flecked flatbreads cooling. LEFT: an old sturdy bicycle leaning on a sand-colored wall with an empty wooden bread lattice beside it. BACK-LEFT: a narrow street of beige apartment blocks with green shutters and laundry in hazy sun. ONE small CHOCOLATE-BROWN shorthaired cat CROUCHING near the empty lattice at x48%, y65%, neck stretched forward with curiosity, complete tail behind. Keep the cat off the bread. NO people, writing, tourist souvenirs, pyramids or cafe tables. Bottom: dusty uneven stone-and-concrete pavement."
+  },
+  {
+   "id": "afternoon",
+   "time": "14:30",
+   "title": "敲一下，光就多一個洞",
+   "place": "汗哈里里意象 · 銅燈工坊",
+   "caption": "燈還沒點亮，牆上已經有星星。",
+   "cat": "黑貓側躺在工作墊邊，一隻前腳撥著小銅片，尾巴攤開",
+   "prompt": "14:30 in a small METALWORKER'S SHOP off KHAN EL-KHALILI, CAIRO, viewpoint from the lane threshold looking inward at an angle. BACK-RIGHT: several finished pierced BRASS LANTERNS of different sizes hanging from a wooden beam, scattering small dots of sunlight on an ochre plaster wall. LEFT: a low scarred workbench stump with a small hammer, brass offcuts and half-finished domes. RIGHT: a pointed stone arch opening to a bright narrow alley. ONE small BLACK cat lying on its SIDE on a woven floor mat at x49%, y66%, gently batting one smooth round brass disc with ONE paw, complete tail spread on the mat; no sharp scraps nearby. NO people, tea set, hookah, carpets pile, writing, or Moroccan zellige. Bottom: large worn limestone flags in striped light."
+  },
+  {
+   "id": "sunset",
+   "time": "17:00",
+   "title": "鴿子回家了，金字塔也晚安",
+   "place": "屋頂意象 · 鴿舍與吉薩遠景",
+   "caption": "五千年來，太陽都從那邊下去。",
+   "cat": "沙色貓坐在屋頂矮牆前，仰頭看著鴿舍，尾巴圈在身邊",
+   "prompt": "17:00 on a lived-in CAIRO/GIZA ROOFTOP. BACK-RIGHT: the three complete PYRAMIDS OF GIZA small and hazy at x46-84%, y28-42%, under a dusty apricot and rose sky with a low sun. LEFT: a tall handmade wooden PIGEON LOFT on stilts in faded blue and red paint, several pigeons settling on its ledges. RIGHT: a low rough brick parapet, a satellite dish seen from behind, two terracotta pots. ONE small SANDY-BEIGE shorthaired cat SITTING on the open roof at x47%, y65%, head tilted up toward the pigeons, slender natural body, complete tail curled at its side. NO camels, people, dramatic oversized pyramids, flags or writing. Bottom: dusty concrete roof with faint cracks and warm long shadows."
+  },
+  {
+   "id": "evening",
+   "time": "20:00",
+   "title": "帆收好了，尼羅河慢慢走",
+   "place": "尼羅河意象 · 風帆小船碼頭",
+   "caption": "風小的時候，就讓它自己漂。",
+   "cat": "橘白貓縮成麵包狀趴在捲好的帆布上，尾巴貼著身體",
+   "prompt": "20:00 at a small simple FELUCCA LANDING on the NILE in CAIRO. CENTER-RIGHT BACK: one complete traditional felucca with a tall slanted yard and its cream sail neatly furled, moored on dark blue water at x48-82%, y18-46%; beyond it the far bank with soft gold window lights and palm silhouettes. LEFT: a whitewashed low wall, one plain mooring post with rope, a small warm hanging lantern bulb. ONE small ORANGE-AND-WHITE cat resting as a compact LOAF on a folded pile of spare canvas on the landing at x45%, y65%, paws tucked, complete tail close along its side, awake. NO people, cruise ship, neon, pyramids, Arabic text or cushions lounge. Bottom: broad worn limestone quay slabs, dry and quiet."
+  }
+ ]
+}

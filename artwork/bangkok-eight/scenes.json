@@ -1,0 +1,47 @@
+{
+ "city": "曼谷",
+ "english": "Bangkok",
+ "country": "泰國 Thailand",
+ "zone": "Asia/Bangkok",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/02-bangkok-honolulu.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nBANGKOK, THAILAND, in the dry COOL SEASON: clear warm air, soft sunshine, lush tropical green. Ordinary neighborhoods and working riverside, not a resort or spa. No elephants, golden Buddha close-up, dancers, umbrellas hanging overhead or neon party street.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "08:30",
+   "title": "花串好了，城市也香了",
+   "place": "花市意象 · 清晨的萬壽菊",
+   "caption": "一串掛在車上，一串留給家裡。",
+   "cat": "橘貓坐在空竹籃旁，低頭舔前腳，尾巴平放在地上",
+   "prompt": "08:30 inside an open-sided BANGKOK FLOWER MARKET lane, viewpoint low and slightly from the side. LEFT: round shallow bamboo baskets heaped with orange and yellow marigold heads. RIGHT: finished marigold and white jasmine garlands hanging from a simple steel rail, a galvanized bucket of lotus buds. BACK: a shaded aisle under a corrugated translucent roof with a bright opening to a sunny street and one plain delivery trolley. ONE small ORANGE cat SITTING beside an empty bamboo basket at x50%, y65%, licking one raised front paw, complete tail lying flat on the floor. NO people, price cards, Thai or Latin lettering, shrine or tourist boat. Bottom: smooth damp concrete with a few scattered marigold petals."
+  },
+  {
+   "id": "afternoon",
+   "time": "15:00",
+   "title": "風扇轉一圈，船就過一艘",
+   "place": "運河意象 · 木屋廊下",
+   "caption": "水聲很近，午覺很長。",
+   "cat": "白貓側躺在木地板上，四腳放鬆伸開，尾巴完整攤在身後",
+   "prompt": "15:00 on the shaded covered veranda of an old wooden HOUSE OVER A BANGKOK CANAL (khlong), looking diagonally along the planks. RIGHT: open unpainted posts, a low rail with two water jars and a potted lime plant, green-brown canal water sparkling just beyond. BACK-RIGHT: opposite wooden houses on stilts, coconut palms, one narrow long wooden boat moored complete at mid-distance. LEFT: teak plank wall, a small plain electric floor fan, a rolled reed mat. ONE small WHITE cat lying on its SIDE on the cool boards at x48%, y66%, legs loosely stretched, complete tail extended behind. Dappled hot light outside, cool shadow within. NO sofa, coffee table, hammock, tourists or floating-market crowd. Bottom: worn warm-gray teak floorboards."
+  },
+  {
+   "id": "sunset",
+   "time": "18:00",
+   "title": "船一靠岸，天就換了顏色",
+   "place": "昭披耶河意象 · 渡船碼頭",
+   "caption": "對岸的塔，還留著最後一點光。",
+   "cat": "黑貓蹲在碼頭木板上看著河面，尾巴垂在身後",
+   "prompt": "18:00 at a modest CHAO PHRAYA RIVER FERRY PIER in Bangkok, viewpoint on the landing looking across the water. BACK-RIGHT: the complete WAT ARUN with its tall central Khmer-style prang and smaller corner towers, pale porcelain-covered, modest at x50-78%, y20-44%, softly backlit by a peach, rose and violet sky. MID: broad river with gentle copper reflections and one small plain wooden ferry. LEFT: a simple green-painted pier roof post, old tires as fenders, a coil of thick rope. ONE small BLACK cat CROUCHING on dry planks at x46%, y65%, seen from behind three-quarters, watching the river, complete tail trailing behind, safely back from the edge. NO people, flags, writing or skyscrapers around the temple. Bottom: sun-worn wooden pier decking."
+  },
+  {
+   "id": "evening",
+   "time": "20:30",
+   "title": "鍋子一響，宵夜就到了",
+   "place": "街坊意象 · 路邊炒粿條攤",
+   "caption": "大火三十秒，剩下的時間慢慢吃。",
+   "cat": "三花貓半蹲在騎樓階上，抬頭聞香味，尾巴繞在旁邊",
+   "prompt": "20:30 at a small BANGKOK STREET NOODLE STALL beside a shophouse sidewalk. CENTER-RIGHT: a compact metal cart with a blackened wok over a low blue flame, baskets of flat rice noodles, bean sprouts and limes, a clip-on warm white tube light. LEFT: a stack of plain red plastic stools and a folded metal table against a turquoise shutter. BACK: one parked blue-and-yellow TUK-TUK shown complete, old shophouses with small balconies, a deep warm blue tropical night. ONE small CALICO cat half-CROUCHING on the low curb step at x47%, y66%, nose lifted toward the smell, complete tail curled beside it, away from the stove. NO people, signs, menus, letters, neon or tangled dramatic wires. Bottom: patched gray paving slabs, dry and simple."
+  }
+ ]
+}

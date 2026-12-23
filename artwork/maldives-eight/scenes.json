@@ -1,0 +1,47 @@
+{
+ "city": "馬爾地夫",
+ "english": "Maldives",
+ "country": "馬爾地夫 Maldives",
+ "zone": "Indian/Maldives",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/05-queenstown-maldives.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nMALDIVES in the bright calm DRY SEASON: white coral sand, very shallow turquoise lagoon, small lived-in islands. Mostly local island life with only a hint of resort. No honeymoon props, champagne, infinity pool, dolphins or underwater view.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "08:00",
+   "title": "沙子掃乾淨，門就打開了",
+   "place": "居民島意象 · 珊瑚砂小巷",
+   "caption": "整座島走一圈，十五分鐘。",
+   "cat": "橘貓在藍門前的沙地上伸懶腰，前腳向前壓低，尾巴向上翹",
+   "prompt": "08:00 on a narrow WHITE CORAL-SAND LANE of an inhabited MALDIVIAN ISLAND. RIGHT: a low coral-stone and plaster wall painted soft white, a bright sea-blue wooden door slightly open, a palm-rib broom leaning beside it. LEFT: a pale-yellow house wall, breadfruit leaves above, a parked simple bicycle. BACK-CENTER: the lane opening to a small flash of turquoise sea and one tall coconut palm. ONE small ORANGE cat ARCHING its back in a morning stretch on the swept sand at x48%, y65%, four paws grounded, complete tail lifted in a curve. Cool long shadows, fresh sunlight. NO people, lettering, shop, resort villa, bougainvillea arch or cafe chair. Bottom: finely raked white sand with a few broom lines."
+  },
+  {
+   "id": "afternoon",
+   "time": "15:00",
+   "title": "水太清楚，影子掉在海底",
+   "place": "環礁意象 · 木棧橋",
+   "caption": "魚比人多，誰也不趕時間。",
+   "cat": "白貓趴在棧橋板上，低頭從木板邊看魚，尾巴完整伸在橋面",
+   "prompt": "15:00 on a simple weathered WOODEN JETTY over a very shallow MALDIVES LAGOON, camera turned diagonally so planks cross the picture. RIGHT: transparent aqua water with rippling light nets on white sand and a few small striped fish. BACK-RIGHT: a tiny complete low palm island at x54-82%, y30-41%, under a high pale sky with small clouds. LEFT: two rough posts with a loop of rope and a palm-leaf shade casting striped shadow. ONE small WHITE cat LYING on its belly well within the wide jetty at x46%, y65%, head lowered looking toward the water, paws on the boards, complete tail lying on the planks behind it; soft gray shading keeps it readable. NO people, overwater villas row, loungers, umbrella, boats in front. Bottom: broad silver-gray planks."
+  },
+  {
+   "id": "sunset",
+   "time": "18:00",
+   "title": "船頭翹起來，像在跟太陽說再見",
+   "place": "沙灘意象 · 多尼船與吊床",
+   "caption": "今天的魚夠了，網子先晾著。",
+   "cat": "灰貓坐在沙灘上仰頭看船頭，尾巴在沙上彎成半圈",
+   "prompt": "18:00 on a quiet MALDIVIAN BEACH. RIGHT-BACK: one complete traditional wooden DHONI with a tall curved prow, drawn up in ankle-deep water at x48-84%, y20-46%, warm brown planks against a coral, peach and turquoise sunset. LEFT: two leaning coconut trunks with an empty simple rope hammock between them, a fishing net drying over a low pole. ONE small solid GRAY cat SITTING on dry sand at x45%, y65%, looking up toward the boat's prow, complete tail curved in a half circle on the sand. NO people, lanterns, dining table, resort villas, flags or text. Bottom: smooth pale sand with soft ripples and a few small shells."
+  },
+  {
+   "id": "evening",
+   "time": "21:00",
+   "title": "燈關小一點，海就亮起來",
+   "place": "水屋意象 · 星光下的露臺",
+   "caption": "腳下是海，頭上也是海。",
+   "cat": "玳瑁貓側臥在露臺編織墊上，頭抬起來看海，尾巴攤平",
+   "prompt": "21:00 on the open deck of one modest timber WATER BUNGALOW in the MALDIVES. LEFT: thatched eave, an open louvered wooden door with low amber light, a rolled towel on a peg. RIGHT: two steps leading toward still dark-turquoise water with delicate star reflections and a faint natural blue glimmer at the ripples. BACK: a deep blue night, clear stars, a tiny dark palm island on the horizon at x58-78%, y34-41%. ONE small TORTOISESHELL cat lying on its SIDE on a flat woven palm mat at x48%, y66%, head raised toward the sea, legs relaxed, complete tail laid flat, safely back from the steps. NO people, bathtub, champagne, candles, sofa, flower petals, villa rows. Bottom: smooth hardwood decking with a warm strip of light."
+  }
+ ]
+}

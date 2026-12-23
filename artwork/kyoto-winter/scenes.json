@@ -1,0 +1,48 @@
+{
+ "city": "京都",
+ "english": "Kyoto",
+ "country": "日本 Japan",
+ "zone": "Asia/Tokyo",
+ "season": "winter",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/03-kyoto-winter-nyc-winter.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nKYOTO, JAPAN, IN MIDWINTER after light overnight snow: thin fresh snow on roofs, stones and branches, clear cold air, muted indigo, straw and charcoal colors. No cherry blossom, red maple, geisha, torii tunnel, koi or summer green.",
+ "scenes": [
+  {
+   "id": "morning-winter",
+   "time": "09:00",
+   "title": "雪很薄，掃帚還是要拿出來",
+   "place": "寺院意象 · 覆著薄雪的石階",
+   "caption": "先掃出一條路，再留一點給人看。",
+   "cat": "白貓沿著掃乾淨的石階走過，前後腳交替，尾巴向後伸",
+   "prompt": "09:00 on the approach of a small quiet KYOTO TEMPLE after light snowfall, looking up diagonally across broad low stone steps. BACK-RIGHT: a complete modest dark-timber temple gate with a snow-dusted cypress-bark roof at x48-80%, y20-44%. LEFT: a clay-and-tile wall with a thin white cap of snow and bare maple twigs. RIGHT foreground edge: a bamboo broom leaning on a stone post, a neat swept path through the snow. ONE small WHITE cat with soft warm-gray shadows WALKING across the swept dark stone at x48%, y65%, legs in natural alternating stride, complete tail stretched behind; clear contrast against the gray stone. NO people, characters, prayer plaques, stone lantern row or red bridge. Bottom: broad gray granite steps with thin snow only at the edges."
+  },
+  {
+   "id": "afternoon-winter",
+   "time": "15:00",
+   "title": "金色的屋頂，也戴了一頂白帽子",
+   "place": "金閣寺意象 · 雪後的池邊",
+   "caption": "等了好幾年，才等到這一天。",
+   "cat": "三花貓坐在池邊平石上，側身望著對岸，尾巴貼著石面",
+   "prompt": "15:00 at the pond edge of KINKAKU-JI, KYOTO, the afternoon after snow. BACK-RIGHT: the complete three-storey GOLDEN PAVILION with snow on both roof tiers and its small rooftop phoenix, modest at x48-80%, y21-45%, with a soft gold reflection in dark still water. LEFT: a snow-laden pine with supporting bamboo pole. MID: small snowy islets and rocks. ONE small CALICO cat SITTING in profile on a broad dry flat stone near our side at x45%, y64%, looking toward the pavilion, complete tail resting on the stone, safely back from the water. Pale winter sunlight breaking through silver cloud. NO visitors, fence signs, cherry trees, boats or oversized pavilion. Bottom: gravel path with patches of packed snow."
+  },
+  {
+   "id": "sunset-winter",
+   "time": "16:50",
+   "title": "河水不急，柳樹都在睡",
+   "place": "鴨川意象 · 淺雪的河岸",
+   "caption": "走回家的路，比平常安靜一點。",
+   "cat": "灰貓蹲在河岸石塊上低頭看水，尾巴收在腳邊",
+   "prompt": "16:50 on the bank of the KAMO RIVER in KYOTO in winter, viewpoint low along the riverside path. BACK: a long simple low bridge complete across the upper middle, dark wooden riverside houses, the faint blue Higashiyama hills lightly dusted with snow. RIGHT: bare hanging willow branches in thin brown lines. LEFT: shallow river over round stones with a few flat stepping stones, cold apricot and slate sky reflected. ONE small GRAY cat CROUCHING on a wide dry bank stone at x50%, y65%, head lowered watching the water, complete tail tucked beside its feet. NO couples, lanterns, blossoms, benches, herons close-up or heavy snow. Bottom: packed earth-and-gravel river path with thin broken snow."
+  },
+  {
+   "id": "evening-winter",
+   "time": "20:00",
+   "title": "暖桌一開，誰都不想起來",
+   "place": "町家意象 · 冬夜的暖桌",
+   "caption": "橘子剝好了，電視聲音開小一點。",
+   "cat": "橘貓蜷在暖桌旁的坐墊上，全身露在外面，尾巴繞著身體",
+   "prompt": "20:00 in a small lived-in KYOTO MACHIYA sitting room, camera low near floor level and turned toward a corner. CENTER-RIGHT: a low square KOTATSU table with a plain indigo quilt and a shallow bowl of five mandarins. BACK-LEFT: paper sliding screens partly open to a narrow dark courtyard with snow on one bamboo and a single rock. RIGHT WALL: simple earthen plaster, a low wooden chest with a small unlabelled radio. Soft warm ceiling light with a plain paper shade. ONE small ORANGE cat CURLED on a square cushion OUTSIDE the quilt at x42%, y66%, entire body, all visible paws and complete tail in one round shape, eyes nearly closed. NO sofa, rustic coffee table, calligraphy scroll, kimono, writing or brass lamp. Bottom: pale straw tatami with dark cloth edging, uncluttered."
+  }
+ ]
+}

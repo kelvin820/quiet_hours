@@ -1,0 +1,48 @@
+{
+ "city": "倫敦",
+ "english": "London",
+ "country": "英國 United Kingdom",
+ "zone": "Europe/London",
+ "season": "winter",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/06-paris-winter-london-winter.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nLONDON IN WINTER: thin frost at dawn, silver mist, brown grass, bare trees, brick and wet stone, early darkness. Only light frost, NO snow cover. Everyday life. No royal guards, bunting, double-decker bus in front, tea-party set or union flags.",
+ "scenes": [
+  {
+   "id": "morning-winter",
+   "time": "08:45",
+   "title": "甲板結了霜，水壺正要開",
+   "place": "攝政運河意象 · 船屋清晨",
+   "caption": "住在水上的人，早上會先敲冰。",
+   "cat": "橘貓站在船頭甲板上往前看，四腳踏穩，尾巴向後伸",
+   "prompt": "08:45 on REGENT'S CANAL, LONDON, on a frosty morning. RIGHT-BACK: one long complete dark-blue and deep-red NARROWBOAT moored to the towpath, a little chimney giving thin smoke, a stack of logs and a watering can on its roof, name panel left blank. LEFT: a brick canal wall and bare branches; BACK: a low arched brick bridge fading in pale mist, still water with thin plates of ice. FOREGROUND: the broad flat bow deck of a second boat with a frosted coil of rope. ONE small ORANGE cat STANDING on that wide bow deck at x47%, y64%, four paws grounded, breath-cold air, complete tail out behind. NO people, writing, ducks close-up, flowers, snow or bench. Bottom: dark-green painted deck boards with a fine film of frost."
+  },
+  {
+   "id": "afternoon-winter",
+   "time": "15:00",
+   "title": "火剛好，外面下什麼都沒關係",
+   "place": "街坊意象 · 小酒館壁爐",
+   "caption": "四點就天黑，那就早一點坐下。",
+   "cat": "黑貓側睡在壁爐前的石地板上，四腳伸直，尾巴完整攤著",
+   "prompt": "15:00 inside a small old LONDON PUB corner before opening, camera low and angled past a wall. BACK-LEFT: a modest brick FIREPLACE with a steady low coal-and-log fire behind a plain iron guard, a dark mantel holding two pewter jugs. RIGHT: a deep bottle-green wooden wall settle, one round-topped stool, a wedge of cold gray daylight from a leaded side window. A folded wet umbrella leans by the wall. ONE small BLACK cat asleep on its SIDE on the warm flagstones at x48%, y66%, legs stretched naturally, complete tail lying flat, clearly lit by orange edge light, at safe distance from the fire. NO people, bar signs, bottles with labels, dartboard numbers, coffee, sofa, tartan. Bottom: large worn gray flagstones."
+  },
+  {
+   "id": "sunset-winter",
+   "time": "15:50",
+   "title": "才下午，整座城市已經點燈",
+   "place": "櫻草花山意象 · 冬日草坡",
+   "caption": "太陽走得早，大家就慢慢走下山。",
+   "cat": "白灰貓坐在草坡小徑旁看著遠方，尾巴平放在草上",
+   "prompt": "15:50 on PRIMROSE HILL, LONDON, midwinter. BACK: a wide low city skyline in lilac haze at x40-85%, y34-44%, with the slim complete BT-style tower and a pointed glass tower kept tiny, first window lights glowing beneath a band of cold orange and gray-pink sky. LEFT: one large bare tree with fine complete branches. RIGHT: a gentle asphalt path curving down over brown-green winter grass with frost in the hollows. ONE small WHITE-AND-GRAY cat SITTING on the short grass beside the path at x47%, y65%, back three-quarters to us, watching the city, complete tail resting on the grass. NO people, dogs, kites, bench, blanket, lettering or summer green. Bottom: faded damp grass and an even strip of path."
+  },
+  {
+   "id": "evening-winter",
+   "time": "19:30",
+   "title": "雨很小，剛好躲進紅色旁邊",
+   "place": "西敏意象 · 濕街角的電話亭",
+   "caption": "沒有人打電話了，燈還是亮著。",
+   "cat": "三花貓蹲在電話亭旁的乾石階上避雨，尾巴收在腳邊",
+   "prompt": "19:30 at a wet STREET CORNER near WESTMINSTER, LONDON. RIGHT: one complete classic RED TELEPHONE KIOSK at x60-80%, y18-58%, softly lit inside, its top panels plain cream with NO lettering. BACK-LEFT OF IT: the Elizabeth Tower as a distant blue-gray misty silhouette at x44-53%, y20-42%, dials only as blank warm glows with no hands or numerals. LEFT: dark Portland-stone building corner with a sheltered shallow doorway step and iron area railing. ONE small CALICO cat CROUCHING on the dry step under the stone lintel at x44%, y64%, looking out, complete tail tucked beside its feet. Wet road with red and amber reflections. NO people, buses, painted rain, signs, flags or snow. Bottom: large damp York-stone paving slabs."
+  }
+ ]
+}

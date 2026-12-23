@@ -1,0 +1,48 @@
+{
+ "city": "紐約",
+ "english": "New York",
+ "country": "美國 USA",
+ "zone": "America/New_York",
+ "season": "winter",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/03-kyoto-winter-nyc-winter.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nNEW YORK CITY IN DEEP WINTER: real settled snow on stoops, parks and rooftops, dirty slush at curbs, bare trees, crisp cold light, warm windows. Everyday residents' city. No falling snow, Santa, giant gift boxes, Times Square or yellow-taxi cliche in front.",
+ "scenes": [
+  {
+   "id": "morning-winter",
+   "time": "09:00",
+   "title": "先鏟門口，再去上班",
+   "place": "布魯克林意象 · 褐石屋門階",
+   "caption": "雪停了，整條街都是鏟子的聲音。",
+   "cat": "黑貓站在門墊上，一隻前腳抬起不想踩雪，尾巴直直往後",
+   "prompt": "09:00 at the front stoop of a BROOKLYN BROWNSTONE after a snowy night, camera at sidewalk height looking diagonally up. RIGHT: broad reddish-brown stone steps cleared down the middle, black iron railing capped with snow, a double wooden door with a plain evergreen sprig. LEFT: a red snow shovel stuck in a drift, a snow-covered bicycle, a bare street tree. BACK: a row of complete brownstone cornices under pale blue sky. ONE small BLACK cat STANDING on a coarse doormat on the wide lowest landing at x50%, y63%, three paws planted and ONE front paw lifted hesitantly above the snow, complete tail out behind. NO people, house numbers, cars in foreground, wreath bows, writing. Bottom: shoveled gray bluestone sidewalk with low snow at both sides."
+  },
+  {
+   "id": "afternoon-winter",
+   "time": "14:30",
+   "title": "湖面結冰了，橋還在老地方",
+   "place": "中央公園意象 · 雪後的弓橋",
+   "caption": "鴨子換了地方，散步的人沒有。",
+   "cat": "橘白貓踩著淺雪往前走，尾巴高高豎起",
+   "prompt": "14:30 in CENTRAL PARK, NEW YORK, after snow. BACK-RIGHT: the complete graceful low cast-iron BOW BRIDGE at x40-84%, y27-42%, snow along its rail, crossing a partly frozen gray-blue lake; behind it bare woods and only a soft distant line of old apartment towers. LEFT: a dark leaning tree trunk with snow in the bark, a low rustic rail. FOREGROUND: a gentle bend of path. ONE small ORANGE-AND-WHITE cat WALKING through shallow snow at x47%, y65%, tail held straight up and complete, small natural paw prints behind it. Pale sunshine, long blue shadows. NO skaters, people, horses, lamppost in front, bench or blanket. Bottom: packed snow path with brown gravel showing through."
+  },
+  {
+   "id": "sunset-winter",
+   "time": "16:35",
+   "title": "水塔都亮了，剩下的雪也是",
+   "place": "布魯克林意象 · 屋頂黃昏",
+   "caption": "四點半天就黑，剛好可以早點吃飯。",
+   "cat": "虎斑貓坐在屋頂矮磚牆上，側臉對著夕陽，尾巴垂在牆邊",
+   "prompt": "16:35 on a BROOKLYN APARTMENT ROOFTOP in winter, camera looking diagonally across tar-paper roofing. LEFT: a small brick stair bulkhead with a gray metal door and a vent pipe. BACK-RIGHT: two complete round WOODEN WATER TOWERS on steel legs, x52-82%, y19-44%, dark against a cold orange, pink and steel-blue sky, with a far thin Manhattan skyline very low behind. RIGHT: a low brick parapet with remnants of snow. ONE small TABBY cat SITTING on the broad parapet's snow-free inner ledge at x47%, y61%, profile lit orange, complete tail hanging down the inner brick side. NO string lights, rooftop bar, chairs, people, billboards or lettering. Bottom: weathered dark roof surface with thin patches of old snow."
+  },
+  {
+   "id": "evening-winter",
+   "time": "20:30",
+   "title": "音樂停了，冰面還在發光",
+   "place": "洛克斐勒中心意象 · 溜冰場旁",
+   "caption": "鞋帶鬆開，腳終於暖和起來。",
+   "cat": "灰色長毛貓蜷在石階上，蓬鬆尾巴蓋住鼻尖",
+   "prompt": "20:30 at a quiet corner beside the sunken ICE RINK of ROCKEFELLER CENTER, NEW YORK, after closing. BACK-RIGHT: a small glowing pale-blue empty rink, the reclining gilded sculpture and a modest complete lit evergreen tree at x55-78%, y19-44%, framed by dark limestone building bases. LEFT: a limestone planter with clipped evergreens dusted with snow and a low bronze rail. CENTER: broad shallow granite steps. ONE small GRAY LONGHAIRED cat CURLED on a dry granite step at x46%, y65%, fluffy complete tail resting over its nose, whole body visible, warm light on its back. NO people, flags with emblems, shop signs, numbers, Santa or presents. Bottom: clean dark granite paving with a thin edge of swept snow."
+  }
+ ]
+}
