@@ -1,17 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir,stat} from 'node:fs/promises';
-import {render,WIDTHS} from '../scripts/make-site.mjs';
+import {createHash} from 'node:crypto';
+import {filesOf,render,WIDTHS} from '../scripts/make-site.mjs';
 const dist=path=>new URL('../dist/'+path,import.meta.url),{cities,art,files}=await render();
 const tree=async folder=>(await readdir(dist(folder),{recursive:true,withFileTypes:true})).filter(e=>e.isFile()).map(e=>e.name);
 
 test('the published files are exactly what the city files and sources produce',async()=>{
  for(const [file,content] of Object.entries(files))assert.ok((await readFile(dist(file),'utf8')).replaceAll('\r\n','\n')===content,file+' is out of date: run "npm run site"');
- assert.equal((await tree('next')).length,Object.keys(files).filter(f=>f.startsWith('next/')).length);
+ // Besides these, only the styles and programs of the last two published versions, unchanged.
+ const extra=(await readdir(dist('next'))).filter(f=>f.startsWith('app.')&&!('next/'+f in files));assert.ok(extra.length<=4,extra.join());
+ for(const file of extra)assert.equal(file.split('.')[1],createHash('sha256').update((await readFile(dist('next/'+file),'utf8')).replaceAll('\r\n','\n')).digest('hex').slice(0,10),file);
+ assert.equal((await tree('next')).length-extra.length,Object.keys(files).filter(f=>f.startsWith('next/')).length);
+});
+test('a published page names every file it needs, so a release can keep them for visitors still on it',()=>{
+ const needed=filesOf(files['index.html'],files['two-cities/scene-art.js']);
+ assert.deepEqual([...needed].filter(f=>f.startsWith('next/')).sort(),Object.keys(files).filter(f=>/^next\/app\./.test(f)).sort());
+ assert.equal(needed.size,2+1+art.jobs.length*WIDTHS.length);assert.ok(needed.has(art.sheet));
+ const {city,scene,mark}=art.jobs[0];assert.ok(needed.has(`art/${city.id}/${scene.id}-960.${mark}.webp`));
 });
 test('every scene has WebP artwork in both widths, and the cats share one sheet',async()=>{
  const size=async file=>{const b=await readFile(dist(file));assert.equal(b.toString('latin1',0,4)+b.toString('latin1',8,16),'RIFFWEBPVP8 ',file);return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff];};
- assert.equal((await tree('art')).length,art.jobs.length*WIDTHS.length+1);
+ assert.ok((await tree('art')).length>=art.jobs.length*WIDTHS.length+1);assert.ok((await tree('art')).every(f=>/^[\w-]+\.[0-9a-f]{10}\.webp$/.test(f)));
  for(const {city,scene,mark} of art.jobs)for(const width of WIDTHS)assert.deepEqual(await size(`art/${city.id}/${scene.id}-${width}.${mark}.webp`),[width,Math.round(width*9/8)]);
  assert.deepEqual(await size(art.sheet),[11*144,Math.ceil(art.jobs.length/11)*144]);
 });

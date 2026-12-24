@@ -4,6 +4,8 @@
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import vm from 'node:vm';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import '../dist/two-cities/ambience.js';
@@ -108,17 +110,35 @@ export async function render(){
   return {cities,art,files:{...data,...pages,'two-cities/scene-art.js':artData,'index.html':page('','next/','<link rel="canonical" href="'+HOME+'">'),'two-cities/index.html':page('../','../next/',older),'portrait-gallery/index.html':gallery('../','../next/'+style,''),['next/'+script]:js,['next/'+style]:css,'next/index.html':page('../','',older),'next/gallery/index.html':gallery('../../','../'+style,'<meta name="robots" content="noindex">')}};
 }
 
+// Files that one published version of the site asks for by name.
+export function filesOf(page,sceneArt){
+  const names=[...page.matchAll(/next\/app\.[0-9a-f]+\.(?:css|js)/g)].map(m=>m[0]),box={};
+  const {widths,cats,marks,url}=vm.runInNewContext(sceneArt+';SceneArt',box);
+  return new Set([...names,cats,...Object.entries(marks).flatMap(([city,scenes])=>Object.keys(scenes).flatMap(scene=>widths.map(w=>url(city,scene,w))))]);
+}
+// A visitor can still hold the page from before a release: in a tab left open, or
+// from a server that has not switched yet. The last two published versions keep their files.
+function published(){
+  const git=(...args)=>execFileSync('git',args,{cwd:root,maxBuffer:1<<28,stdio:['ignore','pipe','ignore']});
+  const versions=git('log','--first-parent','-2','--format=%H','origin/main','--','dist/index.html').toString().trim().split('\n').filter(Boolean);
+  const files=new Map();
+  for(const v of versions)for(const file of filesOf(git('show',v+':dist/index.html').toString(),git('show',v+':dist/two-cities/scene-art.js').toString()))if(!files.has(file))files.set(file,()=>git('show',v+':dist/'+file));
+  return files;
+}
+
 async function make(){
   const {art,files}=await render();
   const write=async(file,content)=>{const target=path.join(root,'dist',file);await mkdir(path.dirname(target),{recursive:true});await writeFile(target,content);};
   const made=await encode(art,write);
   for(const [file,content] of Object.entries(files))await write(file,content);
+  let earlier=null;try{earlier=published();}catch{console.log('No published version found in git, so no old files are removed.');}
+  let kept=0;for(const [file,content] of earlier??[])if(!(file in files)&&!existsSync(path.join(root,'dist',file))){await write(file,content());kept++;}
   // Only the two generated folders are tidied; nothing else in dist is touched.
-  const keep=new Set([...Object.keys(files),art.sheet,...art.jobs.flatMap(j=>WIDTHS.map(w=>artFile(j.city,j.scene,w,j.mark)))]);let removed=0;
-  for(const folder of ['art','next'])for(const entry of await readdir(path.join(root,'dist',folder),{recursive:true,withFileTypes:true})){
+  const keep=new Set([...Object.keys(files),...(earlier?.keys()??[]),art.sheet,...art.jobs.flatMap(j=>WIDTHS.map(w=>artFile(j.city,j.scene,w,j.mark)))]);let removed=0;
+  if(earlier)for(const folder of ['art','next'])for(const entry of await readdir(path.join(root,'dist',folder),{recursive:true,withFileTypes:true})){
     if(!entry.isFile())continue;const full=path.join(entry.parentPath,entry.name);
     if(!keep.has(path.relative(path.join(root,'dist'),full).replaceAll('\\','/'))){await rm(full);removed++;}
   }
-  console.log(`${art.jobs.length} scenes · ${made} images encoded · ${Object.keys(files).length} text files · ${removed} old files removed`);
+  console.log(`${art.jobs.length} scenes · ${made} images encoded · ${Object.keys(files).length} text files · ${kept} earlier files put back · ${removed} old files removed`);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await make();
