@@ -12,6 +12,9 @@
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right),oldPair=pairOf(read('quiet-hours.pair.v2')),asked={left:cityOf(params.get('left')),right:cityOf(params.get('right'))};
  // Names given to cities, and a window someone sent with this link (see names.js).
  const names=WindowNames.load(),from=only?'':WindowNames.sender(location.hash);let gift=null;
+ // Lamps shared with someone (see lights.js), and what this link brings of them.
+ const SIGN='quiet-hours.signature.v1',lights=only||!Lights.supported()?null:Lights.create({base,me:()=>WindowNames.clean(read(SIGN)),onChange:news=>showLights(news)}),brought=lights&&Lights.parse(location.hash);let lit=lights?.list()||[];
+ const invited=brought?.kind==='invite'&&!lights.has(brought.secret)?brought.secret:null;
  let kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
  if(saved?.mode==='daily'){host=cityOf(saved.host)||host;dailySlot=saved.side==='right'?'right':'left';bookmark=pairOf(saved.bookmark);}
  const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host),[other(dailySlot)]:host});
@@ -23,18 +26,23 @@
   if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)]);}
   kind=samePair(slots,savedPair)?'pinned':'link';
  }else if(savedPair){kind='pinned';slots=savedPair;}else slots=dailyPair();
- if(from&&asked.left&&Object.values(slots).includes(asked.left)&&!(kind==='pinned'&&names[asked.left]===from))gift={city:asked.left,name:from};
+ if(from&&asked.left&&Object.values(slots).includes(asked.left)&&brought?.kind!=='carry'&&!(brought&&!invited)&&(invited||!(kind==='pinned'&&names[asked.left]===from)))gift={city:asked.left,name:from};
  const nameOf=city=>WindowNames.title(gift?.city===city?gift.name:names[city]);
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
  function showPair(){if(only)return;const pair=shownPair(),side=sideOf(dailySlot);
-  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
+  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);url.searchParams.delete('openExternalBrowser');if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
   for(const key of keys)$(key+'-city').value=kind==='daily'&&key===side?'daily':pair[key];}
  function savePair(){dropGift();if(kind==='daily')write(PREF,{mode:'daily',host,side:sideOf(dailySlot),...(bookmark?{bookmark}:{})});else if(kind==='pinned')write(PREF,{mode:'pinned',...shownPair()});showPair();}
 
  // Time: live follows the clock, tour passes a day in two minutes, preview is a glance.
  let instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),windows={};
- for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf});
+ for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf,lampOf});
+ function lampOf(city){
+  const here=lit.filter(l=>l.city===city).map(l=>({l,now:Lights.state(l,Date.now())})).filter(x=>x.now).sort((a,b)=>b.now.on-a.now.on||b.l.seen-a.l.seen)[0];
+  return here?{on:here.now.on,text:nameOf(city)&&!crowded(here.l)?here.now.text:who(here.l)+here.now.text}:null;
+ }
+ const crowded=l=>lit.filter(x=>x.joined&&x.city===l.city).length>1,who=l=>(!crowded(l)&&names[l.city])||l.name||C[l.city]?.name||'對方';
  const each=fn=>{for(const slot of keys)fn(windows[slot],slot);};
  function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));}
  function loadSlot(slot){windows[slot].load(slots[slot],{daily:kind==='daily'&&slot===dailySlot});}
@@ -53,10 +61,11 @@
  const panelOpen=()=>!$('about').hidden||keys.some(slot=>windows[slot].isPanelOpen());
  function wake(){care?.activity();armReturn();clearTimeout(aboutTimer);if(panelOpen())aboutTimer=setTimeout(()=>{closePanels();setAbout(false);},20000);
   document.body.classList.remove('quiet-idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(panelOpen()||cards?.isOpen()||document.querySelector(':focus-visible'))return;document.body.classList.add('quiet-idle');},4500);}
- function setAbout(open){if(open)fillNames();if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
+ function setAbout(open){if(open)fillNames();if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){if(lit.length)listLights();ui();$('close-about').focus();}else $('about-button').focus();wake();}
  function ui(){
   if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
   text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live');
+  const away=lit.find(l=>l.city&&!Object.values(slots).includes(l.city)&&lampOf(l.city));$('light-chip').hidden=!away;if(away){const {text:t}=lampOf(away.city);text('light-chip',t.startsWith(who(away))?t:who(away)+t);}
   each((w,slot)=>{const side=sideOf(slot);if(!only)text(side+'-name-city',C[slots[slot]].name);text(side+'-hold',w.held?'恢復換景':'固定此景');attr(side+'-hold','aria-pressed',w.held);});
   const local=new Date(instant),minutes=local.getHours()*60+local.getMinutes();if(!scrubTimer&&!$('about').hidden)$('scrub').value=minutes;text('scrub-time',mode==='live'?'此刻':SceneWindow.clock(minutes));
  }
@@ -93,8 +102,8 @@
   if(event.ctrlKey||event.metaKey||event.altKey||event.target?.closest?.('button,a,input,select,summary'))return;const key=event.key.toLowerCase();
   if(key==='arrowright'){event.preventDefault();next(active);}else if(key==='h'){windows[active].hold();ui();}else if(key==='f')fullscreen();});
  document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('pointerdown',wake,{passive:true});document.addEventListener('focusin',wake);
- document.addEventListener('visibilitychange',()=>{previous=0;awake.update();if(document.hidden)cards.flush();else each(w=>w.refreshWeather());});
- window.addEventListener('online',()=>each(w=>w.retry()));const measure=()=>each(w=>w.resize());window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
+ document.addEventListener('visibilitychange',()=>{previous=0;awake.update();if(document.hidden)cards.flush();else{each(w=>w.refreshWeather());if(lit.length)lights.returned();}});
+ window.addEventListener('online',()=>{each(w=>w.retry());if(lit.length)lights.refresh();});const measure=()=>each(w=>w.resize());window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
 
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}
@@ -105,25 +114,73 @@
  function fillNames(){if(only)return;for(const side of keys)$(side+'-name').value=names[slots[shown()[keys.indexOf(side)]]]||'';}
  if(!only)for(const side of keys)$(side+'-name').addEventListener('change',()=>{const city=slots[shown()[keys.indexOf(side)]],name=WindowNames.clean($(side+'-name').value);if(name)names[city]=name;else delete names[city];WindowNames.save(names);fillNames();each(w=>w.relabel());wake();});
  const mine=()=>{const home=DayPlan.home();return kind==='daily'?host:Object.values(slots).includes(home)?home:shownPair().right;};
- const SIGN='quiet-hours.signature.v1';$('share-name').value=WindowNames.clean(read(SIGN));
- function prepareShare(){$('share-city').value=mine();}prepareShare();
- async function shareWindow(){
+ $('share-name').value=WindowNames.clean(read(SIGN));
+ function prepareShare(){$('share-city').value=lit[0]?.mine||mine();}prepareShare();
+ async function shareWindow(withLight=false){
   const name=WindowNames.clean($('share-name').value),city=cityOf($('share-city').value);wake();
   if(!name){text('share-note','先寫下你的名字，對方才知道是誰的窗。');$('share-name').focus();return;}
   write(SIGN,name);const pair=Object.values(slots),theirs=kind!=='daily'&&pair.includes(city)?pair.find(c=>c!==city):null;
-  const url=WindowNames.link(new URL(base||'./',location.href),{mine:city,theirs,from:name});
-  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'兩地之間',text:WindowNames.title(name)+'，看得見'+C[city].name+'此刻的天色。',url});text('share-note','');return;}catch(error){if(error?.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(url);text('share-note','連結已複製，貼給對方就可以。');}catch{text('share-note','請複製這個連結：'+url);}
+  let url=WindowNames.link(new URL(base||'./',location.href),{mine:city,theirs,from:name}),lamp=null;
+  if(withLight&&!lights){text('share-note','這個瀏覽器還不能互相亮燈，可以先只傳窗。');return;}
+  if(withLight&&lights.full()){text('share-note','最多 '+Lights.MAX+' 盞燈，先收掉一盞。');return;}
+  if(withLight){lamp=lights.invite(city);url=Lights.inviteLink(url,lamp.secret);lights.refresh();}
+  const sent=lamp?'對方收下後，燈就接上了。':'';
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'兩地之間',text:WindowNames.title(name)+'，看得見'+C[city].name+'此刻的天色。',url});text('share-note',sent);return;}catch(error){if(error?.name==='AbortError'){if(lamp)lights.leave(lamp.secret);return;}}}
+  try{await navigator.clipboard.writeText(url);text('share-note',sent?'連結已複製，貼給對方。'+sent:'連結已複製，貼給對方就可以。');}catch{text('share-note','請複製這個連結：'+url);}
  }
- $('share-window').addEventListener('click',shareWindow);
+ $('share-window').addEventListener('click',()=>shareWindow());$('share-light').addEventListener('click',()=>shareWindow(true));
+ // A new name or a move to another city follows to the other side by itself.
+ function tellThem(){text('share-note',lit.some(l=>l.joined)?'對方那邊也會跟著改。':'');}
+ $('share-name').addEventListener('change',()=>{write(SIGN,WindowNames.clean($('share-name').value));if(lit.length){lights.refresh();tellThem();}});
+ $('share-city').addEventListener('change',()=>{const city=cityOf($('share-city').value);if(city&&lit.length){lights.moved(city);tellThem();}});
  function dropGift(){if(!gift)return;gift=null;$('gift').hidden=true;each(w=>w.relabel());}
  let giftKept=false;
- function showGift(){if(!gift)return;text('gift-text',gift.name+'把'+C[gift.city].name+'的窗傳給你。那裡現在是 '+SceneWindow.clock(M.minute(gift.city,Date.now()))+'。');$('gift').hidden=false;}
+ function showGift(){if(!gift)return;text('gift-text',gift.name+'把'+C[gift.city].name+'的窗傳給你。那裡現在是 '+SceneWindow.clock(M.minute(gift.city,Date.now()))+'。'+(invited?'也想和你互相亮燈：你們誰打開窗，對方那邊就亮起一盞燈，也看得到今天或昨天來過。隨時可以收掉。':''));$('gift-light').hidden=!invited;if(invited)text('gift-keep','只留下窗');$('gift').hidden=false;}
+ function keepGift(){giftKept=true;names[gift.city]=gift.name;WindowNames.save(names);kind='pinned';savePair();$('gift').hidden=false;$('gift-light').hidden=true;sync();ui();wake();}
+ $('gift-light').addEventListener('click',async()=>{
+  const {name,city}=gift;keepGift();$('gift-keep').hidden=true;$('gift-later').hidden=true;text('gift-text','正在點燈…');
+  const home=mine(),how=await lights.join({secret:invited,name,city},home),signed=Boolean(WindowNames.clean(read(SIGN)));
+  text('gift-text',how==='ok'?'燈接上了，'+name+'看得到你在'+C[home].name+'的窗。'+(signed?'':'留個名字，對方就知道是你。'):how==='later'?'窗留下了。燈暫時點不亮，稍後會自己再試。':how==='taken'?'窗留下了，但這盞燈已經有人點了。請'+name+'再傳一次連結。':'窗留下了，但這盞燈還沒準備好，或已經收掉。請'+name+'再傳一次連結。');
+  $('gift-later').hidden=false;if(how==='ok'&&!signed){$('gift-keep').hidden=false;text('gift-keep','寫名字');text('gift-later','先不用');}else text('gift-later','好');wake();});
  $('gift-keep').addEventListener('click',()=>{
   if(giftKept){$('gift').hidden=true;setAbout(true);$('names').open=true;prepareShare();$('share-name').focus();return;}
-  giftKept=true;names[gift.city]=gift.name;WindowNames.save(names);kind='pinned';savePair();$('gift').hidden=false;text('gift-text','留下了，以後打開都看得見。也把你的窗傳回去嗎？');text('gift-keep','傳回去');text('gift-later','先不用');sync();ui();wake();});
- $('gift-later').addEventListener('click',()=>{$('gift').hidden=true;if(!giftKept){gift=null;giftSeen();}wake();});
+  keepGift();text('gift-text','留下了，以後打開都看得見。也把你的窗傳回去嗎？');text('gift-keep','傳回去');text('gift-later','先不用');});
+ $('gift-later').addEventListener('click',()=>{$('gift').hidden=true;if(!giftKept){gift=null;giftSeen();}tell();wake();});
  function giftSeen(){showPair();each(w=>w.relabel());}
+
+ // One small box says what happened to a lamp; the next one waits its turn.
+ const notes=[];let note=null;
+ function tell(next){if(next)notes.push(next);if(note||!$('gift').hidden||!notes.length)return;note=notes.shift();text('light-text',note.text);text('light-yes',note.yes||'好');$('light-no').hidden=!note.no;text('light-no',note.no||'');$('light-note').hidden=false;}
+ function closeNote(act){const done=note;note=null;$('light-note').hidden=true;if(act)done?.act?.();tell();wake();}
+ $('light-yes').addEventListener('click',()=>closeNote(true));$('light-no').addEventListener('click',()=>closeNote(false));
+ // Puts someone's city in the window that is not your own.
+ function openWindow(l){if(!l.city||Object.values(slots).includes(l.city))return;const own=Object.values(slots).includes(l.mine)?l.mine:mine(),slot=keys.find(k=>slots[k]!==own);kind='pinned';setSlot(slot,l.city);savePair();closeOffer();sync();ui();wake();}
+ $('light-chip').addEventListener('click',()=>{const l=lit.find(x=>x.city&&!Object.values(slots).includes(x.city)&&lampOf(x.city));if(l)openWindow(l);});
+ function showLights(news=[]){
+  lit=lights.list();for(const {kind:what,light:l,before} of news){
+   if(what==='gone')tell({text:'和'+who(l)+'的燈已經收起來了。窗還在。'});
+   else{const moved=what==='moved';
+    // Their name moves along, unless someone else you share a lamp with lives there.
+    if(moved&&names[before]&&!lit.some(x=>x.city===before)){names[l.city]??=names[before];delete names[before];WindowNames.save(names);if(!$('about').hidden)fillNames();}
+    if(l.city&&l.name&&!names[l.city]){names[l.city]=l.name;WindowNames.save(names);if(!$('about').hidden)fillNames();}
+    const shownNow=!l.city||Object.values(slots).includes(l.city);tell({text:who(l)+(moved?'現在在'+C[l.city].name+'。':'收下了你的窗，燈接上了。'),...(shownNow?{}:{yes:'打開'+C[l.city].name+'的窗',no:'先不用',act:()=>openWindow(l)})});}
+  }
+  each(w=>w.relabel());listLights();ui();
+ }
+ function listLights(){
+  const box=$('lights');box.hidden=!lit.length;if(!lit.length||$('about').hidden)return;
+  const make=(tag,words)=>{const node=document.createElement(tag);node.textContent=words;return node;};
+  box.replaceChildren(...lit.map(l=>{
+   const row=make('li',''),now=Lights.state(l,Date.now()),end=make('button',l.joined?'收掉':'取消');end.type='button';
+   row.append(make('span',l.joined?[who(l),C[l.city]?.name,now?.text].filter((x,i,all)=>x&&all.indexOf(x)===i).join(' · '):l.side==='b'?'等著接上…':'等對方收下'+(l.at?' · '+new Intl.DateTimeFormat('zh-TW',{month:'long',day:'numeric'}).format(l.at)+'傳出':'')));
+   if(l.joined){const move=make('button','另一個裝置');move.type='button';move.title='複製連結，在你的另一個瀏覽器也看得到這盞燈';
+    move.addEventListener('click',async()=>{const url=Lights.carryLink(new URL(base||'./',location.href),l,WindowNames.clean(read(SIGN)));wake();try{await navigator.clipboard.writeText(url);text('share-note','連結已複製。請只在你自己的另一個裝置打開。');}catch{text('share-note','請只在你自己的另一個裝置打開：'+url);}});row.append(move);}
+   let sure=false;end.addEventListener('click',()=>{wake();if(l.joined&&!sure){sure=true;end.textContent='確定收掉？';return;}lights.leave(l.secret);});
+   row.append(end);return row;}));
+ }
+ if(brought?.kind==='carry'&&!lights.has(brought.secret))tell({text:'要在這個瀏覽器也亮起和'+(brought.name||'對方')+'的燈嗎？只有這是你自己傳給自己的連結，才按「好」。',no:'先不用',act(){
+  if(brought.from&&!read(SIGN)){write(SIGN,brought.from);$('share-name').value=brought.from;}if(brought.name&&brought.city&&!names[brought.city]){names[brought.city]=brought.name;WindowNames.save(names);}
+  lit=[...lit,brought];openWindow(brought);lights.carry(brought);}});
 
  // Music, the sound outside the windows, and one timer that may lower both.
  const sound=(()=>{let player=null,share=1;const outside=Surround.create(),OUT='quiet-hours.outside.v1',kept=read(OUT);
@@ -173,6 +230,7 @@
  cards=Postcard.attach({base,today:()=>DayPlan.calendarDay(),snapshot,isLive:()=>mode==='live',wake,onOpen(){setAboutQuietly();closePanels();closeOffer();}});
  function setAboutQuietly(){$('about').hidden=true;attr('about-button','aria-expanded',false);}
  setMotion();each((w,slot)=>{w.resize();loadSlot(slot);});sync();showPair();offerDaily();showGift();awake.update();
+ if(lights){if(lit.length)lights.refresh();setInterval(()=>{if(lit.length&&!document.hidden&&!timer.isAsleep())lights.refresh();},Lights.EVERY);}
  Visit.send(Visit.record(today,{existing:Boolean(saved||oldPair)}));
  ui();wake();requestAnimationFrame(frame);
 })();

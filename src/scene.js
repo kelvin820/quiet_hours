@@ -17,7 +17,7 @@ globalThis.SceneWindow=(()=>{
  function trace(ctx,points,w,h){points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h));ctx.closePath();}
  function clip(ctx,regions,w,h){ctx.beginPath();for(const points of regions)trace(ctx,points,w,h);ctx.clip();}
 
- function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>''}={}){
+ function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>'',lampOf=()=>null}={}){
   const parts={},part=name=>parts[name]??=root.querySelector('[data-part="'+name+'"]');
   const setText=(name,value)=>{if(part(name).textContent!==value)part(name).textContent=value;};
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
@@ -94,7 +94,7 @@ globalThis.SceneWindow=(()=>{
 
   // A window named after someone shows that name, with the city in the line beside it.
   const cityLabel=()=>nameOf(city)||CityCatalog[city].name;
-  function relabel(){if(!city)return;setText('city',cityLabel());root.setAttribute('aria-label',cityLabel()+' · '+scenes.length+' 景');paint();if(current)label();}
+  function relabel(){if(!city)return;const lamp=lampOf(city);part('lamp').hidden=!lamp;setText('lamp-text',lamp?.text||'');root.classList.toggle('lit',lamp?.on===true);setText('city',cityLabel());root.setAttribute('aria-label',cityLabel()+' · '+scenes.length+' 景');paint();if(current)label();}
 
   // The weather is always today's, but sun or moon follows the moment on the clock.
   const isDay=()=>sunUp??reading.isDay;
