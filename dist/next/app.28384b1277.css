@@ -89,3 +89,10 @@ body.care-rest::after{content:"";position:fixed;inset:0;z-index:2147483647;backg
 #relay-chip{max-width:52vw;padding:0 14px;overflow:hidden;text-overflow:ellipsis;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#f2d79a}
 #relay h2{margin:0;font-size:15px;font-weight:600;letter-spacing:1px;color:#f2d79a}#relay ol{list-style:none;margin:0 0 6px;padding:0;font-size:13px;line-height:2}#relay time{display:inline-block;min-width:96px;font-variant-numeric:tabular-nums;color:#c6cfbf}#relay .passed{opacity:.6}#relay details{border:0;padding:0}
 @media(prefers-reduced-motion:reduce){.eve-big.year{animation:none}}
+/* The day two people meet: one window over both, and until then a quiet line where the buttons rest. */
+#together{position:absolute;inset:0;z-index:14;overflow:hidden;opacity:0;pointer-events:none;transition:opacity 2.4s ease}#together[hidden]{display:none}.together #together{opacity:1}
+#meet-line{position:absolute;z-index:16;left:50%;bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 10px);margin:0;transform:translateX(-50%);color:#fff8e9;font-size:14px;letter-spacing:3px;text-indent:3px;white-space:nowrap;text-shadow:0 1px 10px #14201d,0 0 3px #14201d99;opacity:0;pointer-events:none;transition:opacity 1.2s}.quiet-idle #meet-line{opacity:.85}
+#meet-chip{padding:0 14px;font-size:13px;white-space:nowrap;color:#f2d79a}#meet h2{margin:0;font-size:15px;font-weight:600;letter-spacing:1px;color:#f2d79a}#meet input[type=date]{color-scheme:dark}
+.quiet-idle .told .scene-story p{opacity:1}.told .scene-story [data-part=title]{max-width:30em}
+@media(prefers-reduced-motion:reduce){#together,#meet-line{transition:none}}
+.told .scene-story::before{background:radial-gradient(closest-side,rgba(20,32,29,max(var(--veil),.6)) 66%,rgba(20,32,29,0))}.ink.told .scene-story::before{background:radial-gradient(closest-side,rgba(244,240,226,max(var(--veil),.74)) 66%,rgba(244,240,226,0))}

@@ -27,10 +27,10 @@ test('each city file is complete, so a new city needs no other edits',()=>{
  }
 });
 test('the page offers every city and only loads files that exist',async()=>{
- const page=files['next/index.html'];for(const {id} of cities){  for(const p of [page,files['index.html'],files['two-cities/index.html']])assert.equal(p.split('<option value="'+id+'">').length,4);assert.ok(page.includes('href="?city='+id+'"'));}
+ const page=files['next/index.html'];for(const {id} of cities){  for(const p of [page,files['index.html'],files['two-cities/index.html']])assert.equal(p.split('<option value="'+id+'">').length,5);assert.ok(page.includes('href="?city='+id+'"'));}
  for(const [html,at] of [[page,'next/'],[files['index.html'],''],[files['two-cities/index.html'],'two-cities/']]){assert.doesNotMatch(html,/\{\{|iframe/);assert.equal(html.includes('noindex'),at!=='');for(const [,link] of html.matchAll(/(?:src|href)="([^"?#:]+(?:\.\w+|gallery\/))"/g))await stat(new URL(link,dist(at)));}
  // Parts the window component asks for must exist in both windows.
- const source=await readFile(new URL('../src/scene.js',import.meta.url),'utf8');for(const [,name] of source.matchAll(/(?:part|setText)\('([\w-]+)'/g))assert.equal(page.split('data-part="'+name+'"').length,3,name);
+ const source=await readFile(new URL('../src/scene.js',import.meta.url),'utf8');for(const [,name] of source.matchAll(/(?:part|setText)\('([\w-]+)'/g))assert.equal(page.split('data-part="'+name+'"').length,4,name);
  const player=await readFile(new URL('../src/player.js',import.meta.url),'utf8');for(const [,id] of player.matchAll(/(?:\$|text|attr)\('([\w-]+)'/g))assert.equal(page.split('id="'+id+'"').length,2,id);
 });
 test('old city and airport names still lead to the right city',async()=>{

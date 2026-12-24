@@ -17,17 +17,17 @@ globalThis.SceneWindow=(()=>{
  function trace(ctx,points,w,h){points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h));ctx.closePath();}
  function clip(ctx,regions,w,h){ctx.beginPath();for(const points of regions)trace(ctx,points,w,h);ctx.clip();}
 
- function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>''}={}){
+ function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>'',lineOf=()=>'',together=false}={}){
   const parts={},part=name=>parts[name]??=root.querySelector('[data-part="'+name+'"]');
   const setText=(name,value)=>{if(part(name).textContent!==value)part(name).textContent=value;};
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
   let instant=Date.now(),sunUp=null,minute=0,index=0,held=false,wanted=null,visiting=null,request=0,weatherMode='auto';
   let current=null,previous=null,effectTime=0,weather={rain:0,cloud:0,snow:0,fog:0},moving=true;
-  let fire=0;let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
+  let fire=0,told='';let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
   const images=new Map();
 
   // The same names the earlier pages used, so kept scenes and weather carry over.
-  const storageKey=()=>'quiet-hours.'+city+'-eight.v2'+(whole?'':daily?'.daily':'.paired');
+  const storageKey=()=>'quiet-hours.'+city+'-eight.v2'+(whole?'':together?'.together':daily?'.daily':'.paired');
   function save(){try{localStorage.setItem(storageKey(),JSON.stringify({held,index,weatherMode,keep:1}));}catch{}}
   function restore(){
    held=false;weatherMode='auto';let saved=null;try{saved=JSON.parse(localStorage.getItem(storageKey()));}catch{}
@@ -42,7 +42,12 @@ globalThis.SceneWindow=(()=>{
   // Around midnight on New Year's Eve the window shows the city's widest night sky.
   const tonight=()=>NewYear.scene(city,instant)??indexNow();
   const size=()=>[root.clientWidth,root.clientHeight];
-  const place=scene=>layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
+  // On the day two people meet one painting fills the whole screen, moved so that its cat stays in view.
+  function around(scene){
+   const [cw,ch]=size(),{w,h}=layout(cw,ch),[x0,y0,x1,y1]=masks[scene.id].cat,at=(middle,full,view,spot)=>full-view<1?.5:Math.max(0,Math.min(1,(middle*full-view*spot)/(full-view)));
+   return layout(cw,ch,{fx:at((x0+x1)/2,w,cw,.5),fy:at((y0+y1)/2,h,ch,.68)});
+  }
+  const place=scene=>together?around(scene):layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
   const neededWidth=scene=>widthFor(place(scene).w,devicePixelRatio||1);
   function loadImage(i){
    const scene=scenes[i],key=city+'/'+scene.id+'/'+neededWidth(scene);if(images.has(key))return images.get(key);
@@ -140,7 +145,9 @@ globalThis.SceneWindow=(()=>{
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
    setText('clock',clock(minute));setText('date',(nameOf(city)?CityCatalog[city].name+' · ':'')+dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
    const eve=NewYear.words(city,instant);root.classList.toggle('eve',Boolean(eve));part('big').hidden=!eve?.big;if(eve?.big){setText('big-text',eve.big);setText('big-note',eve.note||'');part('big').classList.toggle('year',Boolean(eve.note));}
-   setText('title',eve?.title||scene.title);setText('place',scene.place);setText('caption',scene.caption);
+   const line=eve?'':lineOf(city,root.classList.contains('compact'));root.classList.toggle('told',Boolean(line));setText('title',eve?.title||line||scene.title);
+   // A longer sentence covers more of the painting, so its backing is chosen again.
+   if(line!==told){told=line;if(seen)label();}setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
    setText('weather',weatherMode!=='auto'?'示範 · '+{sun:night?'晴夜':'晴天',cloud:'多雲',rain:'下雨'}[weatherMode]:reading?(reading.stale?'舊資料 · ':'')+Math.round(reading.temperature)+'° · '+now.label:weatherFailed?'天氣暫不可用':'天氣連線中…');
