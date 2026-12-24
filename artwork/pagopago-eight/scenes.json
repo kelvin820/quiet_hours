@@ -1,0 +1,47 @@
+{
+ "city": "美屬薩摩亞",
+ "english": "Samoa",
+ "country": "美屬薩摩亞 American Samoa",
+ "zone": "Pacific/Pago_Pago",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/11-noumea-pagopago.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Calm means plain painted sky, ceiling or wall, never an erased area: trunks, branches, walls and roofs that reach it continue naturally out of the frame; nothing is chopped off, fades out or dissolves into the sky. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nPAGO PAGO, TUTUILA, AMERICAN SAMOA, in the warm RAINY SEASON: steep jungle-green mountains straight above a deep harbor, washed air after showers, open-sided family houses. Respectful ordinary village life. No fire dancers, tattoos, tiki masks, kava ceremony, resort or grass skirts.",
+ "scenes": [
+  {
+   "id": "morning",
+   "time": "08:00",
+   "title": "房子沒有牆，早晨直接走進來",
+   "place": "村落意象 · 開放式茅頂屋",
+   "caption": "風、鳥叫、鄰居，都不用敲門。",
+   "cat": "橘貓在草蓆上伸懶腰，前腳往前，尾巴翹起",
+   "prompt": "08:00 inside the edge of an open-sided SAMOAN FALE, looking diagonally out. STRUCTURE: smooth round wooden posts and a high oval thatched roof with neat lashings, rolled woven blinds at the top. RIGHT-BACK: a bright green lawn, breadfruit trees and a steep complete jungle mountain at x50-84%, y20-41%, morning mist lifting. LEFT: one low wooden chest with a folded plain blue cloth and a bunch of green bananas. ONE small ORANGE cat STRETCHING on a large pale woven pandanus mat at x46%, y65%, front legs forward, hips up, complete tail curved high. NO people, ceremonial objects, flowers garlands, furniture set, lettering. Bottom: pandanus mat and smooth pale coral-pebble floor edge."
+  },
+  {
+   "id": "afternoon",
+   "time": "15:00",
+   "title": "雨下完了，芋頭葉還捧著水",
+   "place": "山坡意象 · 芋頭田小徑",
+   "caption": "十分鐘的雨，一整個下午的涼。",
+   "cat": "灰貓坐在小徑石頭上，抬頭看葉子上的水珠，尾巴收在旁邊",
+   "prompt": "15:00 on a hillside TARO PATCH above PAGO PAGO just after a shower. LEFT AND RIGHT at uneven depths: big heart-shaped TARO leaves with round beads of water, dark wet soil between volcanic stones, a banana plant at right. BACK-RIGHT: overlapping steep emerald ridges with low white cloud and a small glimpse of silver harbor at x52-82%, y24-40%. A simple digging stick and woven coconut-leaf basket at far left. ONE small solid GRAY cat SITTING on a broad flat dry-topped path stone at x46%, y64%, head tilted toward a drop on a leaf tip, complete tail tucked neatly beside it. NO people, rainbow, hut, flowers mass, rain streaks. Bottom: narrow path of flat dark basalt stones and wet earth."
+  },
+  {
+   "id": "sunset",
+   "time": "18:45",
+   "title": "山把港口抱住，天就慢慢暗了",
+   "place": "帕果帕果意象 · 港灣黃昏",
+   "caption": "船進來的時候，全村都知道。",
+   "cat": "虎斑貓趴在岸邊矮石牆上，頭轉向港口，尾巴垂在牆前",
+   "prompt": "18:45 on the shore of PAGO PAGO HARBOR, AMERICAN SAMOA. BACK: the complete steep flat-shouldered RAINMAKER MOUNTAIN, dark green-blue at x44-84%, y19-41%, with one cloud on its top; long narrow harbor in rose, copper and slate, two small complete fishing boats. LEFT: a coconut palm and a hand-built black lava-stone landing. FOREGROUND: a broad low sea wall of basalt set diagonally. ONE small TABBY cat LYING on the wide flat wall top at x46%, y61%, head turned to the harbor, complete tail hanging down on our side. NO people, cruise ship, cannery, flags, writing, bench or resort. Bottom: short damp grass and scattered smooth coral pebbles."
+  },
+  {
+   "id": "evening",
+   "time": "20:00",
+   "title": "雨打在鐵皮上，家裡就更像家",
+   "place": "住家意象 · 門口的燈與雨棚",
+   "caption": "拖鞋排好，今天就到這裡。",
+   "cat": "黑白貓坐在門前乾的木地板上看著外面，尾巴繞住腳",
+   "prompt": "20:00 at the front of a small AMERICAN SAMOAN FAMILY HOUSE. RIGHT: pale-turquoise wooden wall, a screen door with warm room light and one bare porch bulb. ABOVE: a simple corrugated-metal rain canopy on painted posts, drops only as a wet shine on its edge. LEFT-BACK: dark banana leaves, wet path, a neighbor's open fale with small amber light at x20-46%, y30-44%, and a steep mountain outline. By the wall: three pairs of plain sandals and a tin basin. ONE small BLACK-AND-WHITE cat SITTING on the dry porch boards at x47%, y65%, looking out, complete tail around its paws. NO people, painted rain, torches, lettering, rocking chair, flower garlands. Bottom: worn blue-gray painted porch boards, dry and simple."
+  }
+ ]
+}

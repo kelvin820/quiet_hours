@@ -17,7 +17,7 @@ function boot({stored={},size=[960,1080],ratio=1,whole=false,code=71,extra=''}={
   const picked=[],w=context.SceneWindow.create(root,{whole,reduced:()=>true,onPick:i=>picked.push(i)});
   return {w,root,parts,images,timers,errors,picked,api:context.SceneWindow,fail:v=>failing=v,saved:k=>JSON.parse(store.get(k)??'null'),scene:()=>parts.scenery.children.at(-1)?.dataset.scene};
 }
-const at=iso=>Date.parse(iso),NOON=at('2026-12-22T04:30:00Z'); // 12:30 in Shanghai
+const at=iso=>Date.parse(iso),NOON=at('2026-12-22T04:30:00Z'); // 12:30 in Hong Kong and Shanghai
 
 test('the painting covers half a screen, or is shown whole for one city',()=>{
  const {api}=boot(),close=(a,b)=>assert.ok(Math.abs(a-b)<.01,a+' '+b);
@@ -25,7 +25,7 @@ test('the painting covers half a screen, or is shown whole for one city',()=>{
  const low=api.layout(1280,1080,{fy:.8});assert.ok(low.y<0&&low.y>=-(low.h-1080)/2);assert.equal(api.widthFor(960,1),960);assert.equal(api.widthFor(960,1.5),1182);assert.equal(api.widthFor(390,2),960);
 });
 test('a window follows the time it is given and labels itself',async()=>{
- const {w,parts,scene,root,errors}=boot();w.load('shanghai');w.update(NOON);await flush();assert.equal(scene(),'noon');assert.equal(parts.clock.textContent,'12:30');assert.equal(parts.city.textContent,'上海');assert.match(parts.date.textContent,/12月22日/);assert.equal(parts.weather.textContent,'3° · 下雪');assert.equal(root.classList.contains('tucked'),false);assert.equal(root.dataset.weather,'snow');assert.ok(root.classList.contains('ink'));
+ const {w,parts,scene,root,errors}=boot();w.load('hongkong');w.update(NOON);await flush();assert.equal(scene(),'noon');assert.equal(parts.clock.textContent,'12:30');assert.equal(parts.city.textContent,'香港');assert.match(parts.date.textContent,/12月22日/);assert.equal(parts.weather.textContent,'3° · 下雪');assert.equal(root.classList.contains('tucked'),false);assert.equal(root.dataset.weather,'snow');assert.ok(root.classList.contains('ink'));
  assert.deepEqual(JSON.parse(JSON.stringify(w.status())),{index:4,held:false,effect:'snow',weather:{t:3,code:71,day:false}});w.update(at('2026-12-22T14:00:00Z'));await flush();assert.equal(scene(),'evening');assert.equal(parts.scenery.children.length,2);assert.deepEqual(errors,[]);
 });
 test('a held scene stays while the clock runs, survives a reload, and can be released',async()=>{
