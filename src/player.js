@@ -4,7 +4,7 @@
  const params=new URLSearchParams(location.search),only=cityOf(params.get('city')),keys=only?['left']:['left','right'],other=slot=>slot==='left'?'right':'left';
  const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}},write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
  const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;},attr=(id,key,value)=>{value=String(value);if($(id).getAttribute(key)!==value)$(id).setAttribute(key,value);};
- document.body.classList.toggle('single',Boolean(only));if(only)$('right').remove();
+ document.body.classList.toggle('single',Boolean(only));if(only){$('right').remove();$('together').remove();}
 
  // Which two cities. daily: one window shows a random city, another one on every visit and every midnight. pinned: the visitor chose both.
  // link: the address names a pair, shown for this visit without changing a choice.
@@ -23,7 +23,8 @@
   if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)]);}
   kind=samePair(slots,savedPair)?'pinned':'link';
  }else if(savedPair){kind='pinned';slots=savedPair;}else slots=dailyPair();
- if(from&&asked.left&&Object.values(slots).includes(asked.left)&&!(kind==='pinned'&&names[asked.left]===from))gift={city:asked.left,name:from};
+ if(from&&asked.left&&Object.values(slots).includes(asked.left)&&!(kind==='pinned'&&names[asked.left]===from))gift={city:asked.left,name:from,meet:WindowNames.meeting(location.hash)};
+ let meeting=only?null:Meeting.load();const meet=()=>gift?.meet||meeting;
  const nameOf=city=>WindowNames.title(gift?.city===city?gift.name:names[city]);
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
  function showPair(){if(only)return;const pair=shownPair(),side=sideOf(dailySlot);
@@ -34,9 +35,37 @@
  // Time: live follows the clock, tour passes a day in two minutes, preview is a glance.
  let rehearsalEnd=0,instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),windows={};
- for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf});
+ for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf,lineOf:(city,short)=>farLine(slot,city,short)});
+ // The person on the other side: a named window first, else the other half of a chosen pair. A random city has nobody to call.
+ let farKept='',farText='';
+ function farLine(slot,city,short){
+  if(only||mode!=='live'||following)return '';const home=DayPlan.home(),known=c=>gift?.city===c?gift.name:names[c],away=keys.map(k=>slots[k]).filter(c=>c!==home&&(known(c)||kind!=='daily')),far=away.find(known)||away[0];
+  if(city!==far)return '';const now=new Date(instant),weather=windows[slot]?.status()?.weather||null,key=[city,known(city),short,Math.floor(instant/60000),JSON.stringify(weather)].join();if(key===farKept)return farText;
+  const day=DayPlan.dayIn(city,instant),sun=DayPlan.sun(day,C[city].point),at=v=>v===undefined?null:M.minute(city,v);farKept=key;
+  return farText=FarLine.say({name:known(city)||C[city].name,here:now.getHours()*60+now.getMinutes(),there:Math.floor(M.minute(city,instant)),rise:at(sun?.rise),set:at(sun?.set),weather,short});
+ }
+ // The day two people meet: a third window fades in over both, and the line between them is gone.
+ let joined=null,apart=false,peekUntil=0;
+ const phase=()=>{const m=only?null:meet();return m?Meeting.state(m,Date.now()).phase:'';};
+ const placeToMeet=()=>cityOf($('meet-city').value)||meet()?.city||mine();
+ function joinWindows(){
+  if(only)return;const peek=Date.now()<peekUntil,want=peek||(phase()==='now'&&!apart),city=peek?placeToMeet():meet()?.city;if(!want&&!joined)return;
+  if(want&&!joined){joined=SceneWindow.create($('together'),{base,together:true,reduced:()=>reducedMotion.matches});joined.setMotion($('motion').checked);}
+  if(want){if($('together').hidden){$('together').hidden=false;joined.resize();}if(joined.city!==city)joined.load(city,{});joined.update(instant);}
+  if(document.body.classList.contains('together')!==want){$('together').getBoundingClientRect?.();document.body.classList.toggle('together',want);joinedAt=want?Date.now():0;if(!want)setTimeout(()=>{if(!document.body.classList.contains('together'))$('together').hidden=true;},reducedMotion.matches?0:2600);}
+ }
+ // Once the third window has fully covered the others there is no need to paint them.
+ let joinedAt=0;const settled=()=>{if(!joinedAt)joinedAt=Date.now();return Date.now()-joinedAt>4000;};
+ const isJoined=()=>document.body.classList.contains('together');
+ function separate(){peekUntil=0;if(phase()==='now')apart=true;joinWindows();}
+ function meetUi(){
+  if(only)return;const m=meet(),said=m?Meeting.words(m,Date.now()):'',now=phase()==='now';$('meet-chip').hidden=$('meet-line').hidden=!said;text('meet-chip',now&&apart?said+' · 合成一扇窗':now?said+' · 看兩扇窗':said);text('meet-line',said);
+  if($('about').hidden)return;const old=m&&!said;$('meet-clear').hidden=!m||Boolean(old);$('meet-share').hidden=!said;
+  text('meet-text',!m?'填一個日期，兩扇窗會陪你們數日子。到了那天，中間的線會消失，變成同一扇窗。':old?'上次在'+C[m.city].name+'見面，是 '+Meeting.dateText(m)+'。下次是什麼時候？':Meeting.dateText(m)+'，在'+C[m.city].name+'。'+said+'。');
+ }
+ function fillMeet(){if(only)return;const m=meet(),live=m&&Meeting.words(m,Date.now()),city=live?m.city:mine();$('meet-from').value=live?m.from:'';$('meet-to').value=live&&m.to!==m.from?m.to:'';$('meet-city').value=city;$('meet-from').min=$('meet-to').min=Meeting.today(city,Date.now());}
  const each=fn=>{for(const slot of keys)fn(windows[slot],slot);};
- function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));}
+ function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));joinWindows();}
  function loadSlot(slot){windows[slot].load(slots[slot],{daily:kind==='daily'&&slot===dailySlot});}
  function setSlot(slot,city){if(slots[slot]===city)return;slots[slot]=city;loadSlot(slot);}
  function startDaily(slot,nextHost){const stay=kind==='daily'&&slots[slot]!==nextHost;kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
@@ -66,10 +95,10 @@
  const panelOpen=()=>!$('about').hidden||keys.some(slot=>windows[slot].isPanelOpen());
  function wake(){care?.activity();armReturn();clearTimeout(aboutTimer);if(panelOpen())aboutTimer=setTimeout(()=>{closePanels();setAbout(false);},20000);
   document.body.classList.remove('quiet-idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(panelOpen()||cards?.isOpen()||document.querySelector(':focus-visible'))return;document.body.classList.add('quiet-idle');},4500);}
- function setAbout(open){if(open)fillNames();if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
+ function setAbout(open){if(open){fillNames();fillMeet();}if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
  function ui(){
-  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':mode==='rehearse'?'彩排中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
-  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':mode==='rehearse'?'跨年倒數彩排':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live'&&mode!=='rehearse');relayUi();
+  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':mode==='rehearse'?'彩排中 · ':'')+(isJoined()&&mode==='live'?'今天不用算時差':gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
+  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':mode==='rehearse'?'跨年倒數彩排':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live'&&mode!=='rehearse');relayUi();meetUi();
   each((w,slot)=>{const side=sideOf(slot);if(!only)text(side+'-name-city',C[slots[slot]].name);text(side+'-hold',w.held?'恢復換景':'固定此景');attr(side+'-hold','aria-pressed',w.held);});
   const local=new Date(instant),minutes=local.getHours()*60+local.getMinutes();if(!scrubTimer&&!$('about').hidden)$('scrub').value=minutes;text('scrub-time',mode==='live'?'此刻':SceneWindow.clock(minutes));
  }
@@ -89,15 +118,15 @@
  for(const side of keys){const slot=()=>shown()[keys.indexOf(side)];
   $(side+'-city').addEventListener('change',()=>{const physical=slot(),value=$(side+'-city').value,picked=cityOf(value);
    // Choosing a city for the travelling window ends the journey there.
-   if(following&&(parked||physical===dailySlot))relayFollow(false);
+   if(isJoined())separate();if(following&&(parked||physical===dailySlot))relayFollow(false);
    if(value==='daily')startDaily(physical,slots[other(physical)]);
    else if(!picked)return;
    else if(kind==='daily'&&physical!==dailySlot)startDaily(dailySlot,picked);
    else{const before=slots[physical],changed=kind==='daily';kind='pinned';slots[physical]=picked;if(slots[other(physical)]===picked)setSlot(other(physical),before);if(changed||before!==picked)loadSlot(physical);savePair();}
    closeOffer();sync();ui();wake();});
-  $(side+'-next').addEventListener('click',()=>next(slot()));
+  $(side+'-next').addEventListener('click',()=>{if(isJoined())separate();next(slot());});
   $(side+'-hold').addEventListener('click',()=>{windows[slot()].hold();ui();wake();});
-  $(side+'-scenes').addEventListener('click',()=>{setAbout(false);closePanels();windows[slot()].openPanel(true);wake();});
+  $(side+'-scenes').addEventListener('click',()=>{if(isJoined())separate();setAbout(false);closePanels();windows[slot()].openPanel(true);wake();});
   for(const type of ['pointerover','focusin'])$(side).addEventListener(type,()=>{active=side;});}
  $('scrub').addEventListener('input',()=>{const date=new Date(),value=Number($('scrub').value);date.setHours(Math.floor(value/60),value%60,0,0);instant=date.getTime();mode='preview';$('about').classList.add('scrubbing');clearTimeout(scrubTimer);scrubTimer=setTimeout(()=>{scrubTimer=null;$('about').classList.remove('scrubbing');},1200);sync();ui();wake();});
  $('tour').addEventListener('click',()=>{mode=mode==='tour'?'preview':'tour';sync();ui();wake();});
@@ -113,7 +142,7 @@
  $('live').addEventListener('click',()=>{goLive(true);wake();});
  $('swap').addEventListener('click',()=>{swapped=!swapped;$('cities').classList.toggle('swapped',swapped);savePair();ui();wake();});
  $('about-button').addEventListener('click',()=>setAbout($('about').hidden));$('close-about').addEventListener('click',()=>setAbout(false));
- $('motion').checked=!reducedMotion.matches;const setMotion=()=>each(w=>w.setMotion($('motion').checked));$('motion').addEventListener('change',()=>{setMotion();wake();});reducedMotion.addEventListener('change',event=>{$('motion').checked=!event.matches;setMotion();});
+ $('motion').checked=!reducedMotion.matches;const setMotion=()=>{each(w=>w.setMotion($('motion').checked));joined?.setMotion($('motion').checked);};$('motion').addEventListener('change',()=>{setMotion();wake();});reducedMotion.addEventListener('change',event=>{$('motion').checked=!event.matches;setMotion();});
  // iPhone has no full screen for pages, so there the button explains the home-screen way; opened from there, it is already full.
  const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,canFill=Boolean(document.documentElement.requestFullscreen);
  $('fullscreen').hidden=installed&&!canFill;if(!canFill)attr('fullscreen','aria-expanded',false);
@@ -127,7 +156,7 @@
   if(key==='arrowright'){event.preventDefault();next(active);}else if(key==='h'){windows[active].hold();ui();}else if(key==='f')fullscreen();});
  document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('pointerdown',wake,{passive:true});document.addEventListener('focusin',wake);
  document.addEventListener('visibilitychange',()=>{previous=0;awake.update();if(document.hidden)cards.flush();else each(w=>w.refreshWeather());});
- window.addEventListener('online',()=>each(w=>w.retry()));const measure=()=>each(w=>w.resize());window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
+ window.addEventListener('online',()=>each(w=>w.retry()));const measure=()=>{each(w=>w.resize());if(isJoined())joined.resize();};window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
 
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}
@@ -138,23 +167,30 @@
  function fillNames(){if(only)return;for(const side of keys)$(side+'-name').value=names[slots[shown()[keys.indexOf(side)]]]||'';}
  if(!only)for(const side of keys)$(side+'-name').addEventListener('change',()=>{const city=slots[shown()[keys.indexOf(side)]],name=WindowNames.clean($(side+'-name').value);if(name)names[city]=name;else delete names[city];WindowNames.save(names);fillNames();each(w=>w.relabel());wake();});
  const mine=()=>{const home=DayPlan.home();return kind==='daily'?host:Object.values(slots).includes(home)?home:shownPair().right;};
+ // The day itself: written here, or brought by a link and kept together with the window.
+ function keepMeeting(){const m=Meeting.clean({from:$('meet-from').value,to:$('meet-to').value,city:$('meet-city').value});if(!m)return;meeting=m;if(gift)gift.meet=null;apart=false;peekUntil=0;Meeting.save(m);$('meet-to').min=m.from;text('meet-note',Meeting.state(m,Date.now()).phase==='after'?'這一天已經過了，換一個日期看看。':'');sync();ui();wake();}
+ if(!only){for(const id of ['meet-from','meet-to','meet-city'])$(id).addEventListener('change',keepMeeting);
+  $('meet-clear').addEventListener('click',()=>{meeting=null;if(gift)gift.meet=null;Meeting.save(null);apart=false;text('meet-note','');sync();fillMeet();ui();wake();});
+  $('meet-try').addEventListener('click',()=>{peekUntil=Date.now()+20000;if(mode!=='live')goLive(false);setAbout(false);closePanels();sync();ui();wake();});
+  $('meet-share').addEventListener('click',()=>shareWindow('meet-note'));
+  $('meet-chip').addEventListener('click',()=>{if(phase()==='now'){apart=!apart;peekUntil=0;sync();ui();wake();return;}setAbout($('about').hidden);if(!$('about').hidden)$('meet').scrollIntoView?.({block:'start'});});}
  const SIGN='quiet-hours.signature.v1';$('share-name').value=WindowNames.clean(read(SIGN));
  function prepareShare(){$('share-city').value=mine();}prepareShare();
- async function shareWindow(){
+ async function shareWindow(note='share-note'){
   const name=WindowNames.clean($('share-name').value),city=cityOf($('share-city').value);wake();
-  if(!name){text('share-note','先寫下你的名字，對方才知道是誰的窗。');$('share-name').focus();return;}
+  if(!name){$('names').open=true;text('share-note','先寫下你的名字，對方才知道是誰的窗。');$('share-name').focus();return;}
   write(SIGN,name);const pair=Object.values(slots),theirs=kind!=='daily'&&pair.includes(city)?pair.find(c=>c!==city):null;
-  const url=WindowNames.link(new URL(base||'./',location.href),{mine:city,theirs,from:name});
-  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'兩地之間',text:WindowNames.title(name)+'，看得見'+C[city].name+'此刻的天色。',url});text('share-note','');return;}catch(error){if(error?.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(url);text('share-note','連結已複製，貼給對方就可以。');}catch{text('share-note','請複製這個連結：'+url);}
+  const url=WindowNames.link(new URL(base||'./',location.href),{mine:city,theirs,from:name,meet:phase()&&phase()!=='after'?meet():null});
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'兩地之間',text:WindowNames.title(name)+'，看得見'+C[city].name+'此刻的天色。',url});text(note,'');return;}catch(error){if(error?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);text(note,'連結已複製，貼給對方就可以。');}catch{text(note,'請複製這個連結：'+url);}
  }
- $('share-window').addEventListener('click',shareWindow);
+ $('share-window').addEventListener('click',()=>shareWindow());
  function dropGift(){if(!gift)return;gift=null;$('gift').hidden=true;each(w=>w.relabel());}
  let giftKept=false;
- function showGift(){if(!gift)return;text('gift-text',gift.name+'把'+C[gift.city].name+'的窗傳給你。那裡現在是 '+SceneWindow.clock(M.minute(gift.city,Date.now()))+'。');$('gift').hidden=false;}
+ function showGift(){if(!gift)return;text('gift-text',gift.name+'把'+C[gift.city].name+'的窗傳給你。那裡現在是 '+SceneWindow.clock(M.minute(gift.city,Date.now()))+'。'+(gift.meet&&phase()!=='after'?Meeting.words(gift.meet,Date.now())+'，在'+C[gift.meet.city].name+'。':''));$('gift').hidden=false;}
  $('gift-keep').addEventListener('click',()=>{
   if(giftKept){$('gift').hidden=true;setAbout(true);$('names').open=true;prepareShare();$('share-name').focus();return;}
-  giftKept=true;names[gift.city]=gift.name;WindowNames.save(names);kind='pinned';savePair();$('gift').hidden=false;text('gift-text','留下了，以後打開都看得見。也把你的窗傳回去嗎？');text('gift-keep','傳回去');text('gift-later','先不用');sync();ui();wake();});
+  giftKept=true;if(gift.meet){meeting=gift.meet;Meeting.save(meeting);}names[gift.city]=gift.name;WindowNames.save(names);kind='pinned';savePair();$('gift').hidden=false;text('gift-text','留下了，以後打開都看得見。也把你的窗傳回去嗎？');text('gift-keep','傳回去');text('gift-later','先不用');sync();ui();wake();});
  $('gift-later').addEventListener('click',()=>{$('gift').hidden=true;if(!giftKept){gift=null;giftSeen();}wake();});
  function giftSeen(){showPair();each(w=>w.relabel());}
 
@@ -201,7 +237,7 @@
 
  function frame(stamp){requestAnimationFrame(frame);if(document.hidden||timer.isAsleep()){previous=0;return;}if(!previous)previous=stamp;const dt=Math.min((stamp-previous)/1000,.15);previous=stamp;
   instant=M.advance(instant,dt,mode,Date.now());if(mode==='rehearse'&&instant>=rehearsalEnd)goLive(false);drawBudget+=dt;uiBudget+=dt;
-  if(drawBudget>=1/24){const passed=drawBudget;drawBudget=0;each(w=>w.tick(passed));}
+  if(drawBudget>=1/24){const passed=drawBudget;drawBudget=0;if(isJoined())joined.tick(passed);if(!isJoined()||!settled())each(w=>w.tick(passed));}
   if(uiBudget<.2)return;const passed=uiBudget;uiBudget=0;
   if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}relayMove();sync();sound.listen();ui();}
 
@@ -210,6 +246,7 @@
  function setAboutQuietly(){$('about').hidden=true;attr('about-button','aria-expanded',false);}
  // Before the first paint, so the visit starts at the right stop.
  const invitedAlong=!only&&params.get('relay')==='1'&&near;if(!only&&!gift&&NewYear.relay(Date.now())&&(kind==='daily'||invitedAlong))relayFollow(true);
+ $('card-text').placeholder=phase()==='now'?'今天見面了，寫一句話':$('card-text').placeholder;
  setMotion();each((w,slot)=>{w.resize();loadSlot(slot);});sync();showPair();offerDaily();showGift();awake.update();
  Visit.send(Visit.record(today,{existing:Boolean(saved||oldPair)}));
  ui();wake();requestAnimationFrame(frame);

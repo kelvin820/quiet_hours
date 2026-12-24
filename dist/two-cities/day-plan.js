@@ -68,6 +68,7 @@ globalThis.DayPlan=(()=>{
   }));
   if(days.size>40)days.clear();plan.forEach(Object.freeze);days.set(key,Object.freeze(plan));return days.get(key);
  }
+ const dayIn=(city,instant)=>local(city,instant).day;
  const has=(city,count)=>Boolean(C[city])&&(count===undefined||C[city].scenes.length===count);
  function segments(city,instant){
   const minute=Math.floor(instant/60000),last=recent.get(city);if(last?.minute===minute)return last.plan;
@@ -87,5 +88,5 @@ globalThis.DayPlan=(()=>{
  function guest(host){let seen=[];try{const saved=JSON.parse(localStorage.getItem(SEEN));if(Array.isArray(saved))seen=saved;}catch{}
   const next=draw(host,seen);try{localStorage.setItem(SEEN,JSON.stringify(next.seen));}catch{}return next.city;}
  const home=(zone=Intl.DateTimeFormat().resolvedOptions().timeZone)=>Object.keys(C).find(c=>C[c].zone===zone)||'taipei';
- return Object.freeze({FIXED,has,sun,daylight,segments,at,seasons,seasonName:key=>NAMES[key]||'',calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
+ return Object.freeze({FIXED,has,sun,dayIn,daylight,segments,at,seasons,seasonName:key=>NAMES[key]||'',calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
 })();
