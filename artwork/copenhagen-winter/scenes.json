@@ -1,0 +1,48 @@
+{
+ "city": "哥本哈根",
+ "english": "Copenhagen",
+ "country": "丹麥 Denmark",
+ "zone": "Europe/Copenhagen",
+ "season": "winter",
+ "status": "artwork-ready",
+ "generation": "Built-in imagegen, individual new portrait illustrations, prompts from artwork/prompts/12-copenhagen-winter-shanghai-winter.md",
+ "commonPrompt": "Use case: illustration-story. Asset: ONE new finished native PORTRAIT 8:9 illustration, ideally 1024x1152, for half of a 16:9 dual-city clock. Cohesive hand-painted watercolor and opaque gouache, delicate warm pencil edges, fine paper grain, believable human-scale perspective, restrained luminous natural colors and specific material texture. A quietly lived-in place, not a tourism poster, luxury hotel or theme set. Follow this scene's own floor plan, camera direction, foreground heights, practical objects and floor material exactly; do not fall back on a generic reading room, giant centered window, sofa plus coffee table, brass lamp, or stall-left/table-right layout. ONE small anatomically natural painted full-body CAT with complete tail, correct limbs, natural eyes, coherent fur brushwork and grounded contact shadow, in the same paint and light as the environment; not a photograph cutout, sticker or humanlike cartoon. Follow the described cat action. The entire cat including tail must fit within x20-80%, y48-76%, about 20-30% of image width, away from all edges. x/y percentages are measured from the top-left corner. Any landmark is modest and complete, right of center, inside x40-86%, y16-46%, never cut off. Keep the upper-left area (x0-42%, y0-22%) and the whole top 10% calm and low in detail for a small time label. Calm means plain painted sky, ceiling or wall, never an erased area: trunks, branches, walls and roofs that reach it continue naturally out of the frame; nothing is chopped off, fades out or dissolves into the sky. Bottom 18% is simple, fully painted floor or ground, not blank white. Full-bleed single image: no collage, border, panel, clock, UI or watermark. All signs, papers and labels are blank: no readable words, invented lettering, numbers or logos in any language. No people. No painted rain, raindrops or falling snow; wet ground, settled snow, mist and steam are welcome when described. Do NOT add pink hydrangeas, a park bench with plaid blanket, a coffee cup with an open book, or an ivy arch.\n\nCOPENHAGEN IN WINTER: thin settled snow, skim ice on canals, very low sun, candles in windows, people's bicycles. Calm functional homes. No Christmas market, Viking props, mermaid statue, summer flowers or falling snow.",
+ "scenes": [
+  {
+   "id": "morning-winter",
+   "time": "09:00",
+   "title": "水面結了薄冰，房子照鏡子",
+   "place": "新港意象 · 冬日的彩色房子",
+   "caption": "船不走了，剛好讓人慢慢看。",
+   "cat": "灰貓沿著岸邊石板走，低頭聞雪，尾巴向後伸",
+   "prompt": "09:00 at NYHAVN, COPENHAGEN, on a still winter morning. BACK-RIGHT: a complete row of tall narrow historic houses in ochre, brick-red, blue and cream with snow-dusted roofs at x40-86%, y18-43%, shop bands blank. MID: canal with thin ice and muted color reflections, one complete old wooden sailing boat with bare mast. LEFT: a black iron mooring bollard and heavy chain with light snow. ONE small solid GRAY cat WALKING along the broad quay at x46%, y65%, nose lowered to a small patch of snow, natural steps, complete tail behind, well away from the edge. NO people, cafe umbrellas, bicycles in front, flags, letters, market huts. Bottom: old granite quay stones with snow in the joints."
+  },
+  {
+   "id": "afternoon-winter",
+   "time": "14:30",
+   "title": "選好顏色，冬天就有事做了",
+   "place": "街角意象 · 毛線店工作桌",
+   "caption": "一頂帽子的時間，剛好等天黑。",
+   "cat": "三花貓坐在寬木桌邊，前腳按著一顆毛線球，尾巴垂在桌前",
+   "prompt": "14:30 in a small COPENHAGEN YARN SHOP, camera from beside the counter. LEFT-BACK: simple birch cubbyholes filled with wool skeins in oatmeal, moss, rust, blue and dusty rose. RIGHT: a tall side window with low pale sun and a snowy street blurred outside. CENTER-RIGHT: a long low solid worktable with a half-knitted cream hat on wooden needles, a measuring tape turned blank side up. ONE small CALICO cat SITTING on the clear near end of the table at x46%, y58%, ONE front paw resting on a mustard ball of wool, yarn not tangled around it, complete tail hanging down the front. NO people, labels, numbers, coffee cup, open book, pendant-lamp cliche, sofa. Bottom: pale soap-washed pine floorboards."
+  },
+  {
+   "id": "sunset-winter",
+   "time": "15:35",
+   "title": "騎到橋上，剛好追到夕陽",
+   "place": "湖橋意象 · 積雪的單車",
+   "caption": "坐墊上的雪，拍一拍就能走。",
+   "cat": "黑貓坐在橋邊腳踏車旁，抬頭看夕陽，尾巴放在石板上",
+   "prompt": "15:35 on a low stone bridge beside COPENHAGEN'S LAKES in winter. RIGHT: one complete black upright city BICYCLE with a front basket leaning on a plain iron rail at x54-84%, y30-60%, a clean cap of snow on its saddle. BACK: frozen lake in pink and ice blue, a row of dignified apartment houses and one distant green copper spire at x44-52%, y20-41%, low sun just above roofs. LEFT: a bare linden tree. ONE small BLACK cat SITTING on cleared pavement beside the front wheel at x43%, y65%, face lit orange, complete tail resting along the paving. NO people, swans, cargo-bike crowd, numbers, lettering, bench, lantern strings. Bottom: swept granite slabs with a low line of snow."
+  },
+  {
+   "id": "evening-winter",
+   "time": "19:30",
+   "title": "點一根蠟燭，冬天就不長了",
+   "place": "住家意象 · 窗臺的燭光",
+   "caption": "外面零度，裡面剛剛好。",
+   "cat": "奶油色長毛貓蜷睡在羊毛地毯上，蓬鬆尾巴圍著身體",
+   "prompt": "19:30 in a compact COPENHAGEN APARTMENT CORNER, camera diagonal and low. RIGHT-BACK: a modest white window with three plain CANDLES in simple holders on the sill at x58-84%, y22-46%, snowy courtyard roofs and a few lit windows outside. LEFT: pale-gray wall, one simple light-oak ladder-back chair with a knitted sweater, a pair of boots on a tray. CENTER: an oval cream-and-gray wool rug. ONE small CREAM LONGHAIRED cat ASLEEP CURLED on the rug at x46%, y66%, fluffy complete tail encircling its body, far from the candles. NO people, sofa, coffee table, coffee cup, open book, designer lamp close-up, Christmas tree. Bottom: wide pale oak floorboards with gentle candle warmth."
+  }
+ ]
+}
