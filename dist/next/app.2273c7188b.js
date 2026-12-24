@@ -603,18 +603,27 @@ globalThis.DayPlan=(()=>{
  const PERIODS=Object.fromEntries(Object.entries(C).map(([city,{scenes}])=>[city,FIXED.slice(1).map((end,slot)=>scenes.flatMap((s,i)=>s.start>=FIXED[slot]&&s.start<end?[i]:[]))]));
  // Scenes painted for a season ("season" in the city file) only come up in that season.
  // A set of four or more takes the place of the leafy outdoor scenes; fewer, or an evergreen city, share the day with them.
- const NAMES={spring:'春',summer:'夏',autumn:'秋',winter:'冬',newyear:'過年'},ORDER=['winter','spring','summer','autumn'];
+ const NAMES={spring:'春',summer:'夏',autumn:'秋',winter:'冬',newyear:'過年',christmas:'聖誕',yearend:'跨年',valentine:'情人節',lantern:'元宵',dragonboat:'端午',midautumn:'中秋',solstice:'冬至'},ORDER=['winter','spring','summer','autumn'];
  const NEW_YEAR={2027:[1,6],2028:[0,26],2029:[1,13],2030:[1,3],2031:[0,23],2032:[1,11]};
+ // Written out, because browsers' own lunar calendars miss new moons close to midnight (2027 and 2030).
+ const DRAGON_BOAT={2027:[5,9],2028:[4,28],2029:[5,16],2030:[5,5],2031:[5,24],2032:[5,12]},MID_AUTUMN={2027:[8,15],2028:[9,3],2029:[8,22],2030:[8,12],2031:[9,1],2032:[8,19]};
+ // Each feast: its day, the days around it on which its scenes come up, and the days that belong to them alone.
+ const FEASTS={newyear:[NEW_YEAR,-14,15,-1,2],lantern:[NEW_YEAR,12,15,14,14],christmas:[[11,25],-24,11,-1,0],yearend:[[0,1],-3,0,-1,-1],valentine:[[1,14],-4,0,0,0],dragonboat:[DRAGON_BOAT,-7,0,0,0],midautumn:[MID_AUTUMN,-4,1,0,0],solstice:[[11,22],-3,0,-1,0]};
+ function feasts(day){
+  const year=new Date(day*DAY).getUTCFullYear(),away=when=>[year-1,year,year+1].map(y=>[y,Array.isArray(when)?when:when[y]]).filter(v=>v[1]).map(([y,date])=>day-Date.UTC(y,...date)/DAY);
+  return Object.entries(FEASTS).flatMap(([key,[when,from,to,first,last]])=>{const d=away(when).find(n=>n>=from&&n<=to);return d===undefined?[]:[{key,main:d>=first&&d<=last}];});
+ }
  function seasons(city,day){
-  const date=new Date(day*DAY),year=NEW_YEAR[date.getUTCFullYear()],turn=C[city].point[0]<0?2:0,found=[ORDER[(Math.floor((date.getUTCMonth()+1)%12/3)+turn)%4]];
-  if(year){const days=day-Date.UTC(date.getUTCFullYear(),...year)/DAY;if(days>=-14&&days<=15)found.push('newyear');}
-  return found;
+  const turn=C[city].point[0]<0?2:0;
+  return [ORDER[(Math.floor((new Date(day*DAY).getUTCMonth()+1)%12/3)+turn)%4],...feasts(day).map(f=>f.key)];
  }
  // A city may start with a few scenes: an empty period borrows from the one whose light is closest.
  const BORROW=[[7,1,6],[2,3,0],[3,1,4],[2,4,5],[5,3,2],[4,3,6],[5,7,4],[0,6,5]];
  function scenesFor(city,day){
   const now=seasons(city,day),{scenes,evergreen}=C[city],dressed=!evergreen&&scenes.filter(s=>now.includes(s.season)).length>=4;
   const own=PERIODS[city].map(list=>list.filter(i=>scenes[i].season?now.includes(scenes[i].season):!dressed||scenes[i].kind==='window'));
+  // On the day itself its own scenes do not share their hours.
+  const today=feasts(day).filter(f=>f.main).map(f=>f.key);own.forEach((list,slot)=>{const mine=list.filter(i=>today.includes(scenes[i].season));if(mine.length)own[slot]=mine;});
   return own.map((list,slot)=>list.length?list:BORROW[slot].concat(own.map((_,n)=>n)).map(n=>own[n]).find(l=>l.length)||[]);
  }
  const formatters={},days=new Map(),recent=new Map();
@@ -1016,11 +1025,14 @@ globalThis.Postcard=(()=>{
   const layer=document.createElement('canvas');layer.width=W;layer.height=H;const ctx=layer.getContext('2d');ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';
   sides.forEach((s,i)=>{const x=40+i*780,y=40,w=740,h=832,scene=Album.sceneOf(s.city,s.scene);if(images[i])ctx.drawImage(images[i],x,y,w,h);else{ctx.fillStyle='#e6dfcd';ctx.fillRect(x,y,w,h);}
    if(images[i]&&s.weather)sky(ctx,WeatherNow.describe(s.weather.code,s.weather.day).effect,masks?.[s.city]?.[s.scene],scene,x,y,w,h);
+   // A card made in the first half hour of a year keeps the fireworks.
+   if(images[i]&&masks&&globalThis.NewYear&&scene.light==='night'&&(NewYear.since(s.city,card.at)??-1)>=0){try{const found=NewYear.sky(images[i],masks[s.city][s.scene],{w,h});NewYear.paint(ctx,s.city,9.4+Math.floor(card.at/1000)%40,found,x,y,w,h);}catch{}}
    ctx.fillStyle=INK;ctx.textAlign='left';ctx.font='600 40px '+SANS;ctx.fillText(C[s.city].name,x+4,944);ctx.textAlign='right';ctx.font='300 44px '+SANS;ctx.fillText(timeIn(s.city,card.at),x+w-4,944);
    ctx.fillStyle=SOFT;ctx.textAlign='left';fitted(ctx,scene.place,x+4,990,29,390,SANS);ctx.textAlign='right';fitted(ctx,[dateIn(s.city,card.at),weatherText(s.weather)].filter(Boolean).join(' · '),x+w-4,990,29,330,SANS);});
   ctx.strokeStyle='#2b3d3326';ctx.beginPath();ctx.moveTo(44,1022);ctx.lineTo(W-44,1022);ctx.stroke();
   ctx.fillStyle=INK;ctx.textAlign='center';if(card.note){ctx.font='46px '+SERIF;const long=ctx.measureText(card.note).width>W-160,letters=[...card.note],half=Math.ceil(letters.length/2),space=letters.findIndex((c,i)=>i>=half-6&&i<=half+6&&/[\s，。！？、,.!?]/.test(c)),cut=space<0?half:space+1;
    if(long)[letters.slice(0,cut),letters.slice(cut)].forEach((part,i)=>fitted(ctx,part.join('').trim(),W/2,1070+i*46,36,W-160,SERIF));else ctx.fillText(card.note,W/2,1092);}
+  if(globalThis.NewYear&&sides.some(s=>(NewYear.since(s.city,card.at)??-1)>=0)){ctx.fillStyle='#a5543a';ctx.textAlign='center';ctx.font='32px '+SERIF;ctx.fillText('新年快樂 '+NewYear.yearAt(card.at),W/2,1158);}
   ctx.fillStyle=SOFT;ctx.textAlign='left';ctx.font='27px '+SANS;ctx.fillText(dayText(card.day),44,1158);ctx.textAlign='right';ctx.fillText('兩地之間 · quiet-hours.vercel.app',W-44,1158);
   canvas.width=W;canvas.height=H;canvas.getContext('2d').drawImage(layer,0,0);
  }
@@ -1088,6 +1100,102 @@ globalThis.ScreenCare=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)activity();else tick();});tick();return {activity,snapshot:()=>current};
  }
  return Object.freeze({state,apply,attach});
+})();
+
+/* New Year's Eve, handed from city to city. Everything here follows from the clock alone:
+   which cities greet the year next, which window shows its night sky, and the fireworks in it. */
+globalThis.NewYear=(()=>{
+ const C=CityCatalog,MINUTE=60000,HOUR=60*MINUTE,SETTLE=10*MINUTE,LINGER=30*MINUTE,SHOW=10*60,LIFE=2.8;
+ // The painting with the widest view of the night, shown around midnight.
+ const NIGHT={paris:'midnight',taipei:'midnight',sf:'midnight',london:'midnight',nyc:'midnight',kyoto:'midnight',venice:'midnight',istanbul:'midnight',sydney:'midnight',shanghai:'midnight',copenhagen:'evening-winter'};
+ // Places where the night stays dark: a bell, a fire or the stars instead of fireworks.
+ const QUIET={kyoto:'寺院的鐘，慢慢敲了一百零八下',grandcanyon:'峽谷很靜，星星替大家倒數',uyuni:'天上一個新年，水裡也一個',paro:'山裡很靜，爐火還亮著'};
+ const formatters={};
+ function parts(city,at){const f=formatters[city]??=new Intl.DateTimeFormat('en-GB',{timeZone:C[city].zone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});return Object.fromEntries(f.formatToParts(new Date(at)).map(p=>[p.type,Number(p.value)]));}
+ // The moment a year begins in a city.
+ const known=new Map();
+ function midnight(city,year){
+  const key=city+year;if(known.has(key))return known.get(key);const wall=Date.UTC(year,0,1);let at=wall;
+  for(let i=0;i<3;i++){const p=parts(city,at);at+=wall-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);}
+  known.set(key,at);return at;
+ }
+ // The year whose beginning is nearest: in December the coming one, in January this one.
+ const yearAt=at=>{const d=new Date(at+15*24*HOUR);return d.getUTCFullYear();};
+ // Seconds since midnight in this city, negative before it; null outside the hours that matter.
+ function since(city,at){const s=(at-midnight(city,yearAt(at)))/1000;return s>=-3600&&s<LINGER/1000?s:null;}
+ function scene(city,at){
+  const s=since(city,at);if(s===null||s<-SETTLE/1000)return null;
+  // A painting made for this night comes first.
+  const own=C[city].scenes.findIndex(x=>x.season==='yearend'&&x.light==='night'),index=own<0?C[city].scenes.findIndex(x=>x.id===(NIGHT[city]||'evening')):own;return index<0?null:index;
+ }
+ function words(city,at){
+  const s=since(city,at);if(s===null)return null;const year=yearAt(at);
+  if(s<0){const left=Math.ceil(-s);return {title:left>60?'再過 '+Math.ceil(left/60)+' 分鐘，就是 '+year:'再過 '+left+' 秒，就是 '+year,...(left<=10?{big:String(left)}:{})};}
+  return {title:QUIET[city]||year+' 的第一個夜晚',...(s<14?{big:String(year),note:C[city].name+'，新年快樂'}:{})};
+ }
+
+ // The relay: every midnight on the way around the world, with the cities that share it.
+ const routes=new Map();
+ function route(year){
+  if(routes.has(year))return routes.get(year);const stops=new Map();
+  for(const city of Object.keys(C)){const at=midnight(city,year);stops.set(at,[...(stops.get(at)||[]),city]);}
+  const list=Object.freeze([...stops].sort((a,b)=>a[0]-b[0]).map(([at,cities])=>Object.freeze({at,cities})));routes.set(year,list);return list;
+ }
+ // From half a day before the first city until an hour after the last one.
+ function relay(at){
+  const year=yearAt(at),stops=route(year),first=stops[0].at,last=stops.at(-1).at;if(at<first-12*HOUR||at>=last+HOUR)return null;
+  // A stop keeps the window for a quarter of an hour, then the year moves on.
+  const next=stops.findIndex(s=>at<s.at),here=stops.findLastIndex(s=>at>=s.at&&at<s.at+15*MINUTE),show=here>=0?here:next>=0?next:stops.length-1;
+  return {year,stops,passed:next<0?stops.length:next,next:next<0?null:stops[next],here:here<0?null:stops[here],show:stops[show]};
+ }
+ const near=at=>{const stops=route(yearAt(at));return at>=stops[0].at-9*24*HOUR&&at<stops.at(-1).at+HOUR;};
+ function left(ms){const m=Math.ceil(ms/MINUTE);return m<=1?'不到 1 分':m<60?m+' 分':Math.floor(m/60)+' 小時'+(m%60?' '+m%60+' 分':'');}
+
+ // Fireworks. The same second always looks the same, in the window and on a card.
+ const hash=(...n)=>{let h=2166136261;for(const v of n){h^=v+1;h=Math.imul(h,16777619);h^=h>>>13;}h=Math.imul(h^h>>>16,2246822507);return ((h^h>>>13)>>>0)/4294967296;};
+ const COLOURS=[[255,205,120],[255,150,120],[255,236,200],[150,205,255],[190,235,190],[245,170,215]];
+ // Which parts of a painting are night sky: roofs, leaves and window frames stay in front.
+ function sky(image,mask,view,scale=1){
+  const w=Math.max(1,Math.round(view.w*scale)),h=Math.max(1,Math.round(view.h*scale)),layer=document.createElement('canvas'),ctx=layer.getContext('2d',{willReadFrequently:true});layer.width=w;layer.height=h;
+  const exact=mask.sky.some(p=>p.length>5),trace=list=>{ctx.beginPath();for(const p of list)p.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h)),ctx.closePath();};
+  trace(exact?mask.sky:mask.rain);ctx.save();ctx.clip();ctx.drawImage(image,0,0,w,h);ctx.restore();
+  const data=ctx.getImageData(0,0,w,h),d=data.data,found=[];let top=h,bottom=0,area=0;
+  for(let i=0;i<d.length;i+=4){
+   if(!d[i+3])continue;const r=d[i],g=d[i+1],b=d[i+2],light=.3*r+.59*g+.11*b;
+   // Night blue is clearly bluer than it is red; an exact outline needs only the lamps and branches left out.
+   const open=exact?Math.min(1,Math.max(0,(b-r+30)/24)):Math.min(1,Math.max(0,(b-r-14)/16))*Math.min(1,Math.max(0,(128-light)/24));d[i+3]*=open;
+   if(open>.6){const y=Math.floor(i/4/w);area++;if(y<top)top=y;if(y>bottom)bottom=y;if(area%37===0)found.push([(i/4)%w/w,y/h]);}
+  }
+  ctx.putImageData(data,0,0);const line=(top+(bottom-top)*.5)/h,high=found.filter(p=>p[1]<=line);
+  return {layer,w,h,spots:high.length?high:[],size:Math.min(.24,Math.max(.075,Math.sqrt(area/(w*h))*.42))};
+ }
+ const every=t=>t<60?.62:t<300?1.5:3.1;
+ function shell(ctx,k,start,age,{w,h,spots,size},salt){
+  const spot=spots[Math.floor(hash(k,salt,1)*spots.length)],x=spot[0]*w,y=spot[1]*h,colour=COLOURS[Math.floor(hash(k,salt,2)*COLOURS.length)],rise=.55;
+  if(age<rise){const p=age/rise,from=y+size*w*2.2,at=from+(y-from)*(1-(1-p)*(1-p));ctx.strokeStyle=`rgba(255,226,170,${.55*p})`;ctx.lineWidth=Math.max(.7,w/900);ctx.beginPath();ctx.moveTo(x,at);ctx.lineTo(x,at+size*w*.18);ctx.stroke();return;}
+  const life=(age-rise)/(LIFE-rise),fade=Math.max(0,1-life)**1.5,open=1-(1-Math.min(1,life*1.25))**3,reach=size*w*(.75+hash(k,salt,3)*.6)*open,fall=size*w*.38*life*life,count=64;
+  const glow=ctx.createRadialGradient(x,y,0,x,y,reach*1.7+1);glow.addColorStop(0,`rgba(${colour},${.42*fade})`);glow.addColorStop(1,`rgba(${colour},0)`);ctx.fillStyle=glow;ctx.fillRect(x-reach*1.8,y-reach*1.8,reach*3.6,reach*3.6);
+  ctx.lineCap='round';
+  if(life<.22){const core=ctx.createRadialGradient(x,y,0,x,y,size*w*.34),a=1-life/.22;core.addColorStop(0,`rgba(255,250,235,${a})`);core.addColorStop(1,'rgba(255,250,235,0)');ctx.fillStyle=core;ctx.fillRect(x-size*w*.34,y-size*w*.34,size*w*.68,size*w*.68);}
+  for(let i=0;i<count;i++){
+   const turn=i/count*6.283+hash(k,i,4)*.12,ring=i%3===0?.55:1,far=reach*ring*(.88+hash(k,i,5)*.2),px=x+Math.cos(turn)*far,py=y+Math.sin(turn)*far+fall,tail=.2+.22*(1-life),twinkle=life>.55?.45+.55*hash(k,i,Math.floor(age*12)):1;
+   ctx.strokeStyle=`rgba(${colour},${.8*fade*twinkle})`;ctx.lineWidth=Math.max(1.1,w/430)*(1-.35*life);ctx.beginPath();ctx.moveTo(px-Math.cos(turn)*far*tail,py-Math.sin(turn)*far*tail-fall*.12);ctx.lineTo(px,py);ctx.stroke();
+   // A bright head on every spark.
+   const dot=Math.max(1.3,w/300)*(1-.3*life);ctx.fillStyle=`rgba(255,246,222,${fade*twinkle})`;ctx.fillRect(px-dot/2,py-dot/2,dot,dot);
+  }
+ }
+ function star(ctx,t,{w,h,spots},salt){const k=Math.floor(t/7),age=t-k*7;if(age>1.1)return;const [sx,sy]=spots[Math.floor(hash(k,salt,6)*spots.length)],p=age/1.1,x=(sx-.05+p*.2)*w,y=(sy+p*.07)*h,g=ctx.createLinearGradient(x,y,x-.09*w,y-.032*h),a=Math.sin(p*Math.PI)*.9;g.addColorStop(0,`rgba(255,250,235,${a})`);g.addColorStop(1,'rgba(255,250,235,0)');ctx.strokeStyle=g;ctx.lineWidth=Math.max(1,w/620);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-.09*w,y-.032*h);ctx.stroke();}
+ // Draws one moment onto a window or a card; found is what sky() returned for that painting.
+ function paint(ctx,city,t,found,x,y,w,h){
+  if(t<0||t>=SHOW+LIFE||!found.spots.length)return;const salt=[...city].reduce((n,c)=>n*31+c.charCodeAt(0)|0,7)&65535;
+  found.draw??=document.createElement('canvas');const layer=found.draw;if(layer.width!==found.w||layer.height!==found.h){layer.width=found.w;layer.height=found.h;}
+  const c=layer.getContext('2d');c.globalCompositeOperation='source-over';c.clearRect(0,0,found.w,found.h);
+  if(QUIET[city])star(c,t,found,salt);
+  else{c.globalCompositeOperation='lighter';const gap=every(t),last=Math.floor(t/gap);for(let k=last;k>=0&&t-k*gap<LIFE;k--)if(k*gap<SHOW)shell(c,k,k*gap,t-k*gap,found,salt);}
+  c.globalCompositeOperation='destination-in';c.drawImage(found.layer,0,0);
+  ctx.save();ctx.globalCompositeOperation='screen';ctx.drawImage(layer,x,y,w,h);ctx.restore();
+ }
+ return Object.freeze({midnight,yearAt,since,scene,words,route,relay,near,left,sky,paint,every,QUIET,NIGHT,SHOW});
 })();
 
 /* The sound outside each window: rain, water, waves, wind, birds, crickets, a distant street.
@@ -1185,8 +1293,15 @@ globalThis.Surround=(()=>{
    if(!open())return;resume();const now=context.currentTime+.05;
    for(const [i,f] of [523.25,783.99,1046.5].entries()){const o=context.createOscillator(),g=context.createGain(),at=now+i*.35;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.13/(i+1),at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+3.5);o.connect(g).connect(context.destination);o.start(at);o.stop(at+3.6);}
   }
+  // One firework far away: a soft low thud, only while the sound outside is on.
+  function thud(side=0,strength=1){
+   if(!on||!context)return;const now=context.currentTime+.02,source=context.createBufferSource(),low=context.createBiquadFilter(),gain=context.createGain(),pan=context.createStereoPanner?.();
+   let buffer=buffers.thud;if(!buffer){const data=render('wind');buffer=buffers.thud=context.createBuffer(1,data.length,RATE);buffer.getChannelData(0).set(data);}
+   source.buffer=buffer;low.type='lowpass';low.frequency.setValueAtTime(420,now);low.frequency.exponentialRampToValueAtTime(70,now+.8);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(2.2*strength,now+.03);gain.gain.exponentialRampToValueAtTime(.0001,now+1.3);
+   source.connect(low).connect(gain);if(pan){pan.pan.value=side*.4;gain.connect(pan).connect(master);}else gain.connect(master);source.start(now,strength*3%1);source.stop(now+1.4);
+  }
   globalThis.document?.addEventListener?.('visibilitychange',()=>{if(context&&(on||held)&&!document.hidden)resume();});
-  return {play,stop,hear,hold,chime,isPlaying:()=>on,setVolume(value){volume=Math.max(0,Math.min(1,value));if(on)glide(master.gain,volume,.4);}};
+  return {play,stop,hear,hold,chime,thud,isPlaying:()=>on,setVolume(value){volume=Math.max(0,Math.min(1,value));if(on)glide(master.gain,volume,.4);}};
  }
  return Object.freeze({KINDS,RATE,mix,render,create});
 })();
@@ -1247,7 +1362,7 @@ globalThis.SceneWindow=(()=>{
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
   let instant=Date.now(),sunUp=null,minute=0,index=0,held=false,wanted=null,visiting=null,request=0,weatherMode='auto';
   let current=null,previous=null,effectTime=0,weather={rain:0,cloud:0,snow:0,fog:0},moving=true;
-  let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
+  let fire=0;let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
   const images=new Map();
 
   // The same names the earlier pages used, so kept scenes and weather carry over.
@@ -1263,6 +1378,8 @@ globalThis.SceneWindow=(()=>{
   const indexNow=()=>segments().find(s=>minute>=s.start&&minute<s.end).index;
   const nextIndex=(from=index)=>{const plan=segments();const at=plan.findIndex(s=>s.index===from);return plan[((at<0?plan.findIndex(s=>minute>=s.start&&minute<s.end):at)+1)%plan.length].index;};
 
+  // Around midnight on New Year's Eve the window shows the city's widest night sky.
+  const tonight=()=>NewYear.scene(city,instant)??indexNow();
   const size=()=>[root.clientWidth,root.clientHeight];
   const place=scene=>layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
   const neededWidth=scene=>widthFor(place(scene).w,devicePixelRatio||1);
@@ -1279,7 +1396,7 @@ globalThis.SceneWindow=(()=>{
    const view={city,index:i,scene,mask:masks[scene.id],image,imageWidth:neededWidth(scene),node,world,shade,canvas,ctx:canvas.getContext('2d')};arrange(view);return view;
   }
   function arrange(view){
-   const {w,h,x,y}=place(view.scene),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null});
+   const {w,h,x,y}=place(view.scene),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null,night:null});
    Object.assign(view.world.style,{width:w+'px',height:h+'px',left:'calc(50% + '+(x-w/2)+'px)',top:'calc(50% + '+(y-h/2)+'px)'});
    view.canvas.width=Math.round(w*ratio);view.canvas.height=Math.round(h*ratio);view.ctx.setTransform(ratio,0,0,ratio,0,0);
   }
@@ -1345,6 +1462,10 @@ globalThis.SceneWindow=(()=>{
    }
    if(mask.river){ctx.save();clip(ctx,typeof mask.river[0][0]==='number'?[mask.river]:mask.river,w,h);if(scene.kind==='window')clip(ctx,mask.rain,w,h);ctx.lineWidth=Math.max(.6,w/1800);for(let i=0;i<27;i++){const x=w*(.40+((i*.087+effectTime*.009)%.61)),y=h*(.43+(i*.031)%.44);ctx.strokeStyle=`rgba(255,218,157,${.04+.035*Math.sin(effectTime*.8+i)})`;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w*(.01+(i%3)*.005),y);ctx.stroke();}ctx.restore();}
    if(mask.steam){const [sx,sy]=mask.steam;ctx.save();ctx.lineWidth=Math.max(1,w*.0009);for(let i=0;i<3;i++){const phase=(effectTime*.19+i*.3)%1;ctx.strokeStyle=`rgba(255,246,222,${Math.sin(phase*Math.PI)*.15})`;ctx.beginPath();ctx.moveTo(w*(sx+i*.008),h*(sy-phase*.035));ctx.bezierCurveTo(w*(sx-.008),h*(sy-.025-phase*.04),w*(sx+.014),h*(sy-.04-phase*.04),w*sx,h*(sy-.065-phase*.035));ctx.stroke();}ctx.restore();}
+   if(night&&fire>=0&&fire<NewYear.SHOW+3&&(NewYear.since(view.city,instant)??-1)>=0){
+    try{view.night??=NewYear.sky(view.image,mask,view,Math.min(1,900/w));}catch{view.night={spots:[]};}
+    NewYear.paint(ctx,view.city,moving?fire:9.4,view.night,0,0,w,h);
+   }
    if(weather.fog>.005){ctx.save();ctx.globalAlpha=weather.fog;ctx.drawImage(view.haze??=Postcard.haze(mask,scene,w*.5,h*.5),0,0,w,h);ctx.restore();}
    if(weather.snow>.005){ctx.save();clip(ctx,mask.rain,w,h);
     for(const f of flakes){const y=(f.y+effectTime*f.speed)%1,x=f.x+Math.sin(effectTime*.5+f.sway)*.012;ctx.fillStyle=`rgba(246,249,250,${f.alpha*weather.snow})`;ctx.beginPath();ctx.arc(x*w,y*h,f.size*Math.max(1,w/900),0,6.283);ctx.fill();}ctx.restore();}
@@ -1357,7 +1478,8 @@ globalThis.SceneWindow=(()=>{
   function paint(){
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
    setText('clock',clock(minute));setText('date',(nameOf(city)?CityCatalog[city].name+' · ':'')+dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
-   setText('title',scene.title);setText('place',scene.place);setText('caption',scene.caption);
+   const eve=NewYear.words(city,instant);root.classList.toggle('eve',Boolean(eve));part('big').hidden=!eve?.big;if(eve?.big){setText('big-text',eve.big);setText('big-note',eve.note||'');part('big').classList.toggle('year',Boolean(eve.note));}
+   setText('title',eve?.title||scene.title);setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
    setText('weather',weatherMode!=='auto'?'示範 · '+{sun:night?'晴夜':'晴天',cloud:'多雲',rain:'下雨'}[weatherMode]:reading?(reading.stale?'舊資料 · ':'')+Math.round(reading.temperature)+'° · '+now.label:weatherFailed?'天氣暫不可用':'天氣連線中…');
@@ -1395,13 +1517,15 @@ globalThis.SceneWindow=(()=>{
     if(release||Math.abs(at-instant)>5000||Math.abs(at-Date.now())<1000)visiting=null;
     instant=at;minute=PairedDay.minute(city,at);sunUp=Math.abs(at-Date.now())>600000?DayPlan.daylight(city,at):null;if(release&&held){held=false;save();}
     if(scenes[select])visiting=segments().some(s=>s.index===select)?null:select;
-    index=scenes[select]?select:held?index:visiting??indexNow();if(select!==null)save();if(wanted!==index)show(index);paint();
+    index=scenes[select]?select:held?index:visiting??tonight();if(select!==null)save();
+    const since=NewYear.since(city,at)??-1,begins=!moving&&(since>=0)!==(fire>=0);if(Math.abs(since-fire)>.5||since<0)fire=since;if(begins&&current)draw(current);
+    if(wanted!==index)show(index);paint();
    },
-   hold(){held=!held;if(!held)index=indexNow();save();if(wanted!==index)show(index);paint();},
+   hold(){held=!held;if(!held)index=tonight();save();if(wanted!==index)show(index);paint();},
    resize(){const [w,h]=size();root.classList.toggle('compact',w<=560||h<=470);if(!current)return;arrange(current);if(previous)arrange(previous);draw(current);label();if(current.city===city&&neededWidth(current.scene)>current.imageWidth)show(index);},
    retry(){if(!part('error').hidden)show(index);refreshWeather();},
    setMotion(on){moving=on;if(!on)settle();},
-   tick(dt){if(!moving)return;effectTime+=dt;const blend=1-Math.exp(-dt);for(const kind of ['rain','snow','fog'])weather[kind]+=(target(kind)-weather[kind])*blend;weather.cloud+=(cloudTarget()-weather.cloud)*blend;if(current)draw(current);if(previous)draw(previous);}
+   tick(dt){if(!moving)return;effectTime+=dt;if(fire>=0)fire+=dt;const blend=1-Math.exp(-dt);for(const kind of ['rain','snow','fog'])weather[kind]+=(target(kind)-weather[kind])*blend;weather.cloud+=(cloudTarget()-weather.cloud)*blend;if(current)draw(current);if(previous)draw(previous);}
   };
  }
  return Object.freeze({create,layout,widthFor,clock});
@@ -1421,7 +1545,7 @@ globalThis.SceneWindow=(()=>{
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right),oldPair=pairOf(read('quiet-hours.pair.v2')),asked={left:cityOf(params.get('left')),right:cityOf(params.get('right'))};
  // Names given to cities, and a window someone sent with this link (see names.js).
  const names=WindowNames.load(),from=only?'':WindowNames.sender(location.hash);let gift=null;
- let kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
+ let following=false,parked=null,kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
  if(saved?.mode==='daily'){host=cityOf(saved.host)||host;dailySlot=saved.side==='right'?'right':'left';bookmark=pairOf(saved.bookmark);}
  const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host),[other(dailySlot)]:host});
  if(only){kind='single';slots={left:only};}
@@ -1436,12 +1560,12 @@ globalThis.SceneWindow=(()=>{
  const nameOf=city=>WindowNames.title(gift?.city===city?gift.name:names[city]);
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
  function showPair(){if(only)return;const pair=shownPair(),side=sideOf(dailySlot);
-  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
+  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);if(parked){for(const key of keys)url.searchParams.delete(key);url.searchParams.set('relay','1');}else url.searchParams.delete('relay');if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
   for(const key of keys)$(key+'-city').value=kind==='daily'&&key===side?'daily':pair[key];}
  function savePair(){dropGift();if(kind==='daily')write(PREF,{mode:'daily',host,side:sideOf(dailySlot),...(bookmark?{bookmark}:{})});else if(kind==='pinned')write(PREF,{mode:'pinned',...shownPair()});showPair();}
 
  // Time: live follows the clock, tour passes a day in two minutes, preview is a glance.
- let instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
+ let rehearsalEnd=0,instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),windows={};
  for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf});
  const each=fn=>{for(const slot of keys)fn(windows[slot],slot);};
@@ -1451,7 +1575,20 @@ globalThis.SceneWindow=(()=>{
  function startDaily(slot,nextHost){const stay=kind==='daily'&&slots[slot]!==nextHost;kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
   // Choosing a new city for the other window leaves the random one as it is.
   if(!stay){slots[slot]=DayPlan.guest(host);loadSlot(slot);}savePair();}
- function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily')setSlot(dailySlot,DayPlan.guest(host));}
+ // New Year's Eve: the far window travels with the new year, stop by stop. The random window does so by
+ // itself; a chosen pair only when asked, and it comes back afterwards.
+ function relayMove(){
+  if(!following)return;const now=NewYear.relay(Date.now());if(!now){relayFollow(false);return;}
+  const slot=parked?parked.slot:dailySlot,own=slots[other(slot)],cities=now.show.cities.filter(c=>c!==own);
+  if(cities.length&&!cities.includes(slots[slot])){setSlot(slot,cities[Math.floor(Math.random()*cities.length)]);if(windows[slot].city)showPair();}
+ }
+ function relayFollow(on){
+  if(on===following)return;
+  if(on){if(kind!=='daily'){const own=mine();parked={kind,slots:{...slots},slot:keys.find(k=>slots[k]!==own)};kind='link';dropGift();}following=true;relayMove();}
+  else{following=false;if(parked){const back=parked;parked=null;kind=back.kind;for(const key of keys)setSlot(key,back.slots[key]);}}
+  showPair();
+ }
+ function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily'&&!following)setSlot(dailySlot,DayPlan.guest(host));}
  function jump(slot,index){instant=M.nextInstant(slots[slot],instant,index);mode='preview';sync(slot,index);ui();wake();}
  const next=slot=>jump(slot,windows[slot].nextIndex());
  function goLive(release){instant=Date.now();mode='live';sync(null,null,release);ui();}
@@ -1464,10 +1601,19 @@ globalThis.SceneWindow=(()=>{
   document.body.classList.remove('quiet-idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(panelOpen()||cards?.isOpen()||document.querySelector(':focus-visible'))return;document.body.classList.add('quiet-idle');},4500);}
  function setAbout(open){if(open)fillNames();if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
  function ui(){
-  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
-  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live');
+  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':mode==='rehearse'?'彩排中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
+  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':mode==='rehearse'?'跨年倒數彩排':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live'&&mode!=='rehearse');relayUi();
   each((w,slot)=>{const side=sideOf(slot);if(!only)text(side+'-name-city',C[slots[slot]].name);text(side+'-hold',w.held?'恢復換景':'固定此景');attr(side+'-hold','aria-pressed',w.held);});
   const local=new Date(instant),minutes=local.getHours()*60+local.getMinutes();if(!scrubTimer&&!$('about').hidden)$('scrub').value=minutes;text('scrub-time',mode==='live'?'此刻':SceneWindow.clock(minutes));
+ }
+ const near=!only&&NewYear.near(Date.now());let stopsShown='';
+ function relayUi(){
+  const now=only?null:NewYear.relay(Date.now()),chip=now&&(now.here||now.next);$('relay-chip').hidden=!chip;
+  if(chip){const seen=Object.values(slots).find(c=>chip.cities.includes(c))||chip.cities[0];text('relay-chip',now.here?C[seen].name+' · '+now.year+' 到了':'下一站 '+C[seen].name+' · '+NewYear.left(chip.at-Date.now()));}
+  if(!near||$('about').hidden)return;const year=NewYear.yearAt(Date.now()),stops=NewYear.route(year),place=s=>s.cities.map(c=>C[c].name).join('、'),clock=at=>new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(at);
+  $('relay').hidden=false;text('relay-text',!now?'新年會從'+place(stops[0])+'開始，一站一站走過 '+stops.length+' 個時區，最後才到'+place(stops.at(-1))+'。第一站是你這裡的 '+clock(stops[0].at)+'。':now.next?(now.passed?'新年已經走過 '+now.passed+' 站。':'新年還沒出發。')+'下一站 '+place(now.next)+'，還有 '+NewYear.left(now.next.at-Date.now())+'。':'新年走完了一圈，'+stops.length+' 站都是 '+year+' 了。');
+  $('relay-follow').hidden=!now?.next;attr('relay-follow','aria-pressed',following);text('relay-summary',stops.length+' 站的時間（你這裡的時間）');
+  const state=year+':'+(now?.passed??0);if(state===stopsShown)return;stopsShown=state;$('relay-stops').innerHTML=stops.map((s,i)=>'<li'+(now&&i<now.passed?' class="passed"':'')+'><time>'+clock(s.at)+'</time> '+place(s)+'</li>').join('');
  }
  // What each window shows right now, for cards and for cats met in real time.
  const scene=slot=>{const v=windows[slot].status();return v?{city:slots[slot],scene:C[slots[slot]].scenes[v.index].id,...(v.weather?{weather:v.weather}:{})}:null;};
@@ -1475,6 +1621,8 @@ globalThis.SceneWindow=(()=>{
 
  for(const side of keys){const slot=()=>shown()[keys.indexOf(side)];
   $(side+'-city').addEventListener('change',()=>{const physical=slot(),value=$(side+'-city').value,picked=cityOf(value);
+   // Choosing a city for the travelling window ends the journey there.
+   if(following&&(parked||physical===dailySlot))relayFollow(false);
    if(value==='daily')startDaily(physical,slots[other(physical)]);
    else if(!picked)return;
    else if(kind==='daily'&&physical!==dailySlot)startDaily(dailySlot,picked);
@@ -1486,6 +1634,15 @@ globalThis.SceneWindow=(()=>{
   for(const type of ['pointerover','focusin'])$(side).addEventListener(type,()=>{active=side;});}
  $('scrub').addEventListener('input',()=>{const date=new Date(),value=Number($('scrub').value);date.setHours(Math.floor(value/60),value%60,0,0);instant=date.getTime();mode='preview';$('about').classList.add('scrubbing');clearTimeout(scrubTimer);scrubTimer=setTimeout(()=>{scrubTimer=null;$('about').classList.remove('scrubbing');},1200);sync();ui();wake();});
  $('tour').addEventListener('click',()=>{mode=mode==='tour'?'preview':'tour';sync();ui();wake();});
+ $('relay-chip').addEventListener('click',()=>{setAbout($('about').hidden);$('about').scrollTop=0;});
+ $('relay-follow').addEventListener('click',()=>{relayFollow(!following);closeOffer();sync();ui();wake();});
+ // Fifteen seconds before midnight in your own city, then a minute of fireworks, then back to now.
+ $('relay-try').addEventListener('click',()=>{const city=mine();instant=NewYear.midnight(city,NewYear.yearAt(Date.now()))-15000;rehearsalEnd=instant+80000;mode='rehearse';setAbout(false);closePanels();sync();ui();wake();});
+ $('relay-share').addEventListener('click',async()=>{
+  const url=new URL(base||'./',location.href);url.search='?relay=1';url.hash='';const words='新年從皇后鎮出發，一站一站走過全世界的窗。';wake();
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'跨年接力 · 兩地之間',text:words,url:String(url)});return;}catch(error){if(error?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(words+' '+url);text('relay-note','連結已複製，貼給朋友就可以。');}catch{text('relay-note','請複製這個連結：'+url);}
+ });
  $('live').addEventListener('click',()=>{goLive(true);wake();});
  $('swap').addEventListener('click',()=>{swapped=!swapped;$('cities').classList.toggle('swapped',swapped);savePair();ui();wake();});
  $('about-button').addEventListener('click',()=>setAbout($('about').hidden));$('close-about').addEventListener('click',()=>setAbout(false));
@@ -1544,7 +1701,10 @@ globalThis.SceneWindow=(()=>{
   $('outside').checked=kept?.on===true;if(Number.isFinite(kept?.volume))$('outside-volume').value=Math.max(0,Math.min(100,kept.volume));
   const keep=()=>write(OUT,{on:$('outside').checked,volume:Number($('outside-volume').value)});
   function begin(){if(!$('outside').checked||outside.isPlaying())return;listen();outside.setVolume(outsideLevel());text('outside-note',outside.play()?'':'這個瀏覽器無法播放');}
-  function listen(){if(!$('outside').checked)return;for(const slot of keys){const v=windows[slot].status();if(v)outside.hear(keys.indexOf(slot),Surround.mix(C[slots[slot]].scenes[v.index],v.effect,v.weather?.t??null),only?0:sideOf(slot)==='left'?-1:1);}}
+  const bursts={};
+  function listen(){if(!$('outside').checked)return;
+   for(const slot of keys){const s=(NewYear.since(slots[slot],instant)??-1)-.55;if(s<0||s>=NewYear.SHOW||NewYear.QUIET[slots[slot]]){delete bursts[slot];continue;}const n=Math.floor(s/NewYear.every(s));if(bursts[slot]!==undefined&&bursts[slot]!==n)outside.thud(only?0:sideOf(slot)==='left'?-1:1,.5+n*7%5/10);bursts[slot]=n;}
+   for(const slot of keys){const v=windows[slot].status();if(v)outside.hear(keys.indexOf(slot),Surround.mix(C[slots[slot]].scenes[v.index],v.effect,v.weather?.t??null),only?0:sideOf(slot)==='left'?-1:1);}}
   $('outside').addEventListener('change',()=>{keep();if($('outside').checked)begin();else outside.stop();wake();});
   $('outside-volume').addEventListener('input',()=>{keep();outside.setVolume(outsideLevel());wake();});
   // Browsers allow sound only after a touch or a key, so a remembered choice waits for one.
@@ -1573,14 +1733,16 @@ globalThis.SceneWindow=(()=>{
   box.addEventListener('change',()=>{write('quiet-hours.keep-awake',box.checked);update();wake();});return {update};})();
 
  function frame(stamp){requestAnimationFrame(frame);if(document.hidden||timer.isAsleep()){previous=0;return;}if(!previous)previous=stamp;const dt=Math.min((stamp-previous)/1000,.15);previous=stamp;
-  instant=M.advance(instant,dt,mode,Date.now());drawBudget+=dt;uiBudget+=dt;
+  instant=M.advance(instant,dt,mode,Date.now());if(mode==='rehearse'&&instant>=rehearsalEnd)goLive(false);drawBudget+=dt;uiBudget+=dt;
   if(drawBudget>=1/24){const passed=drawBudget;drawBudget=0;each(w=>w.tick(passed));}
   if(uiBudget<.2)return;const passed=uiBudget;uiBudget=0;
-  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}sync();sound.listen();ui();}
+  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}relayMove();sync();sound.listen();ui();}
 
  care=globalThis.ScreenCare?.attach()||null;
  cards=Postcard.attach({base,today:()=>DayPlan.calendarDay(),snapshot,isLive:()=>mode==='live',wake,onOpen(){setAboutQuietly();closePanels();closeOffer();}});
  function setAboutQuietly(){$('about').hidden=true;attr('about-button','aria-expanded',false);}
+ // Before the first paint, so the visit starts at the right stop.
+ const invitedAlong=!only&&params.get('relay')==='1'&&near;if(!only&&!gift&&NewYear.relay(Date.now())&&(kind==='daily'||invitedAlong))relayFollow(true);
  setMotion();each((w,slot)=>{w.resize();loadSlot(slot);});sync();showPair();offerDaily();showGift();awake.update();
  Visit.send(Visit.record(today,{existing:Boolean(saved||oldPair)}));
  ui();wake();requestAnimationFrame(frame);

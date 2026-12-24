@@ -51,11 +51,14 @@ globalThis.Postcard=(()=>{
   const layer=document.createElement('canvas');layer.width=W;layer.height=H;const ctx=layer.getContext('2d');ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';
   sides.forEach((s,i)=>{const x=40+i*780,y=40,w=740,h=832,scene=Album.sceneOf(s.city,s.scene);if(images[i])ctx.drawImage(images[i],x,y,w,h);else{ctx.fillStyle='#e6dfcd';ctx.fillRect(x,y,w,h);}
    if(images[i]&&s.weather)sky(ctx,WeatherNow.describe(s.weather.code,s.weather.day).effect,masks?.[s.city]?.[s.scene],scene,x,y,w,h);
+   // A card made in the first half hour of a year keeps the fireworks.
+   if(images[i]&&masks&&globalThis.NewYear&&scene.light==='night'&&(NewYear.since(s.city,card.at)??-1)>=0){try{const found=NewYear.sky(images[i],masks[s.city][s.scene],{w,h});NewYear.paint(ctx,s.city,9.4+Math.floor(card.at/1000)%40,found,x,y,w,h);}catch{}}
    ctx.fillStyle=INK;ctx.textAlign='left';ctx.font='600 40px '+SANS;ctx.fillText(C[s.city].name,x+4,944);ctx.textAlign='right';ctx.font='300 44px '+SANS;ctx.fillText(timeIn(s.city,card.at),x+w-4,944);
    ctx.fillStyle=SOFT;ctx.textAlign='left';fitted(ctx,scene.place,x+4,990,29,390,SANS);ctx.textAlign='right';fitted(ctx,[dateIn(s.city,card.at),weatherText(s.weather)].filter(Boolean).join(' · '),x+w-4,990,29,330,SANS);});
   ctx.strokeStyle='#2b3d3326';ctx.beginPath();ctx.moveTo(44,1022);ctx.lineTo(W-44,1022);ctx.stroke();
   ctx.fillStyle=INK;ctx.textAlign='center';if(card.note){ctx.font='46px '+SERIF;const long=ctx.measureText(card.note).width>W-160,letters=[...card.note],half=Math.ceil(letters.length/2),space=letters.findIndex((c,i)=>i>=half-6&&i<=half+6&&/[\s，。！？、,.!?]/.test(c)),cut=space<0?half:space+1;
    if(long)[letters.slice(0,cut),letters.slice(cut)].forEach((part,i)=>fitted(ctx,part.join('').trim(),W/2,1070+i*46,36,W-160,SERIF));else ctx.fillText(card.note,W/2,1092);}
+  if(globalThis.NewYear&&sides.some(s=>(NewYear.since(s.city,card.at)??-1)>=0)){ctx.fillStyle='#a5543a';ctx.textAlign='center';ctx.font='32px '+SERIF;ctx.fillText('新年快樂 '+NewYear.yearAt(card.at),W/2,1158);}
   ctx.fillStyle=SOFT;ctx.textAlign='left';ctx.font='27px '+SANS;ctx.fillText(dayText(card.day),44,1158);ctx.textAlign='right';ctx.fillText('兩地之間 · quiet-hours.vercel.app',W-44,1158);
   canvas.width=W;canvas.height=H;canvas.getContext('2d').drawImage(layer,0,0);
  }

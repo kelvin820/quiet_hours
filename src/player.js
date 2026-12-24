@@ -12,7 +12,7 @@
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right),oldPair=pairOf(read('quiet-hours.pair.v2')),asked={left:cityOf(params.get('left')),right:cityOf(params.get('right'))};
  // Names given to cities, and a window someone sent with this link (see names.js).
  const names=WindowNames.load(),from=only?'':WindowNames.sender(location.hash);let gift=null;
- let kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
+ let following=false,parked=null,kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
  if(saved?.mode==='daily'){host=cityOf(saved.host)||host;dailySlot=saved.side==='right'?'right':'left';bookmark=pairOf(saved.bookmark);}
  const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host),[other(dailySlot)]:host});
  if(only){kind='single';slots={left:only};}
@@ -27,12 +27,12 @@
  const nameOf=city=>WindowNames.title(gift?.city===city?gift.name:names[city]);
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
  function showPair(){if(only)return;const pair=shownPair(),side=sideOf(dailySlot);
-  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
+  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);if(parked){for(const key of keys)url.searchParams.delete(key);url.searchParams.set('relay','1');}else url.searchParams.delete('relay');if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
   for(const key of keys)$(key+'-city').value=kind==='daily'&&key===side?'daily':pair[key];}
  function savePair(){dropGift();if(kind==='daily')write(PREF,{mode:'daily',host,side:sideOf(dailySlot),...(bookmark?{bookmark}:{})});else if(kind==='pinned')write(PREF,{mode:'pinned',...shownPair()});showPair();}
 
  // Time: live follows the clock, tour passes a day in two minutes, preview is a glance.
- let instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
+ let rehearsalEnd=0,instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),windows={};
  for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf});
  const each=fn=>{for(const slot of keys)fn(windows[slot],slot);};
@@ -42,7 +42,20 @@
  function startDaily(slot,nextHost){const stay=kind==='daily'&&slots[slot]!==nextHost;kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
   // Choosing a new city for the other window leaves the random one as it is.
   if(!stay){slots[slot]=DayPlan.guest(host);loadSlot(slot);}savePair();}
- function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily')setSlot(dailySlot,DayPlan.guest(host));}
+ // New Year's Eve: the far window travels with the new year, stop by stop. The random window does so by
+ // itself; a chosen pair only when asked, and it comes back afterwards.
+ function relayMove(){
+  if(!following)return;const now=NewYear.relay(Date.now());if(!now){relayFollow(false);return;}
+  const slot=parked?parked.slot:dailySlot,own=slots[other(slot)],cities=now.show.cities.filter(c=>c!==own);
+  if(cities.length&&!cities.includes(slots[slot])){setSlot(slot,cities[Math.floor(Math.random()*cities.length)]);if(windows[slot].city)showPair();}
+ }
+ function relayFollow(on){
+  if(on===following)return;
+  if(on){if(kind!=='daily'){const own=mine();parked={kind,slots:{...slots},slot:keys.find(k=>slots[k]!==own)};kind='link';dropGift();}following=true;relayMove();}
+  else{following=false;if(parked){const back=parked;parked=null;kind=back.kind;for(const key of keys)setSlot(key,back.slots[key]);}}
+  showPair();
+ }
+ function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily'&&!following)setSlot(dailySlot,DayPlan.guest(host));}
  function jump(slot,index){instant=M.nextInstant(slots[slot],instant,index);mode='preview';sync(slot,index);ui();wake();}
  const next=slot=>jump(slot,windows[slot].nextIndex());
  function goLive(release){instant=Date.now();mode='live';sync(null,null,release);ui();}
@@ -55,10 +68,19 @@
   document.body.classList.remove('quiet-idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(panelOpen()||cards?.isOpen()||document.querySelector(':focus-visible'))return;document.body.classList.add('quiet-idle');},4500);}
  function setAbout(open){if(open)fillNames();if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
  function ui(){
-  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
-  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live');
+  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':mode==='rehearse'?'彩排中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
+  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':mode==='rehearse'?'跨年倒數彩排':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live'&&mode!=='rehearse');relayUi();
   each((w,slot)=>{const side=sideOf(slot);if(!only)text(side+'-name-city',C[slots[slot]].name);text(side+'-hold',w.held?'恢復換景':'固定此景');attr(side+'-hold','aria-pressed',w.held);});
   const local=new Date(instant),minutes=local.getHours()*60+local.getMinutes();if(!scrubTimer&&!$('about').hidden)$('scrub').value=minutes;text('scrub-time',mode==='live'?'此刻':SceneWindow.clock(minutes));
+ }
+ const near=!only&&NewYear.near(Date.now());let stopsShown='';
+ function relayUi(){
+  const now=only?null:NewYear.relay(Date.now()),chip=now&&(now.here||now.next);$('relay-chip').hidden=!chip;
+  if(chip){const seen=Object.values(slots).find(c=>chip.cities.includes(c))||chip.cities[0];text('relay-chip',now.here?C[seen].name+' · '+now.year+' 到了':'下一站 '+C[seen].name+' · '+NewYear.left(chip.at-Date.now()));}
+  if(!near||$('about').hidden)return;const year=NewYear.yearAt(Date.now()),stops=NewYear.route(year),place=s=>s.cities.map(c=>C[c].name).join('、'),clock=at=>new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(at);
+  $('relay').hidden=false;text('relay-text',!now?'新年會從'+place(stops[0])+'開始，一站一站走過 '+stops.length+' 個時區，最後才到'+place(stops.at(-1))+'。第一站是你這裡的 '+clock(stops[0].at)+'。':now.next?(now.passed?'新年已經走過 '+now.passed+' 站。':'新年還沒出發。')+'下一站 '+place(now.next)+'，還有 '+NewYear.left(now.next.at-Date.now())+'。':'新年走完了一圈，'+stops.length+' 站都是 '+year+' 了。');
+  $('relay-follow').hidden=!now?.next;attr('relay-follow','aria-pressed',following);text('relay-summary',stops.length+' 站的時間（你這裡的時間）');
+  const state=year+':'+(now?.passed??0);if(state===stopsShown)return;stopsShown=state;$('relay-stops').innerHTML=stops.map((s,i)=>'<li'+(now&&i<now.passed?' class="passed"':'')+'><time>'+clock(s.at)+'</time> '+place(s)+'</li>').join('');
  }
  // What each window shows right now, for cards and for cats met in real time.
  const scene=slot=>{const v=windows[slot].status();return v?{city:slots[slot],scene:C[slots[slot]].scenes[v.index].id,...(v.weather?{weather:v.weather}:{})}:null;};
@@ -66,6 +88,8 @@
 
  for(const side of keys){const slot=()=>shown()[keys.indexOf(side)];
   $(side+'-city').addEventListener('change',()=>{const physical=slot(),value=$(side+'-city').value,picked=cityOf(value);
+   // Choosing a city for the travelling window ends the journey there.
+   if(following&&(parked||physical===dailySlot))relayFollow(false);
    if(value==='daily')startDaily(physical,slots[other(physical)]);
    else if(!picked)return;
    else if(kind==='daily'&&physical!==dailySlot)startDaily(dailySlot,picked);
@@ -77,6 +101,15 @@
   for(const type of ['pointerover','focusin'])$(side).addEventListener(type,()=>{active=side;});}
  $('scrub').addEventListener('input',()=>{const date=new Date(),value=Number($('scrub').value);date.setHours(Math.floor(value/60),value%60,0,0);instant=date.getTime();mode='preview';$('about').classList.add('scrubbing');clearTimeout(scrubTimer);scrubTimer=setTimeout(()=>{scrubTimer=null;$('about').classList.remove('scrubbing');},1200);sync();ui();wake();});
  $('tour').addEventListener('click',()=>{mode=mode==='tour'?'preview':'tour';sync();ui();wake();});
+ $('relay-chip').addEventListener('click',()=>{setAbout($('about').hidden);$('about').scrollTop=0;});
+ $('relay-follow').addEventListener('click',()=>{relayFollow(!following);closeOffer();sync();ui();wake();});
+ // Fifteen seconds before midnight in your own city, then a minute of fireworks, then back to now.
+ $('relay-try').addEventListener('click',()=>{const city=mine();instant=NewYear.midnight(city,NewYear.yearAt(Date.now()))-15000;rehearsalEnd=instant+80000;mode='rehearse';setAbout(false);closePanels();sync();ui();wake();});
+ $('relay-share').addEventListener('click',async()=>{
+  const url=new URL(base||'./',location.href);url.search='?relay=1';url.hash='';const words='新年從皇后鎮出發，一站一站走過全世界的窗。';wake();
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'跨年接力 · 兩地之間',text:words,url:String(url)});return;}catch(error){if(error?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(words+' '+url);text('relay-note','連結已複製，貼給朋友就可以。');}catch{text('relay-note','請複製這個連結：'+url);}
+ });
  $('live').addEventListener('click',()=>{goLive(true);wake();});
  $('swap').addEventListener('click',()=>{swapped=!swapped;$('cities').classList.toggle('swapped',swapped);savePair();ui();wake();});
  $('about-button').addEventListener('click',()=>setAbout($('about').hidden));$('close-about').addEventListener('click',()=>setAbout(false));
@@ -135,7 +168,10 @@
   $('outside').checked=kept?.on===true;if(Number.isFinite(kept?.volume))$('outside-volume').value=Math.max(0,Math.min(100,kept.volume));
   const keep=()=>write(OUT,{on:$('outside').checked,volume:Number($('outside-volume').value)});
   function begin(){if(!$('outside').checked||outside.isPlaying())return;listen();outside.setVolume(outsideLevel());text('outside-note',outside.play()?'':'這個瀏覽器無法播放');}
-  function listen(){if(!$('outside').checked)return;for(const slot of keys){const v=windows[slot].status();if(v)outside.hear(keys.indexOf(slot),Surround.mix(C[slots[slot]].scenes[v.index],v.effect,v.weather?.t??null),only?0:sideOf(slot)==='left'?-1:1);}}
+  const bursts={};
+  function listen(){if(!$('outside').checked)return;
+   for(const slot of keys){const s=(NewYear.since(slots[slot],instant)??-1)-.55;if(s<0||s>=NewYear.SHOW||NewYear.QUIET[slots[slot]]){delete bursts[slot];continue;}const n=Math.floor(s/NewYear.every(s));if(bursts[slot]!==undefined&&bursts[slot]!==n)outside.thud(only?0:sideOf(slot)==='left'?-1:1,.5+n*7%5/10);bursts[slot]=n;}
+   for(const slot of keys){const v=windows[slot].status();if(v)outside.hear(keys.indexOf(slot),Surround.mix(C[slots[slot]].scenes[v.index],v.effect,v.weather?.t??null),only?0:sideOf(slot)==='left'?-1:1);}}
   $('outside').addEventListener('change',()=>{keep();if($('outside').checked)begin();else outside.stop();wake();});
   $('outside-volume').addEventListener('input',()=>{keep();outside.setVolume(outsideLevel());wake();});
   // Browsers allow sound only after a touch or a key, so a remembered choice waits for one.
@@ -164,14 +200,16 @@
   box.addEventListener('change',()=>{write('quiet-hours.keep-awake',box.checked);update();wake();});return {update};})();
 
  function frame(stamp){requestAnimationFrame(frame);if(document.hidden||timer.isAsleep()){previous=0;return;}if(!previous)previous=stamp;const dt=Math.min((stamp-previous)/1000,.15);previous=stamp;
-  instant=M.advance(instant,dt,mode,Date.now());drawBudget+=dt;uiBudget+=dt;
+  instant=M.advance(instant,dt,mode,Date.now());if(mode==='rehearse'&&instant>=rehearsalEnd)goLive(false);drawBudget+=dt;uiBudget+=dt;
   if(drawBudget>=1/24){const passed=drawBudget;drawBudget=0;each(w=>w.tick(passed));}
   if(uiBudget<.2)return;const passed=uiBudget;uiBudget=0;
-  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}sync();sound.listen();ui();}
+  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}relayMove();sync();sound.listen();ui();}
 
  care=globalThis.ScreenCare?.attach()||null;
  cards=Postcard.attach({base,today:()=>DayPlan.calendarDay(),snapshot,isLive:()=>mode==='live',wake,onOpen(){setAboutQuietly();closePanels();closeOffer();}});
  function setAboutQuietly(){$('about').hidden=true;attr('about-button','aria-expanded',false);}
+ // Before the first paint, so the visit starts at the right stop.
+ const invitedAlong=!only&&params.get('relay')==='1'&&near;if(!only&&!gift&&NewYear.relay(Date.now())&&(kind==='daily'||invitedAlong))relayFollow(true);
  setMotion();each((w,slot)=>{w.resize();loadSlot(slot);});sync();showPair();offerDaily();showGift();awake.update();
  Visit.send(Visit.record(today,{existing:Boolean(saved||oldPair)}));
  ui();wake();requestAnimationFrame(frame);

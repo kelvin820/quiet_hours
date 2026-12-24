@@ -21,7 +21,7 @@ test('each city file is complete, so a new city needs no other edits',()=>{
   assert.equal(new Set(city.scenes.map(s=>s.id)).size,city.scenes.length);const periods=[0,300,420,540,720,840,1020,1140,1440];
   // All eight periods, or the four a new city starts with. Seasonal scenes come last, so saved scene numbers stay right.
   const base=city.scenes.filter(s=>!s.season),filled=periods.slice(1).filter((end,i)=>base.some(s=>s.start>=periods[i]&&s.end<=end));assert.ok(filled.length===8||filled.join()==='720,1020,1140,1440',city.id+' has scenes only until '+filled);
-  assert.ok(city.scenes.slice(0,base.length).every(s=>!s.season),city.id);for(const s of city.scenes)assert.ok(s.season===undefined||['spring','summer','autumn','winter','newyear'].includes(s.season),s.id);
+  assert.ok(city.scenes.slice(0,base.length).every(s=>!s.season),city.id);for(const s of city.scenes)assert.ok(s.season===undefined||['spring','summer','autumn','winter','newyear','christmas','yearend','valentine','lantern','dragonboat','midautumn','solstice'].includes(s.season),s.id);
   for(const s of city.scenes)assert.ok(periods.slice(1).some((end,i)=>s.start>=periods[i]&&s.start<s.end&&s.end<=end),city.id+'/'+s.id);
   for(const s of city.scenes){assert.ok(s.title&&s.place&&s.caption&&s.cat&&['night','dawn','morning','day','afternoon','sunset'].includes(s.light),city.id+'/'+s.id);assert.equal(s.mask.cat.length,4);assert.ok(s.mask.rain.length&&s.mask.sky.length||s.id==='midnight-newyear',city.id+'/'+s.id);}
  }

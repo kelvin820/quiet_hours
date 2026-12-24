@@ -73,7 +73,7 @@ async function encode({jobs,sheet},write){
   return made;
 }
 
-const PLAYER=['two-cities/day-plan.js','two-cities/paired-model.js','two-cities/ambience.js','two-cities/visit.js','two-cities/weather-now.js','two-cities/window-label.js','two-cities/album.js','two-cities/postcard.js','two-cities/screen-care.js'].map(f=>'dist/'+f).concat('src/sounds.js','src/quiet-timer.js','src/names.js','src/scene.js','src/player.js');
+const PLAYER=['two-cities/day-plan.js','two-cities/paired-model.js','two-cities/ambience.js','two-cities/visit.js','two-cities/weather-now.js','two-cities/window-label.js','two-cities/album.js','two-cities/postcard.js','two-cities/screen-care.js'].map(f=>'dist/'+f).concat('src/new-year.js','src/sounds.js','src/quiet-timer.js','src/names.js','src/scene.js','src/player.js');
 const STYLE=['dist/two-cities/paired.css','dist/two-cities/screen-care.css','src/scene.css'];
 
 // Who made the music, for the panel on every page.

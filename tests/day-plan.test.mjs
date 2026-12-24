@@ -87,3 +87,10 @@ test('New Year scenes come up from two weeks before until the Lantern Festival',
  assert.deepEqual(['2027-01-22','2027-01-23','2027-02-06','2027-02-21','2027-02-22','2028-01-12'].map(has),[false,true,true,true,false,true]);
  for(let d=0;d<30;d++)for(const s of P.segments('taipei',Date.UTC(2027,0,23,4)+d*DAY))assert.ok(s.end-s.start>=20,d+': '+(s.end-s.start));
 });
+test('feast scenes come up around their day, and on the day itself they do not share their hours',async()=>{
+ const feasts=['christmas','yearend','valentine','lantern','dragonboat','midautumn','solstice'],{DayPlan:P}=await world({taipei:{zone:'Asia/Taipei',point:[25,121.5],evergreen:true,aliases:{has:[],is:[]},scenes:[...paint(Object.keys(HOURS)),...paint(['evening'],{season:'winter'}),...feasts.flatMap(season=>paint(['evening'],{season}))]}});
+ const evening=iso=>[...P.segments('taipei',Date.parse(iso+'T04:00:00Z'))].map(s=>s.index).filter(i=>i>=7).sort((a,b)=>a-b),at=name=>9+feasts.indexOf(name);
+ for(const [name,on,off] of [['christmas',['2026-12-01','2026-12-23','2026-12-28','2027-01-05'],['2026-11-30','2027-01-06']],['yearend',['2026-12-29','2027-01-01'],['2026-12-28','2027-01-02']],['valentine',['2027-02-10'],['2027-02-09','2027-02-15']],['lantern',['2027-02-18','2027-02-21'],['2027-02-17','2027-02-22']],['dragonboat',['2027-06-02','2028-05-27'],['2027-06-10']],['midautumn',['2027-09-11','2027-09-16'],['2027-09-10','2027-09-17']],['solstice',['2026-12-19'],['2026-12-18','2026-12-23']]]){for(const d of on){assert.ok(evening(d).includes(at(name)),name+' '+d);assert.ok(evening(d).length>1,d);}for(const d of off)assert.ok(!evening(d).includes(at(name)),name+' '+d);}
+ for(const [day,name] of [['2026-12-24','christmas'],['2026-12-25','christmas'],['2026-12-31','yearend'],['2027-02-14','valentine'],['2027-02-20','lantern'],['2027-06-09','dragonboat'],['2027-09-15','midautumn'],['2026-12-22','solstice']])assert.deepEqual(evening(day),[at(name)],day);
+ assert.deepEqual(evening('2027-07-10'),[7]);
+});
