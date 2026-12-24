@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 const src=f=>readFile(new URL('../'+f,import.meta.url),'utf8');
-const sources=await Promise.all(['dist/two-cities/city-catalog.js','dist/paris-eight/portrait-art.js','dist/two-cities/day-plan.js','dist/two-cities/paired-model.js','dist/two-cities/weather-now.js','src/scene.js'].map(src));
+const sources=await Promise.all(['dist/two-cities/city-catalog.js','dist/paris-eight/portrait-art.js','dist/two-cities/day-plan.js','dist/two-cities/paired-model.js','dist/two-cities/weather-now.js','src/new-year.js','src/scene.js'].map(src));
 const flush=()=>new Promise(r=>setTimeout(r,5));
 function boot({stored={},size=[960,1080],ratio=1,whole=false,code=71,extra=''}={}){
   const store=new Map(Object.entries(stored).map(([k,v])=>[k,JSON.stringify(v)])),images=[],timers=[],errors=[];let failing=false;

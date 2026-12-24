@@ -83,3 +83,9 @@ body.care-rest::after{content:"";position:fixed;inset:0;z-index:2147483647;backg
 #card-retry{min-height:44px;margin-top:8px;padding:0 18px;border:1px solid #fff3d633;border-radius:22px;font-size:13px}
 @media(prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.8}}
 #fullscreen-help{margin-top:10px}#fullscreen-help ol{margin:4px 0 8px;padding-left:20px;font-size:13px;line-height:1.8}
+/* New Year's Eve: the last ten seconds and the new year stand large in the sky of that window. */
+.eve-big{position:absolute;z-index:9;inset:14% 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;color:#fff8e9;text-align:center;text-shadow:0 2px 28px #14201dcc,0 0 4px #14201d66}.eve-big strong{font-size:clamp(76px,15vmin,170px);font-weight:300;line-height:1.05;letter-spacing:2px;font-variant-numeric:tabular-nums}.eve-big span{font-size:clamp(15px,2.4vmin,22px);letter-spacing:4px;text-indent:4px}.eve-big.year{animation:newyear 14s ease both}@keyframes newyear{0%{opacity:0;transform:scale(.94)}8%,78%{opacity:1;transform:none}100%{opacity:0}}
+.compact .eve-big{inset:23% 0 auto}.quiet-idle .eve .scene-story p{opacity:1}
+#relay-chip{max-width:52vw;padding:0 14px;overflow:hidden;text-overflow:ellipsis;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#f2d79a}
+#relay h2{margin:0;font-size:15px;font-weight:600;letter-spacing:1px;color:#f2d79a}#relay ol{list-style:none;margin:0 0 6px;padding:0;font-size:13px;line-height:2}#relay time{display:inline-block;min-width:96px;font-variant-numeric:tabular-nums;color:#c6cfbf}#relay .passed{opacity:.6}#relay details{border:0;padding:0}
+@media(prefers-reduced-motion:reduce){.eve-big.year{animation:none}}
