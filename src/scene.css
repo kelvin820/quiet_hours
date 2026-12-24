@@ -51,4 +51,7 @@
 #meet-chip{padding:0 14px;font-size:13px;white-space:nowrap;color:#f2d79a}#meet h2{margin:0;font-size:15px;font-weight:600;letter-spacing:1px;color:#f2d79a}#meet input[type=date]{color-scheme:dark}
 .quiet-idle .told .scene-story p{opacity:1}.told .scene-story [data-part=title]{max-width:30em}
 @media(prefers-reduced-motion:reduce){#together,#meet-line{transition:none}}
-.told .scene-story::before{background:radial-gradient(closest-side,rgba(20,32,29,max(var(--veil),.6)) 66%,rgba(20,32,29,0))}.ink.told .scene-story::before{background:radial-gradient(closest-side,rgba(244,240,226,max(var(--veil),.74)) 66%,rgba(244,240,226,0))}
+/* The sentence is long: a halo follows its letters, and the backing keeps to the strength measured from the painting and fades slowly. */
+.told .scene-story [data-part=title]{text-shadow:0 0 3px #14201dd9,0 0 9px #14201db3}.told .scene-story::before{inset:-60px -130px -70px -90px;background:radial-gradient(closest-side,rgba(20,32,29,var(--veil)) 30%,rgba(20,32,29,calc(var(--veil)*.62)) 62%,rgba(20,32,29,calc(var(--veil)*.2)) 84%,rgba(20,32,29,0))}
+.ink.told .scene-story [data-part=title]{text-shadow:0 0 3px #f4f0e2,0 0 9px #f4f0e2d9}.ink.told .scene-story::before{--soft:max(var(--veil),.5);background:radial-gradient(closest-side,rgba(244,240,226,var(--soft)) 40%,rgba(244,240,226,calc(var(--soft)*.62)) 66%,rgba(244,240,226,calc(var(--soft)*.2)) 86%,rgba(244,240,226,0))}
+.compact.ink.told .scene-story::before{inset:-44px -90px -50px -70px;background:radial-gradient(closest-side,rgba(244,240,226,max(var(--veil),.74)) 66%,rgba(244,240,226,0))}
