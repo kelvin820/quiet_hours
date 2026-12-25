@@ -23,3 +23,9 @@ test('the sentence tells the sky, a likely moment, and when to call',()=>{
  assert.equal(say({here:900,there:900}),'媽媽那邊是下午。');assert.match(say({here:900,there:960}),/天快黑了/);
  for(let gap=0;gap<1440;gap+=30)for(let here=0;here<1440;here+=15){const line=FarLine.call(here,(here+gap)%1440);assert.ok(/打過去剛好$/.test(line)&&!/undefined|NaN/.test(line),gap+' '+here+' '+line);}
 });
+test('the door opens first, then Taipei has two cats by day and by night',()=>{
+ const P=(city,day,hour,open,peek)=>globalThis.Meeting.painting({city,day,minute:hour*60,open,peek});
+ assert.equal(P('london',1,10,0),'door');assert.equal(P('london',1,10,13000),'door');assert.equal(P('london',1,10,14000),null);assert.equal(P('taipei',1,10,9500,true),'day');
+ assert.equal(P('taipei',1,10,20000),'day');assert.equal(P('taipei',1,17.5,20000),null);assert.equal(P('taipei',1,22,20000),'night');assert.equal(P('taipei',1,3,20000),'night');
+ assert.equal(P('taipei',2,10,0),null);assert.equal(P('taipei',2,22,0),'night');assert.equal(P('london',2,22,0),null);
+});

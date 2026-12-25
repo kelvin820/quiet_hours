@@ -16,7 +16,7 @@ test('sunrise and sunset agree with SunCalc within five minutes all year',()=>{
   assert.ok(Math.abs(ours.rise-ref.sunrise)<300000&&Math.abs(ours.set-ref.sunset)<300000,city+' day '+d+' '+(ours.set-ref.sunset));}}
 });
 test('every city covers all 1,440 minutes every day, and shows every scene within the year',()=>{
- for(const city of Object.keys(C)){const met=new Set();for(let d=0;d<430;d++){const plan=D.segments(city,Date.UTC(2026,0,1,12)+d*DAY);assert.equal(plan[0].start,0);assert.equal(plan.at(-1).end,1440);plan.forEach(s=>met.add(s.index));
+ for(const city of Object.keys(C)){const met=new Set();for(let d=0;d<430;d++){const plan=D.segments(city,Date.UTC(2026,11,1,12)+d*DAY);assert.equal(plan[0].start,0);assert.equal(plan.at(-1).end,1440);plan.forEach(s=>met.add(s.index));
   plan.forEach((s,i)=>{assert.ok(s.end-s.start>=20,city+' '+d+' '+(s.end-s.start));if(i){assert.equal(s.start,plan[i-1].end);assert.notEqual(s.index,plan[i-1].index);}});}
   assert.equal(met.size,C[city].scenes.length,city);}
 });
@@ -93,4 +93,8 @@ test('feast scenes come up around their day, and on the day itself they do not s
  for(const [name,on,off] of [['christmas',['2026-12-01','2026-12-23','2026-12-28','2027-01-05'],['2026-11-30','2027-01-06']],['yearend',['2026-12-29','2027-01-01'],['2026-12-28','2027-01-02']],['valentine',['2027-02-10'],['2027-02-09','2027-02-15']],['lantern',['2027-02-18','2027-02-21'],['2027-02-17','2027-02-22']],['dragonboat',['2027-06-02','2028-05-27'],['2027-06-10']],['midautumn',['2027-09-11','2027-09-16'],['2027-09-10','2027-09-17']],['solstice',['2026-12-19'],['2026-12-18','2026-12-23']]]){for(const d of on){assert.ok(evening(d).includes(at(name)),name+' '+d);assert.ok(evening(d).length>1,d);}for(const d of off)assert.ok(!evening(d).includes(at(name)),name+' '+d);}
  for(const [day,name] of [['2026-12-24','christmas'],['2026-12-25','christmas'],['2026-12-31','yearend'],['2027-02-14','valentine'],['2027-02-20','lantern'],['2027-06-09','dragonboat'],['2027-09-15','midautumn'],['2026-12-22','solstice']])assert.deepEqual(evening(day),[at(name)],day);
  assert.deepEqual(evening('2027-07-10'),[7]);
+});
+test('with too many scenes for one dusk they still get their time, and all have a turn',()=>{
+ const met=new Set();for(let d=0;d<4;d++){const noon=Date.UTC(2027,1,10+d,4),dusk=D.segments('taipei',noon).filter(s=>/^(sunset|maokong)/.test(C.taipei.scenes[s.index].id));assert.equal(dusk.length,4);dusk.forEach(s=>{assert.ok(s.end-s.start>=20);met.add(C.taipei.scenes[s.index].id);});}
+ assert.deepEqual([...met].sort(),['maokong','sunset','sunset-newyear','sunset-valentine','sunset-winter']);assert.equal(idAt('taipei','2027-02-14T17:40:00+08:00'),'sunset-valentine');
 });

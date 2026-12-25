@@ -60,12 +60,15 @@ globalThis.DayPlan=(()=>{
   const key=city+day;if(days.has(key))return days.get(key);
   const edges=cuts(city,day),plan=[];
   // Scenes that share a period take turns daily, so the same hour shows a
-  // different scene tomorrow while a whole day still contains them all.
-  scenesFor(city,day).forEach((list,slot)=>list.forEach((_,part)=>{
-   const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/list.length);
-   const index=list[(part+day)%list.length],last=plan.at(-1);
-   if(last?.index===index)last.end=cut(part+1);else plan.push({index,start:cut(part),end:cut(part+1)});
-  }));
+  // different scene tomorrow while a whole day still contains them all. Where
+  // that would leave under 20 minutes each, one of them waits until tomorrow.
+  scenesFor(city,day).forEach((list,slot)=>{
+   const span=edges[slot+1]-edges[slot],parts=Math.max(1,Math.min(list.length,Math.floor(span/20))),cut=n=>Math.round(edges[slot]+span*n/parts);
+   for(let part=0;part<parts;part++){
+    const index=list[(part+day)%list.length],last=plan.at(-1);
+    if(last?.index===index)last.end=cut(part+1);else plan.push({index,start:cut(part),end:cut(part+1)});
+   }
+  });
   if(days.size>40)days.clear();plan.forEach(Object.freeze);days.set(key,Object.freeze(plan));return days.get(key);
  }
  const dayIn=(city,instant)=>local(city,instant).day;
