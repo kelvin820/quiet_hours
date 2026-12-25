@@ -55,3 +55,13 @@
 .told .scene-story [data-part=title]{text-shadow:0 0 3px #14201dd9,0 0 9px #14201db3}.told .scene-story::before{inset:-60px -130px -70px -90px;background:radial-gradient(closest-side,rgba(20,32,29,var(--veil)) 30%,rgba(20,32,29,calc(var(--veil)*.62)) 62%,rgba(20,32,29,calc(var(--veil)*.2)) 84%,rgba(20,32,29,0))}
 .ink.told .scene-story [data-part=title]{text-shadow:0 0 3px #f4f0e2,0 0 9px #f4f0e2d9}.ink.told .scene-story::before{--soft:max(var(--veil),.5);background:radial-gradient(closest-side,rgba(244,240,226,var(--soft)) 40%,rgba(244,240,226,calc(var(--soft)*.62)) 66%,rgba(244,240,226,calc(var(--soft)*.2)) 86%,rgba(244,240,226,0))}
 .compact.ink.told .scene-story::before{inset:-44px -90px -50px -70px;background:radial-gradient(closest-side,rgba(244,240,226,max(var(--veil),.74)) 66%,rgba(244,240,226,0))}
+/* The lamp of the person on the other side: dim for "came today", glowing while they are here.
+   On its own dark ground, so it reads the same over a bright sky and a night one. */
+.lamp{display:flex;align-items:center;align-self:flex-start;gap:4px;margin-top:3px;padding:1px 12px 1px 6px;border-radius:14px;background:rgba(27,43,34,.62);color:#fff8e9;text-shadow:none;font-size:13px;font-weight:500;letter-spacing:.8px;line-height:1.8}.lamp svg{flex:none;width:20px;height:20px}.lamp .shade{fill:#f2b84f55}
+.lit .lamp svg{color:#ffd98c;filter:drop-shadow(0 2px 6px #ffc761)}.lit .lamp .shade{fill:#ffcb62;animation:glow 4s ease-in-out infinite}@keyframes glow{50%{fill:#e9ab3f}}
+.city::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(80% 50% at 50% 106%,rgba(255,186,84,.5),rgba(255,186,84,0));transition:opacity 4s ease}.city.lit::after{opacity:1}
+#light-chip{max-width:44vw;padding:0 14px;overflow:hidden;text-overflow:ellipsis;font-size:13px;white-space:nowrap;color:#f2d79a}
+#lights{list-style:none;margin:12px 0;padding:0}#lights li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 0;border-top:1px solid #fff4d621;font-size:13px}#lights span{flex:1 1 150px}#lights button{min-height:44px;padding:0 14px;border:1px solid #fff3d633;border-radius:22px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.city::after{transition:none}.lit .lamp .shade{animation:none}}
+/* A phone has room for one of these beside the round buttons; the person comes first. */
+@media(max-width:800px){.global-controls :is(#light-chip,#relay-chip,#meet-chip):not([hidden])~:is(#relay-chip,#meet-chip){display:none}}
