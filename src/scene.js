@@ -8,11 +8,11 @@ globalThis.SceneWindow=(()=>{
  const drops=Array.from({length:46},()=>({x:rand(),y:rand(),speed:.002+rand()*.010,size:1+rand()*2}));
  const flakes=Array.from({length:190},()=>({x:rand(),y:rand(),speed:.035+rand()*.05,size:1.1+rand()*2.3,sway:rand()*6.28,alpha:.4+rand()*.45}));
  // Where the painting sits: it fills half a screen, or is shown whole for a single city.
- function layout(cw,ch,{fx=.5,fy=.5,whole=false}={}){
-  const pick=whole?Math.min:Math.max,w=pick(cw,ch*RATIO),h=pick(ch,cw/RATIO);
+ function layout(cw,ch,{fx=.5,fy=.5,whole=false,ratio=RATIO}={}){
+  const pick=whole?Math.min:Math.max,w=pick(cw,ch*ratio),h=pick(ch,cw/ratio);
   return {w,h,x:(.5-fx)*Math.max(0,w-cw),y:(.5-fy)*Math.max(0,h-ch)};
  }
- const widthFor=(w,ratio=1)=>{const [small,large]=SceneArt.widths;return w*ratio>small*1.03?large:small;};
+ const widthFor=(w,ratio=1,widths=SceneArt.widths)=>{const [small,large]=widths;return w*ratio>small*1.03?large:small;};
  const clock=minute=>{const n=Math.floor(minute)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
  function trace(ctx,points,w,h){points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h));ctx.closePath();}
  function clip(ctx,regions,w,h){ctx.beginPath();for(const points of regions)trace(ctx,points,w,h);ctx.clip();}
@@ -43,15 +43,19 @@ globalThis.SceneWindow=(()=>{
   const tonight=()=>NewYear.scene(city,instant)??indexNow();
   const size=()=>[root.clientWidth,root.clientHeight];
   // On the day two people meet one painting fills the whole screen, moved so that its cat stays in view.
-  function around(scene){
-   const [cw,ch]=size(),{w,h}=layout(cw,ch),[x0,y0,x1,y1]=masks[scene.id].cat,at=(middle,full,view,spot)=>full-view<1?.5:Math.max(0,Math.min(1,(middle*full-view*spot)/(full-view)));
-   return layout(cw,ch,{fx:at((x0+x1)/2,w,cw,.5),fy:at((y0+y1)/2,h,ch,.68)});
+  // Its own paintings come wide and tall; a city's painting has one shape.
+  const formOf=scene=>{if(!scene.masks)return '';const [w,h]=size();return w>=h?'wide':'tall';};
+  const maskOf=(scene,form=formOf(scene))=>scene.masks?scene.masks[form]:masks[scene.id];
+  function around(scene,name=formOf(scene)){
+   const form=SceneArt.meeting?.forms[name],ratio=form?form.size[0]/form.size[1]:RATIO,[cw,ch]=size(),{w,h}=layout(cw,ch,{ratio}),[x0,y0,x1,y1]=maskOf(scene,name).cat,at=(middle,full,view,spot)=>full-view<1?.5:Math.max(0,Math.min(1,(middle*full-view*spot)/(full-view)));
+   return layout(cw,ch,{ratio,fx:at((x0+x1)/2,w,cw,.5),fy:at((y0+y1)/2,h,ch,.68)});
   }
-  const place=scene=>together?around(scene):layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
-  const neededWidth=scene=>widthFor(place(scene).w,devicePixelRatio||1);
+  const place=(scene,form)=>together?around(scene,form):layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
+  const neededWidth=scene=>widthFor(place(scene).w,devicePixelRatio||1,SceneArt.meeting?.forms[formOf(scene)]?.widths);
+  const urlOf=scene=>scene.masks?SceneArt.meetingUrl(scene.id,formOf(scene),neededWidth(scene)):SceneArt.url(city,scene.id,neededWidth(scene));
   function loadImage(i){
-   const scene=scenes[i],key=city+'/'+scene.id+'/'+neededWidth(scene);if(images.has(key))return images.get(key);
-   const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const done=()=>resolve(image);image.decode?image.decode().then(done,done):done();};image.onerror=()=>{images.delete(key);reject(new Error('Image unavailable: '+key));};image.src=base+SceneArt.url(city,scene.id,neededWidth(scene));});
+   const scene=scenes[i],key=city+'/'+scene.id+'/'+formOf(scene)+neededWidth(scene);if(images.has(key))return images.get(key);
+   const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const done=()=>resolve(image);image.decode?image.decode().then(done,done):done();};image.onerror=()=>{images.delete(key);reject(new Error('Image unavailable: '+key));};image.src=base+urlOf(scene);});
    images.set(key,promise);return promise;
   }
   const element=(tag,name)=>{const node=document.createElement(tag);if(name)node.className=name;return node;};
@@ -59,10 +63,10 @@ globalThis.SceneWindow=(()=>{
    const scene=scenes[i],node=element('div','view'),world=element('div','world'),shade=element('div','atmosphere'),canvas=element('canvas');node.dataset.scene=scene.id;
    image.alt=scene.place+'，'+scene.cat;image.draggable=false;canvas.setAttribute('aria-hidden','true');
    world.append(image,shade,canvas);node.append(world);part('scenery').append(node);
-   const view={city,index:i,scene,mask:masks[scene.id],image,imageWidth:neededWidth(scene),node,world,shade,canvas,ctx:canvas.getContext('2d')};arrange(view);return view;
+   const view={city,index:i,scene,mask:maskOf(scene),form:formOf(scene),image,imageWidth:neededWidth(scene),node,world,shade,canvas,ctx:canvas.getContext('2d')};arrange(view);return view;
   }
   function arrange(view){
-   const {w,h,x,y}=place(view.scene),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null,night:null});
+   const {w,h,x,y}=place(view.scene,view.form),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null,night:null});
    Object.assign(view.world.style,{width:w+'px',height:h+'px',left:'calc(50% + '+(x-w/2)+'px)',top:'calc(50% + '+(y-h/2)+'px)'});
    view.canvas.width=Math.round(w*ratio);view.canvas.height=Math.round(h*ratio);view.ctx.setTransform(ratio,0,0,ratio,0,0);
   }
@@ -175,22 +179,24 @@ globalThis.SceneWindow=(()=>{
    // What is really on screen; null while a new city is still loading.
    status(){if(!city||current?.city!==city)return null;const fresh=reading&&!reading.stale;return {index:current.index,held,effect:effect(),weather:fresh?{t:Math.round(reading.temperature),code:reading.code,day:reading.isDay}:null};},
    load(next,options={}){
-    city=next;daily=options.daily===true;scenes=CityCatalog[city].scenes;masks=PortraitArt[city];const timeZone=CityCatalog[city].zone;
+    city=next;daily=options.daily===true;scenes=together&&SceneArt.meeting?[...CityCatalog[city].scenes,...SceneArt.meeting.scenes]:CityCatalog[city].scenes;masks=PortraitArt[city];const timeZone=CityCatalog[city].zone;
     dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'long',day:'numeric',weekday:'short'});timeFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
     openPanel(false);built=null;wanted=visiting=null;request++;reading=null;weatherFailed=false;images.clear();index=0;restore();if(!moving)settle();
     relabel();refreshWeather();
    },
-   update(at,{select=null,release=false}={}){
+   update(at,{select=null,release=false,painting=null}={}){
     // A scene chosen from another season stays until the time moves elsewhere.
     if(release||Math.abs(at-instant)>5000||Math.abs(at-Date.now())<1000)visiting=null;
     instant=at;minute=PairedDay.minute(city,at);sunUp=Math.abs(at-Date.now())>600000?DayPlan.daylight(city,at):null;if(release&&held){held=false;save();}
     if(scenes[select])visiting=segments().some(s=>s.index===select)?null:select;
     index=scenes[select]?select:held?index:visiting??tonight();if(select!==null)save();
+    // A painting of the meeting day comes before the city's own, except around midnight on New Year's Eve.
+    if(painting&&NewYear.since(city,at)===null){const own=scenes.findIndex(s=>s.masks&&s.id===painting);if(own>=0)index=own;}
     const since=NewYear.since(city,at)??-1,begins=!moving&&(since>=0)!==(fire>=0);if(Math.abs(since-fire)>.5||since<0)fire=since;if(begins&&current)draw(current);
     if(wanted!==index)show(index);paint();
    },
    hold(){held=!held;if(!held)index=tonight();save();if(wanted!==index)show(index);paint();},
-   resize(){const [w,h]=size();root.classList.toggle('compact',w<=560||h<=470);if(!current)return;arrange(current);if(previous)arrange(previous);draw(current);label();if(current.city===city&&neededWidth(current.scene)>current.imageWidth)show(index);},
+   resize(){const [w,h]=size();root.classList.toggle('compact',w<=560||h<=470);if(!current)return;arrange(current);if(previous)arrange(previous);draw(current);label();if(current.city===city&&(neededWidth(current.scene)>current.imageWidth||formOf(current.scene)!==current.form))show(index);},
    retry(){if(!part('error').hidden)show(index);refreshWeather();},
    setMotion(on){moving=on;if(!on)settle();},
    tick(dt){if(!moving)return;effectTime+=dt;if(fire>=0)fire+=dt;const blend=1-Math.exp(-dt);for(const kind of ['rain','snow','fog'])weather[kind]+=(target(kind)-weather[kind])*blend;weather.cloud+=(cloudTarget()-weather.cloud)*blend;if(current)draw(current);if(previous)draw(previous);}

@@ -6,15 +6,15 @@ import vm from 'node:vm';
 const src=f=>readFile(new URL('../'+f,import.meta.url),'utf8');
 const sources=await Promise.all(['dist/two-cities/city-catalog.js','dist/paris-eight/portrait-art.js','dist/two-cities/day-plan.js','dist/two-cities/paired-model.js','dist/two-cities/weather-now.js','src/new-year.js','src/scene.js'].map(src));
 const flush=()=>new Promise(r=>setTimeout(r,5));
-function boot({stored={},size=[960,1080],ratio=1,whole=false,code=71,extra=''}={}){
+function boot({stored={},size=[960,1080],ratio=1,whole=false,together=false,meeting=null,code=71,extra=''}={}){
   const store=new Map(Object.entries(stored).map(([k,v])=>[k,JSON.stringify(v)])),images=[],timers=[],errors=[];let failing=false;
   const make=()=>{const attrs=new Map(),classes=new Set(),listeners=new Map(),node={textContent:'',hidden:false,dataset:{},style:{setProperty(k,v){this[k]=v;}},children:[],listeners,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c,on){classes[on?'add':'delete'](c);}},append(...v){node.children.push(...v);v.forEach(c=>c.parent=node);},replaceChildren(...v){node.children=v;},remove(){node.parent.children.splice(node.parent.children.indexOf(node),1);},focus(){},getAttribute:k=>attrs.get(k)??null,setAttribute:(k,v)=>attrs.set(k,String(v)),addEventListener:(k,f)=>listeners.set(k,f),getBoundingClientRect:()=>({left:0,top:0,width:100,height:50}),getContext:()=>new Proxy({},{get:(t,k)=>t[k]??(()=>({addColorStop(){}}))})};return node;};
   const parts={},root=Object.assign(make(),{clientWidth:size[0],clientHeight:size[1],querySelector:q=>parts[/"([\w-]+)"/.exec(q)[1]]??=make()});root.querySelector('[data-part="panel"]').hidden=true;
   class Image{constructor(){Object.assign(this,make());}set src(v){images.push(v);queueMicrotask(()=>failing?this.onerror():this.onload());}}
-  const SceneArt={widths:[960,1182],url:(c,s,w)=>`art/${c}/${s}-${w}.webp`};
+  const SceneArt={widths:[960,1182],url:(c,s,w)=>`art/${c}/${s}-${w}.webp`,...(meeting?{meeting,meetingUrl:(s,f,w)=>`meeting/${s}-${f}-${w}.webp`}:{})};
   const context=vm.createContext({document:{hidden:false,createElement:make},Image,SceneArt,WindowLabel:{choose:()=>({ink:true,veil:.2}),room:()=>120},Postcard:{haze:()=>({})},Intl,Date,devicePixelRatio:ratio,AbortController,fetch:async()=>({ok:true,json:async()=>({current:{time:Math.floor(Date.now()/1000),temperature_2m:3.4,weather_code:code,cloud_cover:90,is_day:0}})}),localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},setTimeout:(fn,ms)=>timers.push({fn,ms}),clearTimeout(){},queueMicrotask,console:{error:e=>errors.push(e)}});
   sources.forEach((source,i)=>{if(i===2)vm.runInContext(extra,context);vm.runInContext(source,context);});
-  const picked=[],w=context.SceneWindow.create(root,{whole,reduced:()=>true,onPick:i=>picked.push(i)});
+  const picked=[],w=context.SceneWindow.create(root,{whole,together,reduced:()=>true,onPick:i=>picked.push(i)});
   return {w,root,parts,images,timers,errors,picked,api:context.SceneWindow,fail:v=>failing=v,saved:k=>JSON.parse(store.get(k)??'null'),scene:()=>parts.scenery.children.at(-1)?.dataset.scene};
 }
 const at=iso=>Date.parse(iso),NOON=at('2026-12-22T04:30:00Z'); // 12:30 in Hong Kong and Shanghai
@@ -44,7 +44,7 @@ test('changing city never reports the old scene as the new city',async()=>{
  const {w,parts}=boot();w.load('paris');w.update(NOON);await flush();w.load('taipei');assert.equal(w.status(),null);w.update(NOON);await flush();assert.equal(parts.city.textContent,'臺北');assert.ok(w.status());
 });
 test('the scene list is built when opened and passes the choice on',async()=>{
- const {w,parts,picked,images}=boot({ratio:2});w.load('taipei');w.update(NOON);await flush();assert.ok(images.every(i=>i.includes('-1182.')));w.openPanel(true);assert.equal(parts.scenes.children.length,33);assert.equal(parts.weathers.children.length,4);const seventh=Number(parts.scenes.children[7].dataset.scene);parts.scenes.children[7].listeners.get('click')();assert.deepEqual(picked,[seventh]);assert.equal(parts.panel.hidden,true);
+ const {w,parts,picked,images}=boot({ratio:2});w.load('taipei');w.update(NOON);await flush();assert.ok(images.every(i=>i.includes('-1182.')));w.openPanel(true);assert.equal(parts.scenes.children.length,37);assert.equal(parts.weathers.children.length,4);const seventh=Number(parts.scenes.children[7].dataset.scene);parts.scenes.children[7].listeners.get('click')();assert.deepEqual(picked,[seventh]);assert.equal(parts.panel.hidden,true);
  parts.weathers.children[3].listeners.get('click')();assert.equal(parts.weather.textContent,'示範 · 下雨');
 });
 test('while previewing, sun or moon follows the clock; at the real time it follows the reading',async()=>{
@@ -62,4 +62,14 @@ test('a scene chosen from another season stays on screen until the time moves on
  w.load('venice');w.update(t,{select:chosen});await flush();assert.equal(scene(),'autumn-test');w.update(t+200);w.update(t+400);await flush();assert.equal(scene(),'autumn-test');w.update(t+3600000);await flush();assert.notEqual(scene(),'autumn-test');
  // The list is in order of the day, so its places are not the scene numbers.
  w.openPanel(true);const at=parts.scenes.children.findIndex(n=>n.dataset.scene==='8');assert.equal(at,4);parts.scenes.children[at].listeners.get('click')();assert.deepEqual(picked,[8]);
+});
+test('the meeting day has its own paintings, wide on a desk and tall on a phone',async()=>{
+ const meeting=JSON.parse(await src('src/meeting-art.json')),night=at('2027-01-20T14:00:00Z');
+ const desk=boot({size:[1600,900],together:true,meeting});desk.w.load('taipei');desk.w.update(night,{painting:'door'});await flush();assert.equal(desk.scene(),'door');assert.ok(desk.images.includes('meeting/door-wide-2048.webp'));assert.equal(desk.parts.title.textContent,'門開了，這次不是視訊');
+ desk.w.update(night,{painting:'night'});await flush();assert.equal(desk.scene(),'night');desk.w.update(night,{painting:null});await flush();assert.ok(!['door','night'].includes(desk.scene()));
+ // Turning the phone swaps the shape; around midnight on New Year's Eve the city's sky comes first.
+ const phone=boot({size:[390,844],ratio:2,together:true,meeting});phone.w.load('taipei');phone.w.update(night,{painting:'night'});await flush();assert.ok(phone.images.includes('meeting/night-tall-1152.webp'),phone.images.join());
+ Object.assign(phone.root,{clientWidth:844,clientHeight:390});phone.w.resize();await flush();assert.ok(phone.images.some(i=>i.startsWith('meeting/night-wide')));phone.w.update(at('2026-12-31T16:00:30Z'),{painting:'night'});await flush();assert.equal(phone.scene(),'evening-yearend');
+ // The two ordinary windows never show them.
+ const half=boot({meeting});half.w.load('taipei');half.w.update(night,{painting:'night'});await flush();assert.notEqual(half.scene(),'night');
 });

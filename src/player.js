@@ -51,7 +51,7 @@
  function joinWindows(){
   if(only)return;const peek=Date.now()<peekUntil,want=peek||(phase()==='now'&&!apart),city=peek?placeToMeet():meet()?.city;if(!want&&!joined)return;
   if(want&&!joined){joined=SceneWindow.create($('together'),{base,together:true,reduced:()=>reducedMotion.matches});joined.setMotion($('motion').checked);}
-  if(want){if($('together').hidden){$('together').hidden=false;joined.resize();}if(joined.city!==city)joined.load(city,{});joined.update(instant);}
+  if(want){if($('together').hidden){$('together').hidden=false;joined.resize();}if(joined.city!==city)joined.load(city,{});joined.update(instant,{painting:Meeting.painting({city,peek,day:peek?1:Meeting.state(meet(),Date.now()).day,minute:M.minute(city,instant),open:joinedAt?Date.now()-joinedAt:0})});}
   if(document.body.classList.contains('together')!==want){$('together').getBoundingClientRect?.();document.body.classList.toggle('together',want);joinedAt=want?Date.now():0;if(!want)setTimeout(()=>{if(!document.body.classList.contains('together'))$('together').hidden=true;},reducedMotion.matches?0:2600);}
  }
  // Once the third window has fully covered the others there is no need to paint them.

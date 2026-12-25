@@ -15,6 +15,12 @@ globalThis.Meeting=(()=>{
  const formats={},today=(city,at)=>dayOf((formats[city]??=new Intl.DateTimeFormat('en-CA',{timeZone:CityCatalog[city].zone,year:'numeric',month:'2-digit',day:'2-digit'})).format(new Date(at)));
  function state(m,at){const now=today(m.city,at),from=dayOf(m.from),to=dayOf(m.to);return {phase:now<from?'before':now<=to?'now':'after',left:from-now,day:now-from+1};}
  function words(m,at){const s=state(m,at);return s.phase==='after'?'':s.phase==='now'?s.day===1?'今天見面':'在一起的第 '+s.day+' 天':s.left===1?'明天見面':'再 '+s.left+' 天見面';}
+ // Which of the paintings with two cats is on screen; null leaves the window to the city's own.
+ // The door opens first, on the day itself and in the preview. Taipei then has an afternoon of its own on that day, and a night for every day together.
+ function painting({city,day,minute,open,peek}){
+  if(day===1&&open<(peek?9000:14000))return 'door';if(city!=='taipei')return null;
+  return minute>=1140||minute<300?'night':day===1&&minute>=480&&minute<1020?'day':null;
+ }
  const dateText=m=>new Intl.DateTimeFormat('zh-TW',{timeZone:'UTC',month:'long',day:'numeric'}).format(new Date(m.from));
- return Object.freeze({clean,load,save,pack,unpack,state,words,today:(city,at)=>textOf(today(city,at)),dateText});
+ return Object.freeze({clean,load,save,pack,unpack,state,words,painting,today:(city,at)=>textOf(today(city,at)),dateText});
 })();

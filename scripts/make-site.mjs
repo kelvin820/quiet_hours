@@ -56,13 +56,25 @@ async function artwork(cities){
   const sheet='art/cats.'+hash(ENCODING,...jobs.map(j=>j.mark+j.scene.mask.cat))+'.webp';
   return {jobs,sheet};
 }
-async function encode({jobs,sheet},write){
+// The paintings of the day two people meet fill a whole screen, so each comes wide and tall.
+const meetingFile=(id,form,width,mark)=>`art/meeting/${id}-${form}-${width}.${mark}.webp`;
+async function meetingArt(){
+  const {artwork:folder,forms,scenes}=JSON.parse(await text('src/meeting-art.json')),jobs=[];
+  for(const scene of scenes)for(const [form,{size,widths}] of Object.entries(forms)){const source=folder+'/'+scene.id+'-'+form+'.png';jobs.push({id:scene.id,form,size,widths,source,mark:hash(ENCODING,await readFile(path.join(root,source)))});}
+  const marks={};for(const j of jobs)(marks[j.id]??={})[j.form]=j.mark;
+  return {jobs,data:{forms,marks,scenes},files:jobs.flatMap(j=>j.widths.map(w=>meetingFile(j.id,j.form,w,j.mark)))};
+}
+async function encode({jobs,sheet,meeting},write){
   const {default:sharp}=await import('sharp');let made=0;
   const save=async(file,make)=>{if(existsSync(path.join(root,'dist',file)))return;made++;await write(file,await make());};
   for(let i=0;i<jobs.length;i+=4)await Promise.all(jobs.slice(i,i+4).map(async({city,scene,source,mark})=>{
     const file=path.join(root,source),{width,height}=await sharp(file).metadata();
     if(Math.abs(width/height-8/9)>.002)throw Error('Artwork must be 8:9: '+source);
     for(const size of WIDTHS)await save(artFile(city,scene,size,mark),()=>sharp(file).resize({width:size,height:Math.round(size*9/8),fit:'fill',withoutEnlargement:true}).webp(WEBP).toBuffer());
+  }));
+  await Promise.all(meeting.jobs.map(async({id,form,size:[a,b],widths,source,mark})=>{
+    const file=path.join(root,source),{width,height}=await sharp(file).metadata();if(Math.abs(width/height-a/b)>.005)throw Error('Artwork must be '+a+':'+b+': '+source);
+    for(const w of widths)await save(meetingFile(id,form,w,mark),()=>sharp(file).resize({width:w,height:Math.round(w*b/a),fit:'fill',withoutEnlargement:true}).webp(WEBP).toBuffer());
   }));
   await save(sheet,async()=>{
     const faces=await Promise.all(jobs.map(async({scene,source},i)=>{
@@ -84,9 +96,9 @@ const songs=page=>page.replace(/(<details class="credits">.*?<ul>).*?(<\/ul>)/s,
 
 // Text files of the site, as {path in dist: content}. Nothing is written here.
 export async function render(){
-  const cities=await loadCities(),art=await artwork(cities),data=dataFiles(cities,art);
+  const cities=await loadCities(),art=await artwork(cities),data=dataFiles(cities,art);art.meeting=await meetingArt();
   const marks=Object.groupBy(art.jobs,j=>j.city.id),names=cities.map(c=>c.name),total=art.jobs.length;
-  const artData=NOTE+'globalThis.SceneArt={widths:'+JSON.stringify(WIDTHS)+',cats:'+JSON.stringify(art.sheet)+',marks:'+JSON.stringify(Object.fromEntries(Object.entries(marks).map(([id,jobs])=>[id,Object.fromEntries(jobs.map(j=>[j.scene.id,j.mark]))])))+',url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp"};\n';
+  const artData=NOTE+'globalThis.SceneArt={widths:'+JSON.stringify(WIDTHS)+',cats:'+JSON.stringify(art.sheet)+',marks:'+JSON.stringify(Object.fromEntries(Object.entries(marks).map(([id,jobs])=>[id,Object.fromEntries(jobs.map(j=>[j.scene.id,j.mark]))])))+',url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp",meeting:'+JSON.stringify(art.meeting.data)+',meetingUrl:(id,form,width)=>"art/meeting/"+id+"-"+form+"-"+width+"."+SceneArt.meeting.marks[id][form]+".webp"};\n';
   const js=[data['two-cities/city-catalog.js'],data['paris-eight/portrait-art.js'],artData,...await Promise.all(PLAYER.map(text))].join('\n');
   const css=(await Promise.all(STYLE.map(text))).join('\n');
   const script='app.'+hash(js)+'.js',style='app.'+hash(css)+'.css';
@@ -113,8 +125,10 @@ export async function render(){
 // Files that one published version of the site asks for by name.
 export function filesOf(page,sceneArt){
   const names=[...page.matchAll(/next\/app\.[0-9a-f]+\.(?:css|js)/g)].map(m=>m[0]),box={};
-  const {widths,cats,marks,url}=vm.runInNewContext(sceneArt+';SceneArt',box);
-  return new Set([...names,cats,...Object.entries(marks).flatMap(([city,scenes])=>Object.keys(scenes).flatMap(scene=>widths.map(w=>url(city,scene,w))))]);
+  const {widths,cats,marks,url,meeting,meetingUrl}=vm.runInNewContext(sceneArt+';SceneArt',box);
+  // Versions from before the meeting day have no such paintings.
+  const shared=meeting?meeting.scenes.flatMap(s=>Object.entries(meeting.forms).flatMap(([form,f])=>f.widths.map(w=>meetingUrl(s.id,form,w)))):[];
+  return new Set([...names,cats,...shared,...Object.entries(marks).flatMap(([city,scenes])=>Object.keys(scenes).flatMap(scene=>widths.map(w=>url(city,scene,w))))]);
 }
 // A visitor can still hold the page from before a release: in a tab left open, or
 // from a server that has not switched yet. The last two published versions keep their files.
@@ -134,7 +148,7 @@ async function make(){
   let earlier=null;try{earlier=published();}catch{console.log('No published version found in git, so no old files are removed.');}
   let kept=0;for(const [file,content] of earlier??[])if(!(file in files)&&!existsSync(path.join(root,'dist',file))){await write(file,content());kept++;}
   // Only the two generated folders are tidied; nothing else in dist is touched.
-  const keep=new Set([...Object.keys(files),...(earlier?.keys()??[]),art.sheet,...art.jobs.flatMap(j=>WIDTHS.map(w=>artFile(j.city,j.scene,w,j.mark)))]);let removed=0;
+  const keep=new Set([...Object.keys(files),...(earlier?.keys()??[]),art.sheet,...art.meeting.files,...art.jobs.flatMap(j=>WIDTHS.map(w=>artFile(j.city,j.scene,w,j.mark)))]);let removed=0;
   if(earlier)for(const folder of ['art','next'])for(const entry of await readdir(path.join(root,'dist',folder),{recursive:true,withFileTypes:true})){
     if(!entry.isFile())continue;const full=path.join(entry.parentPath,entry.name);
     if(!keep.has(path.relative(path.join(root,'dist'),full).replaceAll('\\','/'))){await rm(full);removed++;}

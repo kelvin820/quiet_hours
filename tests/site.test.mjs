@@ -16,7 +16,7 @@ test('the published files are exactly what the city files and sources produce',a
 test('a published page names every file it needs, so a release can keep them for visitors still on it',()=>{
  const needed=filesOf(files['index.html'],files['two-cities/scene-art.js']);
  assert.deepEqual([...needed].filter(f=>f.startsWith('next/')).sort(),Object.keys(files).filter(f=>/^next\/app\./.test(f)).sort());
- assert.equal(needed.size,2+1+art.jobs.length*WIDTHS.length);assert.ok(needed.has(art.sheet));
+ assert.equal(needed.size,2+1+art.meeting.files.length+art.jobs.length*WIDTHS.length);assert.ok(needed.has(art.sheet));
  const {city,scene,mark}=art.jobs[0];assert.ok(needed.has(`art/${city.id}/${scene.id}-960.${mark}.webp`));
 });
 test('every scene has WebP artwork in both widths, and the cats share one sheet',async()=>{
@@ -24,6 +24,10 @@ test('every scene has WebP artwork in both widths, and the cats share one sheet'
  assert.ok((await tree('art')).length>=art.jobs.length*WIDTHS.length+1);assert.ok((await tree('art')).every(f=>/^[\w-]+\.[0-9a-f]{10}\.webp$/.test(f)));
  for(const {city,scene,mark} of art.jobs)for(const width of WIDTHS)assert.deepEqual(await size(`art/${city.id}/${scene.id}-${width}.${mark}.webp`),[width,Math.round(width*9/8)]);
  assert.deepEqual(await size(art.sheet),[11*144,Math.ceil(art.jobs.length/11)*144]);
+});
+test('the day two people meet has every painting wide and tall, with both cats inside',async()=>{
+ const {jobs,data,files:list}=art.meeting;assert.equal(jobs.length,6);await Promise.all(list.map(f=>stat(dist(f))));
+ for(const s of data.scenes){assert.ok(s.title&&s.place&&s.caption&&s.cat);for(const form of ['wide','tall']){const [x0,y0,x1,y1]=s.masks[form].cat;assert.ok(x0>0&&y0>0&&x1<1&&y1<1&&x0<x1&&y0<y1);assert.equal(s.masks[form].rain.length>0,s.id!=='door');}}
 });
 test('each city file is complete, so a new city needs no other edits',()=>{
  for(const city of cities){
