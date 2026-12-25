@@ -41,7 +41,7 @@ test('every scene has a cat to meet, and the older sheet is intact',async()=>{
 });
 test('window labels choose dark ink on bright skies and cream on dark ones, always readable',()=>{
  const fill=(...rgb)=>new Uint8ClampedArray(Array.from({length:200},()=>[...rgb,255]).flat());
- const bright=WindowLabel.choose(fill(225,230,235)),dark=WindowLabel.choose(fill(25,32,50)),middle=WindowLabel.choose(fill(130,130,120));
+ const bright=WindowLabel.choose(fill(225,230,235)),dark=WindowLabel.choose(fill(25,32,50)),middle=WindowLabel.choose(fill(130,130,120));assert.equal(WindowLabel.choose(fill(130,130,150)).ink,true);assert.equal(WindowLabel.choose(fill(130,130,150),'cream').ink,false);
  assert.deepEqual(bright,{ink:true,veil:0});assert.deepEqual(dark,{ink:false,veil:0});assert.ok(middle.veil>0&&middle.veil<=.72);
 });
 test('a label makes room only for a slim landmark it mostly hides',()=>{

@@ -10,7 +10,8 @@ globalThis.WindowLabel=(()=>{
   values.sort((a,b)=>a-b);return values[Math.min(values.length-1,Math.floor(values.length*(bright?.95:.05)))];
  }
  function needed(data,text,veil,bright){const own=luminance(...text);for(let alpha=0;alpha<MOST;alpha+=.04)if(contrast(own,hardest(data,veil,alpha,bright))>=TARGET)return alpha;return MOST;}
- function choose(data){const cream=needed(data,CREAM,DARK,true),ink=needed(data,INK,LIGHT,false);return ink<cream?{ink:true,veil:ink}:{ink:false,veil:cream};}
+ // A dusk painting can ask for cream, so its blue sky is not covered by a pale veil.
+ function choose(data,prefer){const cream=needed(data,CREAM,DARK,true),ink=prefer==='cream'?1:needed(data,INK,LIGHT,false);return ink<cream?{ink:true,veil:ink}:{ink:false,veil:cream};}
  // A slim landmark mostly hidden behind the label: how wide the label may be to stand beside it, or 0 to leave it.
  const HIDDEN=.4,NARROWEST=90;
  function room(label,landmark){

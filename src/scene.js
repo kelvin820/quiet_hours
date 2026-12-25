@@ -83,7 +83,7 @@ globalThis.SceneWindow=(()=>{
     }
     const box=part('story').getBoundingClientRect(),{image}=current,sample=element('canvas'),ctx=sample.getContext('2d',{willReadFrequently:true});sample.width=60;sample.height=20;
     const kx=image.naturalWidth/art.width,ky=image.naturalHeight/art.height;ctx.drawImage(image,(box.left-art.left)*kx,(box.top-art.top)*ky,Math.max(root.classList.contains('tucked')?0:260,box.width)*kx,Math.max(56,box.height)*ky,0,0,60,20);
-    found=WindowLabel.choose(ctx.getImageData(0,0,60,20).data);
+    found=WindowLabel.choose(ctx.getImageData(0,0,60,20).data,current.scene.label);
    }catch{}
    root.classList.toggle('ink',found.ink);root.style.setProperty('--veil',found.veil.toFixed(2));
   }
