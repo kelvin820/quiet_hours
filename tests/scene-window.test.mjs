@@ -44,7 +44,7 @@ test('changing city never reports the old scene as the new city',async()=>{
  const {w,parts}=boot();w.load('paris');w.update(NOON);await flush();w.load('taipei');assert.equal(w.status(),null);w.update(NOON);await flush();assert.equal(parts.city.textContent,'臺北');assert.ok(w.status());
 });
 test('the scene list is built when opened and passes the choice on',async()=>{
- const {w,parts,picked,images}=boot({ratio:2});w.load('taipei');w.update(NOON);await flush();assert.ok(images.every(i=>i.includes('-1182.')));w.openPanel(true);assert.equal(parts.scenes.children.length,37);assert.equal(parts.weathers.children.length,4);const seventh=Number(parts.scenes.children[7].dataset.scene);parts.scenes.children[7].listeners.get('click')();assert.deepEqual(picked,[seventh]);assert.equal(parts.panel.hidden,true);
+ const {w,parts,picked,images}=boot({ratio:2});w.load('taipei');w.update(NOON);await flush();assert.ok(images.every(i=>i.includes('-1182.')));w.openPanel(true);assert.equal(parts.scenes.children.length,43);assert.equal(parts.weathers.children.length,4);const seventh=Number(parts.scenes.children[7].dataset.scene);parts.scenes.children[7].listeners.get('click')();assert.deepEqual(picked,[seventh]);assert.equal(parts.panel.hidden,true);
  parts.weathers.children[3].listeners.get('click')();assert.equal(parts.weather.textContent,'示範 · 下雨');
 });
 test('while previewing, sun or moon follows the clock; at the real time it follows the reading',async()=>{
