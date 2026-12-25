@@ -12,7 +12,8 @@ globalThis.CityCatalog={
   {"id":"morning-winter","start":540,"end":720,"period":"上午","title":"麵包還燙，先掰一小口","place":"街角意象 · 冬天的麵包店門口","caption":"走到家，尖端已經不見了。","cat":"黑白貓坐在店門石階旁，抬頭看著門縫，尾巴繞住前腳","light":"day","weather":"sun","kind":"awning","focus":0.5,"season":"winter","asset":"../art/paris/morning-winter-1182.6e9555914c.webp"},
   {"id":"afternoon-winter","start":840,"end":1020,"period":"午後","title":"暖氣片咕嚕一聲，午後就過了一半","place":"閣樓意象 · 鋅屋頂窗邊","caption":"天空灰灰的，屋頂也是，剛好。","cat":"銀灰貓趴在暖氣片旁的寬窗臺上，前腳收起，尾巴垂在窗臺邊","light":"afternoon","weather":"sun","kind":"window","focus":0.5,"season":"winter","asset":"../art/paris/afternoon-winter-1182.c9c7fff23f.webp"},
   {"id":"sunset-winter","start":1020,"end":1140,"period":"黃昏","title":"書箱闔上，河還在讀","place":"塞納河意象 · 收攤的舊書攤","caption":"綠色的箱子扣好，明天再翻下一頁。","cat":"棕虎斑貓沿著河岸石板走過，尾巴低低向後伸","light":"sunset","weather":"sun","kind":"river","focus":0.5,"season":"winter","landmarkBounds":[0.59,0.23,0.675,0.445],"asset":"../art/paris/sunset-winter-1182.d46a9c5fe5.webp"},
-  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"階梯很長，路燈陪你走","place":"蒙馬特意象 · 冬夜的階梯","caption":"數到一半就忘了，重新再數一次。","cat":"玳瑁貓坐在階梯平臺上，回頭看，尾巴沿著石階垂下","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"winter","asset":"../art/paris/evening-winter-1182.46b1c73be7.webp"}
+  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"階梯很長，路燈陪你走","place":"蒙馬特意象 · 冬夜的階梯","caption":"數到一半就忘了，重新再數一次。","cat":"玳瑁貓坐在階梯平臺上，回頭看，尾巴沿著石階垂下","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"winter","asset":"../art/paris/evening-winter-1182.46b1c73be7.webp"},
+  {"id":"morning-christmas","start":540,"end":720,"period":"上午","title":"今天的樹幹，是巧克力做的","place":"街角意象 · 甜點店櫥窗","caption":"選好了，先說好不能在路上偷吃。","cat":"銀灰貓坐在店外石板上，隔著玻璃看蛋糕","light":"day","weather":"sun","kind":"open","focus":0.5,"season":"christmas","portraitFocusY":0.55,"asset":"../art/paris/morning-christmas-1182.b0dfcbb260.webp"}
  ]},
  "taipei":{"name":"臺北","english":"TAIPEI","zone":"Asia/Taipei","path":"taipei-sixteen","point":[25.033,121.5654],"evergreen":true,"aliases":{"has":["taipei"],"is":["tpe"]},"scenes":[
   {"id":"midnight","start":0,"end":150,"period":"深夜","title":"城市睡了，留一盞燈","place":"臺北公寓 · 窗外的 101","caption":"把書闔上，遠處的城市還亮著幾扇窗。","cat":"炭灰貓在地墊上睡著","light":"night","weather":"cloud","focus":0.7,"kind":"window","asset":"../taipei-eight/portrait/midnight.jpg"},
@@ -46,7 +47,18 @@ globalThis.CityCatalog={
   {"id":"noon-newyear","start":720,"end":840,"period":"正午","title":"紗窗洗好了，整條巷子都在滴水","place":"巷弄意象 · 年前大掃除","caption":"舊的東西丟掉，位置就留給新的。","cat":"灰貓小心繞過水漬走路，一隻前腳抬起，尾巴平平伸著","light":"day","weather":"sun","kind":"awning","focus":0.5,"season":"newyear","portraitFocusY":0.44,"landmarkBounds":[0.69,0.13,0.74,0.31],"asset":"../art/taipei/noon-newyear-1182.24318b511b.webp"},
   {"id":"afternoon-newyear","start":840,"end":1020,"period":"午後","title":"走春不用遠，花已經開到路邊","place":"陽明山意象 · 櫻花與茶花步道","caption":"霧散開一點，就有人說好漂亮。","cat":"奶油色貓在石階上伸懶腰，前腳往下一階，尾巴翹起","light":"afternoon","weather":"sun","kind":"open","focus":0.5,"season":"newyear","asset":"../art/taipei/afternoon-newyear-1182.a2a4475fdb.webp"},
   {"id":"sunset-newyear","start":1020,"end":1140,"period":"黃昏","title":"碗筷擺好，就等最後一個人","place":"家裡意象 · 圍爐前的圓桌","caption":"電話那頭說，快到巷口了。","cat":"玳瑁貓坐在紅色塑膠椅上，前腳併攏看著門口，尾巴垂下","light":"sunset","weather":"sun","kind":"window","focus":0.5,"season":"newyear","portraitFocusY":0.65,"asset":"../art/taipei/sunset-newyear-1182.5a5d64b780.webp"},
-  {"id":"evening-newyear","start":1140,"end":1440,"period":"夜晚","title":"願望寫在心裡，燈就飛起來了","place":"平溪意象 · 鐵道邊的天燈","caption":"一盞、兩盞，後來就數不清了。","cat":"黑貓坐在屋前矮石牆上抬頭看天燈，尾巴沿著牆面垂下","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"newyear","asset":"../art/taipei/evening-newyear-1182.a773b0cac9.webp"}
+  {"id":"evening-newyear","start":1140,"end":1440,"period":"夜晚","title":"願望寫在心裡，燈就飛起來了","place":"平溪意象 · 鐵道邊的天燈","caption":"一盞、兩盞，後來就數不清了。","cat":"黑貓坐在屋前矮石牆上抬頭看天燈，尾巴沿著牆面垂下","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"newyear","asset":"../art/taipei/evening-newyear-1182.a773b0cac9.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"大石頭上，已經有人先來佔位","place":"象山意象 · 等跨年的夜空","caption":"帶了熱水壺，沒帶椅子，貓借坐一下。","cat":"虎斑貓坐在大石頭上，背對著看城市","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.636,0.193,0.712,0.571],"asset":"../art/taipei/evening-yearend-1182.85018e0aaa.webp"},
+  {"id":"sunset-valentine","start":1020,"end":1140,"period":"黃昏","title":"花先出發，人隨後就到","place":"巷口意象 · 收攤前的花店","caption":"包得很簡單，路上比較好拿。","cat":"白貓坐在花桶旁，聞著一片掉下的葉子","light":"sunset","weather":"sun","kind":"open","focus":0.5,"season":"valentine","portraitFocusY":0.64,"asset":"../art/taipei/sunset-valentine-1182.9d98a8cdda.webp"},
+  {"id":"evening-lantern","start":1140,"end":1440,"period":"夜晚","title":"燈籠提低一點，路才看得清楚","place":"廟口意象 · 元宵的巷子","caption":"點的是小燈泡，捨不得熄。","cat":"橘貓坐在矮牆上，旁邊放著一盞紙燈籠","light":"night","weather":"sun","kind":"open","focus":0.5,"portraitFocusX":1,"season":"lantern","landmarkBounds":[0.525,0.2,0.98,0.407],"asset":"../art/taipei/evening-lantern-1182.f0c1be3291.webp"},
+  {"id":"morning-dragonboat","start":540,"end":720,"period":"上午","title":"粽葉洗好，整條走廊都是香的","place":"家裡意象 · 端午包粽子","caption":"南部粽、北部粽，今天先不吵。","cat":"三花貓坐在矮凳上，看著垂下的棉繩","light":"morning","weather":"sun","kind":"window","focus":0.5,"season":"dragonboat","portraitFocusY":0.64,"asset":"../art/taipei/morning-dragonboat-1182.5e3cee74ca.webp"},
+  {"id":"afternoon-dragonboat","start":840,"end":1020,"period":"午後","title":"船靠岸了，鼓聲還在心裡","place":"基隆河意象 · 比賽後的龍舟","caption":"槳還滴著水，西瓜先切。","cat":"灰貓趴在樹蔭下的木棧板上","light":"afternoon","weather":"sun","kind":"river","focus":0.5,"portraitFocusX":0.95,"season":"dragonboat","landmarkBounds":[0.605,0.367,0.94,0.464],"asset":"../art/taipei/afternoon-dragonboat-1182.4a01c06c52.webp"},
+  {"id":"sunset-midautumn","start":1020,"end":1140,"period":"黃昏","title":"炭火還沒紅，整條街都餓了","place":"騎樓意象 · 中秋烤肉","caption":"柚子皮先戴在貓頭上，拍完再烤。","cat":"虎斑貓坐在烤爐旁遠處，旁邊有一頂柚子皮","light":"sunset","weather":"sun","kind":"open","focus":0.5,"season":"midautumn","asset":"../art/taipei/sunset-midautumn-1182.1b9dede1e5.webp"},
+  {"id":"evening-midautumn","start":1140,"end":1440,"period":"夜晚","title":"兩個地方，看的是同一顆","place":"頂樓意象 · 中秋的月亮","caption":"不用約幾點，抬頭就算見面。","cat":"黑貓坐在頂樓矮牆上看月亮","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"midautumn","landmarkBounds":[0.3,0.496,0.345,0.662],"portraitFocusY":0.69,"asset":"../art/taipei/evening-midautumn-1182.64a6b8c2a4.webp"},
+  {"id":"midnight-midautumn","start":0,"end":300,"period":"深夜","title":"月亮走到窗邊，替你看一眼","place":"家裡意象 · 中秋深夜的陽臺","caption":"電話掛了以後，又多坐了一會兒。","cat":"銀灰貓睡在椅墊上，月光照著半邊身體","light":"night","weather":"sun","kind":"window","focus":0.5,"season":"midautumn","landmarkBounds":[0.766,0.07,0.836,0.134],"portraitFocusY":0.19,"asset":"../art/taipei/midnight-midautumn-1182.ed52af867c.webp"},
+  {"id":"evening-solstice","start":1140,"end":1440,"period":"夜晚","title":"吃了這一碗，就又大一歲","place":"家裡意象 · 冬至的湯圓","caption":"紅的先浮起來，白的再等一下。","cat":"奶油貓坐在廚房門檻邊","light":"night","weather":"sun","kind":"window","focus":0.5,"season":"solstice","portraitFocusY":0.77,"asset":"../art/taipei/evening-solstice-1182.c4d7c5d6ac.webp"},
+  {"id":"evening-christmas","start":1140,"end":1440,"period":"夜晚","title":"樹很小，剛好放在縫紉機上","place":"家裡意象 · 老公寓的聖誕樹","caption":"交換禮物還沒開始，貓已經拆了一個。","cat":"三花貓坐在拆開的包裝紙旁，尾巴壓著緞帶","light":"night","weather":"sun","kind":"window","focus":0.5,"season":"christmas","asset":"../art/taipei/evening-christmas-1182.0909950630.webp"},
+  {"id":"sunset-christmas","start":1020,"end":1140,"period":"黃昏","title":"要送的禮物，先坐上機車","place":"巷口意象 · 咖啡店門前","caption":"安全帽戴好，禮物抱緊，繞一下就到。","cat":"黑白貓坐在機車旁，抬頭看腳踏板上的紙袋","light":"sunset","weather":"sun","kind":"open","focus":0.5,"season":"christmas","asset":"../art/taipei/sunset-christmas-1182.818c63400b.webp"}
  ]},
  "sf":{"name":"舊金山","english":"SAN FRANCISCO","zone":"America/Los_Angeles","path":"sf-eight","point":[37.7749,-122.4194],"aliases":{"has":["san_francisco","los_angeles"],"is":["sf","sfo"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"留一盞燈，看海灣","place":"海灣大橋 · 公寓窗邊","caption":"留一盞燈，看海灣，在海風裡待一會兒。","cat":"炭灰貓伸長前腳側躺","light":"night","weather":"cloud","focus":0.72,"kind":"window","asset":"portrait/midnight.jpg"},
@@ -70,7 +82,8 @@ globalThis.CityCatalog={
   {"id":"morning-winter","start":540,"end":720,"period":"上午","title":"甲板結了霜，水壺正要開","place":"攝政運河意象 · 船屋清晨","caption":"住在水上的人，早上會先敲冰。","cat":"橘貓站在船頭甲板上往前看，四腳踏穩，尾巴向後伸","light":"day","weather":"sun","kind":"river","focus":0.5,"season":"winter","landmarkBounds":[0.52,0.285,0.92,0.505],"asset":"../art/london/morning-winter-1182.ae7caeea3f.webp"},
   {"id":"afternoon-winter","start":840,"end":1020,"period":"午後","title":"火剛好，外面下什麼都沒關係","place":"街坊意象 · 小酒館壁爐","caption":"四點就天黑，那就早一點坐下。","cat":"黑貓側睡在壁爐前的石地板上，四腳伸直，尾巴完整攤著","light":"afternoon","weather":"sun","kind":"window","focus":0.5,"season":"winter","asset":"../art/london/afternoon-winter-1182.696ab7edb1.webp"},
   {"id":"sunset-winter","start":1020,"end":1140,"period":"黃昏","title":"才下午，整座城市已經點燈","place":"櫻草花山意象 · 冬日草坡","caption":"太陽走得早，大家就慢慢走下山。","cat":"白灰貓坐在草坡小徑旁看著遠方，尾巴平放在草上","light":"sunset","weather":"sun","kind":"open","focus":0.5,"season":"winter","landmarkBounds":[0.595,0.4,0.9,0.485],"asset":"../art/london/sunset-winter-1182.6f74a7dcc9.webp"},
-  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"雨很小，剛好躲進紅色旁邊","place":"西敏意象 · 濕街角的電話亭","caption":"沒有人打電話了，燈還是亮著。","cat":"三花貓蹲在電話亭旁的乾石階上避雨，尾巴收在腳邊","light":"night","weather":"sun","kind":"awning","focus":0.5,"season":"winter","landmarkBounds":[0.46,0.17,0.54,0.41],"asset":"../art/london/evening-winter-1182.961bff2b4b.webp"}
+  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"雨很小，剛好躲進紅色旁邊","place":"西敏意象 · 濕街角的電話亭","caption":"沒有人打電話了，燈還是亮著。","cat":"三花貓蹲在電話亭旁的乾石階上避雨，尾巴收在腳邊","light":"night","weather":"sun","kind":"awning","focus":0.5,"season":"winter","landmarkBounds":[0.46,0.17,0.54,0.41],"asset":"../art/london/evening-winter-1182.961bff2b4b.webp"},
+  {"id":"sunset-christmas","start":1020,"end":1140,"period":"黃昏","title":"對面那家，也剛把樹點亮","place":"住家意象 · 凸窗裡的聖誕樹","caption":"兩邊的燈互相看見，就算打過招呼。","cat":"橘貓坐在窗臺軟墊上，回頭看樹上的小燈","light":"sunset","weather":"sun","kind":"window","focus":0.5,"season":"christmas","asset":"../art/london/sunset-christmas-1182.a967054932.webp"}
  ]},
  "nyc":{"name":"紐約","english":"NEW YORK","zone":"America/New_York","path":"nyc-eight","point":[40.7128,-74.006],"aliases":{"has":["new_york","new york"],"is":["nyc","ny","jfk","ewr","lga","newyork"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"城市還醒著，書先停在這裡","place":"帝國大廈 · 公寓窗邊","caption":"窗外的燈，陪你翻過最後一頁。","cat":"炭灰貓伸長前腳睡在閱讀椅上","light":"night","weather":"cloud","focus":0.72,"kind":"window","landmarkBounds":[0.57,0.16,0.73,0.45],"asset":"portrait/midnight.jpg"},
@@ -84,7 +97,8 @@ globalThis.CityCatalog={
   {"id":"morning-winter","start":540,"end":720,"period":"上午","title":"先鏟門口，再去上班","place":"布魯克林意象 · 褐石屋門階","caption":"雪停了，整條街都是鏟子的聲音。","cat":"黑貓站在門墊上，一隻前腳抬起不想踩雪，尾巴直直往後","light":"day","weather":"sun","kind":"open","focus":0.5,"season":"winter","asset":"../art/nyc/morning-winter-1182.47f5394a4f.webp"},
   {"id":"afternoon-winter","start":840,"end":1020,"period":"午後","title":"湖面結冰了，橋還在老地方","place":"中央公園意象 · 雪後的弓橋","caption":"鴨子換了地方，散步的人沒有。","cat":"橘白貓踩著淺雪往前走，尾巴高高豎起","light":"afternoon","weather":"sun","kind":"open","focus":0.5,"season":"winter","landmarkBounds":[0.41,0.33,0.92,0.435],"asset":"../art/nyc/afternoon-winter-1182.2e18eb859d.webp"},
   {"id":"sunset-winter","start":1020,"end":1140,"period":"黃昏","title":"水塔都亮了，剩下的雪也是","place":"布魯克林意象 · 屋頂黃昏","caption":"四點半天就黑，剛好可以早點吃飯。","cat":"虎斑貓坐在屋頂矮磚牆上，側臉對著夕陽，尾巴垂在牆邊","light":"sunset","weather":"sun","kind":"open","focus":0.5,"season":"winter","asset":"../art/nyc/sunset-winter-1182.e3a74e499b.webp"},
-  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"音樂停了，冰面還在發光","place":"洛克斐勒中心意象 · 溜冰場旁","caption":"鞋帶鬆開，腳終於暖和起來。","cat":"灰色長毛貓蜷在石階上，蓬鬆尾巴蓋住鼻尖","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"winter","portraitFocusY":0.34,"landmarkBounds":[0.62,0.1,0.84,0.365],"asset":"../art/nyc/evening-winter-1182.a5bbf14ed7.webp"}
+  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"音樂停了，冰面還在發光","place":"洛克斐勒中心意象 · 溜冰場旁","caption":"鞋帶鬆開，腳終於暖和起來。","cat":"灰色長毛貓蜷在石階上，蓬鬆尾巴蓋住鼻尖","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"winter","portraitFocusY":0.34,"landmarkBounds":[0.62,0.1,0.84,0.365],"asset":"../art/nyc/evening-winter-1182.a5bbf14ed7.webp"},
+  {"id":"evening-christmas","start":1140,"end":1440,"period":"夜晚","title":"最後三棵樹，都在等人帶回家","place":"布魯克林意象 · 街角賣聖誕樹","caption":"老闆說，矮的那棵最香。","cat":"虎斑貓坐在一片剛鋸下的樹幹上","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"christmas","asset":"../art/nyc/evening-christmas-1182.01c91b55e3.webp"}
  ]},
  "kyoto":{"name":"京都","english":"KYOTO","zone":"Asia/Tokyo","path":"kyoto-eight","point":[35.02107,135.75385],"aliases":{"has":["kyoto"],"is":["京都"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"夜深了，茶還留著一點溫","place":"二條城 · 町屋閱讀角落","caption":"把書停在這一頁，聽夜色慢慢安靜。","cat":"灰白貓側躺在坐墊上，枕著前腳","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.57,0.23,0.835,0.405],"asset":"portrait/midnight.jpg"},
@@ -98,7 +112,8 @@ globalThis.CityCatalog={
   {"id":"morning-winter","start":540,"end":720,"period":"上午","title":"雪很薄，掃帚還是要拿出來","place":"寺院意象 · 覆著薄雪的石階","caption":"先掃出一條路，再留一點給人看。","cat":"白貓沿著掃乾淨的石階走過，前後腳交替，尾巴向後伸","light":"day","weather":"sun","kind":"open","focus":0.5,"season":"winter","landmarkBounds":[0.45,0.175,0.93,0.555],"asset":"../art/kyoto/morning-winter-1182.96e5b73849.webp"},
   {"id":"afternoon-winter","start":840,"end":1020,"period":"午後","title":"金色的屋頂，也戴了一頂白帽子","place":"金閣寺意象 · 雪後的池邊","caption":"等了好幾年，才等到這一天。","cat":"三花貓坐在池邊平石上，側身望著對岸，尾巴貼著石面","light":"afternoon","weather":"sun","kind":"river","focus":0.5,"season":"winter","landmarkBounds":[0.53,0.2,0.925,0.48],"asset":"../art/kyoto/afternoon-winter-1182.f54da8c5c1.webp"},
   {"id":"sunset-winter","start":1020,"end":1140,"period":"黃昏","title":"河水不急，柳樹都在睡","place":"鴨川意象 · 淺雪的河岸","caption":"走回家的路，比平常安靜一點。","cat":"灰貓蹲在河岸石塊上低頭看水，尾巴收在腳邊","light":"sunset","weather":"sun","kind":"river","focus":0.5,"season":"winter","asset":"../art/kyoto/sunset-winter-1182.6558df8128.webp"},
-  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"暖桌一開，誰都不想起來","place":"町家意象 · 冬夜的暖桌","caption":"橘子剝好了，收音機開小聲一點。","cat":"橘貓蜷在暖桌旁的坐墊上，全身露在外面，尾巴繞著身體","light":"night","weather":"sun","kind":"arcade","focus":0.5,"season":"winter","asset":"../art/kyoto/evening-winter-1182.43f0af7d7b.webp"}
+  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"暖桌一開，誰都不想起來","place":"町家意象 · 冬夜的暖桌","caption":"橘子剝好了，收音機開小聲一點。","cat":"橘貓蜷在暖桌旁的坐墊上，全身露在外面，尾巴繞著身體","light":"night","weather":"sun","kind":"arcade","focus":0.5,"season":"winter","asset":"../art/kyoto/evening-winter-1182.43f0af7d7b.webp"},
+  {"id":"evening-christmas","start":1140,"end":1440,"period":"夜晚","title":"草莓蛋糕，切得一樣大塊","place":"町家意象 · 平安夜的矮桌","caption":"蠟燭吹熄了，還想再點一次。","cat":"黑貓坐在座墊上，端正地看著蛋糕","light":"night","weather":"sun","kind":"window","focus":0.5,"season":"christmas","portraitFocusY":0.54,"asset":"../art/kyoto/evening-christmas-1182.17cb8a4f8d.webp"}
  ]},
  "venice":{"name":"威尼斯","english":"VENICE","zone":"Europe/Rome","path":"venice-eight","point":[45.43713,12.33265],"aliases":{"has":["venice","venezia"],"is":["vce","威尼斯"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"水巷安靜了，窗邊還留著光","place":"里亞托橋 · 運河公寓窗邊","caption":"翻過幾頁書，聽水聲陪城市入睡。","cat":"黑白貓坐在窗邊，回頭看向你","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.44,0.28,0.86,0.425],"asset":"portrait/midnight.jpg"},
@@ -128,7 +143,8 @@ globalThis.CityCatalog={
   {"id":"noon","start":720,"end":840,"period":"正午","title":"圓頂對街，留一段午餐時間","place":"維多利亞女王大廈 · 街角午餐座位","caption":"一份三明治，看街上來來去去的人。","cat":"三花貓坐在空椅上，抬起前腳洗臉","light":"day","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.32,0.125,0.8,0.495],"portraitFocusY":0.43,"asset":"portrait/noon.jpg"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"海邊的午後，咖啡還沒喝完","place":"邦代海灘 · 海風咖啡座","caption":"把書停在這一頁，聽浪聲再多一會兒。","cat":"黑貓側躺在遮蔭椅上，枕著前腳打盹","light":"afternoon","weather":"rain","kind":"river","sound":"waves","focus":0.5,"landmarkBounds":[0.18,0.245,0.92,0.46],"asset":"portrait/afternoon.jpg"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"碼頭邊，等最後一道暖光","place":"曼利碼頭 · 港邊茶歇","caption":"看渡輪靠岸，今天可以慢慢走回去。","cat":"橘色長毛貓站在長椅上，望著遠處的渡輪","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.2,0.22,0.89,0.37],"asset":"portrait/sunset.jpg"},
-  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"城市的燈亮了，再坐一會兒","place":"雪梨塔 · 城市茶房窗邊","caption":"窗外還有腳步聲，茶杯先陪你安靜一下。","cat":"灰白貓坐在窗邊，回頭看向你","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.635,0.195,0.705,0.435],"asset":"portrait/evening.jpg"}
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"城市的燈亮了，再坐一會兒","place":"雪梨塔 · 城市茶房窗邊","caption":"窗外還有腳步聲，茶杯先陪你安靜一下。","cat":"灰白貓坐在窗邊，回頭看向你","light":"night","weather":"rain","kind":"window","focus":0.5,"landmarkBounds":[0.635,0.195,0.705,0.435],"asset":"portrait/evening.jpg"},
+  {"id":"morning-christmas","start":540,"end":720,"period":"上午","title":"聖誕節是夏天，蝦子要先冰好","place":"海邊住家意象 · 後院的聖誕早晨","caption":"樹上掛的是貝殼，樹下放的是拖鞋。","cat":"奶油色貓側躺在樹蔭下的草蓆上，尾巴放鬆伸直","light":"day","weather":"sun","kind":"open","focus":0.5,"season":"christmas","asset":"../art/sydney/morning-christmas-1182.35ab18f852.webp"}
  ]},
  "shanghai":{"name":"上海","english":"SHANGHAI","zone":"Asia/Shanghai","path":"shanghai-eight","point":[31.22222,121.45806],"aliases":{"has":["shanghai"],"is":["sha","pvg","上海"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"江上的燈還亮著，客廳先安靜下來","place":"陸家嘴 · 現代小客廳","caption":"把手機放下，陪貓看一會兒江上的光。","cat":"灰白貓側躺在地毯邊，前腳鬆鬆伸開","light":"night","weather":"cloud","kind":"window","focus":0.5,"landmarkBounds":[0.465,0.205,0.525,0.475],"portraitFocusX":0.2,"portraitFocusY":0.74,"asset":"portrait/midnight.jpg"},
@@ -142,7 +158,11 @@ globalThis.CityCatalog={
   {"id":"morning-winter","start":540,"end":720,"period":"上午","title":"難得出太陽，先把被子搬出來","place":"弄堂意象 · 冬天曬棉被","caption":"晚上蓋起來，都是太陽的味道。","cat":"橘貓側躺在矮木架的棉被上，四腳伸長，尾巴攤在被面","light":"day","weather":"sun","kind":"open","focus":0.5,"season":"winter","asset":"../art/shanghai/morning-winter-1182.ab67f2ead2.webp"},
   {"id":"afternoon-winter","start":840,"end":1020,"period":"午後","title":"烤番薯在爐邊排隊，手先暖了","place":"梧桐街意象 · 烤番薯爐","caption":"葉子都掉光了，陽光才走得進來。","cat":"灰白貓蹲在爐子旁的石磚上，縮著前腳，尾巴貼在身側","light":"afternoon","weather":"sun","kind":"awning","focus":0.5,"season":"winter","landmarkBounds":[0.51,0.165,0.905,0.43],"asset":"../art/shanghai/afternoon-winter-1182.f24c39727d.webp"},
   {"id":"sunset-winter","start":1020,"end":1140,"period":"黃昏","title":"江風很冷，兩岸的燈剛醒","place":"外灘意象 · 冬日黃昏","caption":"船笛一聲，天就粉紅了一點。","cat":"黑白貓坐在欄杆內側的石地上，望著對岸，尾巴圍著身體","light":"sunset","weather":"sun","kind":"river","focus":0.5,"season":"winter","landmarkBounds":[0.42,0.165,0.92,0.48],"asset":"../art/shanghai/sunset-winter-1182.50fa88b316.webp"},
-  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"蒸籠疊到比人高，玻璃都起霧了","place":"街坊意象 · 小籠包店門口","caption":"先開窗，後喝湯，舌頭要小心。","cat":"虎斑貓坐在店門邊石階上，看著蒸氣，尾巴搭在階前","light":"night","weather":"sun","kind":"awning","focus":0.5,"season":"winter","asset":"../art/shanghai/evening-winter-1182.932c49c8c7.webp"}
+  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"蒸籠疊到比人高，玻璃都起霧了","place":"街坊意象 · 小籠包店門口","caption":"先開窗，後喝湯，舌頭要小心。","cat":"虎斑貓坐在店門邊石階上，看著蒸氣，尾巴搭在階前","light":"night","weather":"sun","kind":"awning","focus":0.5,"season":"winter","asset":"../art/shanghai/evening-winter-1182.932c49c8c7.webp"},
+  {"id":"morning-newyear","start":540,"end":720,"period":"上午","title":"水仙趕在初一，開了第一朵","place":"老洋房意象 · 窗邊的水仙盆","caption":"數著花苞，一天一天等到今天。","cat":"白灰貓坐在窗邊木椅上，靠近花但不碰它","light":"day","weather":"sun","kind":"window","focus":0.5,"season":"newyear","portraitFocusY":0.59,"asset":"../art/shanghai/morning-newyear-1182.96869e5a10.webp"},
+  {"id":"afternoon-newyear","start":840,"end":1020,"period":"午後","title":"鹹肉曬好了，春筍就快到了","place":"弄堂意象 · 曬臺上的年貨","caption":"隔壁阿婆說，再曬三個太陽。","cat":"橘貓坐在曬臺地上，抬頭聞著，離肉很遠","light":"afternoon","weather":"sun","kind":"open","focus":0.5,"season":"newyear","portraitFocusY":0.73,"asset":"../art/shanghai/afternoon-newyear-1182.cb0680ff08.webp"},
+  {"id":"sunset-newyear","start":1020,"end":1140,"period":"黃昏","title":"九個彎走完，燈剛好全亮","place":"豫園意象 · 湖心亭與紅燈籠","caption":"慢慢走，每轉一次就換一片水。","cat":"玳瑁貓走在石橋上，尾巴平舉","light":"sunset","weather":"sun","kind":"river","focus":0.5,"season":"newyear","label":"cream","landmarkBounds":[0.524,0.24,0.895,0.549],"asset":"../art/shanghai/sunset-newyear-1182.c70541c706.webp"},
+  {"id":"evening-newyear","start":1140,"end":1440,"period":"夜晚","title":"八寶飯倒扣，年夜飯就收尾了","place":"家裡意象 · 除夕的廚房","caption":"碗一掀開，每個人都說留一口給我。","cat":"黑白貓坐在廚房門邊的小凳下","light":"night","weather":"sun","kind":"window","focus":0.5,"season":"newyear","portraitFocusY":0.62,"asset":"../art/shanghai/evening-newyear-1182.d2441738dd.webp"}
  ]},
  "marrakech":{"name":"馬拉喀什","english":"MARRAKECH","zone":"Africa/Casablanca","path":"marrakech-eight","point":[31.63416,-7.99994],"aliases":{"has":["marrakech","marrakesh"],"is":["rak","馬拉喀什","马拉喀什"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"庭院的水聲","place":"老城住宅 · 夜間內庭院","caption":"聽著池子裡的水，等白天的熱慢慢退去。","cat":"深灰貓蜷成一圈，睡在編織椅上，尾巴環住身體","light":"night","weather":"sun","kind":"open","focus":0.5,"asset":"../art/marrakech/midnight-1182.a7bb5794e5.webp"},
@@ -162,7 +182,8 @@ globalThis.CityCatalog={
   {"id":"noon","start":720,"end":840,"period":"正午","title":"午飯在小廚房慢慢等","place":"老公寓 · 一人份家常廚房","caption":"小火慢慢燉，不用一直盯著鍋子。","cat":"奶油白貓在空木椅上睡熟，一隻前腳自然垂過椅緣，尾巴留在座面","light":"day","weather":"sun","kind":"open","focus":0.5,"asset":"../art/lisbon/noon-1182.38523174ed.webp"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"輪子停一下，午後繼續","place":"Alcântara 街區意象 · 單車修理鋪","caption":"鏈條上好油了，等太陽斜一點再騎走。","cat":"黑白貓在工作凳下趴著，兩隻前腳交疊，頭抬起望向門外","light":"afternoon","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.74,0.31,0.865,0.365],"asset":"../art/lisbon/afternoon-1182.74cc3eee65.webp"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"河面收下最後的金光","place":"Ribeira das Naus · 河岸寬石階","caption":"最後一班渡輪過去，水面還亮著。","cat":"銀灰虎斑在寬石階伸懶腰，前腿向前探、臀部抬高，尾巴彎向旁邊","light":"sunset","weather":"cloud","kind":"river","focus":0.5,"landmarkBounds":[0.1,0.25,0.92,0.378],"asset":"../art/lisbon/sunset-1182.65ee2be058.webp"},
-  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"鄰居的燈還亮著","place":"Graça 住家意象 · 夜間共用小院","caption":"骨牌先留在桌上，明天再接著玩。","cat":"薑黃長毛貓在暖石地翻著肚子放鬆，前腳鬆鬆彎起，一隻後腳伸開，尾巴完整攤在旁邊","light":"night","weather":"sun","kind":"open","focus":0.5,"asset":"../art/lisbon/evening-1182.e6d0c0a3e0.webp"}
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"鄰居的燈還亮著","place":"Graça 住家意象 · 夜間共用小院","caption":"骨牌先留在桌上，明天再接著玩。","cat":"薑黃長毛貓在暖石地翻著肚子放鬆，前腳鬆鬆彎起，一隻後腳伸開，尾巴完整攤在旁邊","light":"night","weather":"sun","kind":"open","focus":0.5,"asset":"../art/lisbon/evening-1182.e6d0c0a3e0.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"十二顆葡萄乾，十二個願望","place":"觀景臺意象 · 看著橋等新年","caption":"吃太快會忘記許到第幾個。","cat":"三花貓坐在磁磚矮牆上","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.555,0.293,0.6,0.43],"asset":"../art/lisbon/evening-yearend-1182.6107c630f4.webp"}
  ]},
  "rio":{"name":"里約熱內盧","english":"RIO DE JANEIRO","zone":"America/Sao_Paulo","path":"rio-eight","point":[-22.90642,-43.18223],"aliases":{"has":["rio de janeiro","sao_paulo"],"is":["rio","gig","sdu","里約","里約熱內盧","里约热内卢"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"門口留著一點暖光","place":"Botafogo 住家意象 · 夜間小玄關","caption":"燈先不關，等最後一個人回來。","cat":"黑貓蜷在淺藤籃裡睡覺，尾巴繞著身體，頭枕在前腳上","light":"night","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.5,0.205,0.62,0.285],"asset":"../art/rio/midnight-1182.241eea5266.webp"},
@@ -172,7 +193,8 @@ globalThis.CityCatalog={
   {"id":"noon","start":720,"end":840,"period":"正午","title":"吊床空著，涼地板剛剛好","place":"住家意象 · 午後通風的小客廳","caption":"風扇轉著，什麼都不用趕。","cat":"奶油色短毛貓側躺在涼水泥地，前腳鬆鬆伸開，後腿放鬆，尾巴完整留在旁邊","light":"day","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.128,0.215,0.25,0.31],"asset":"../art/rio/noon-1182.b6b6bb34a6.webp"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"雨停了，還想再坐一會兒","place":"街坊意象 · 雨後的候車亭","caption":"車還沒來，剛好把這陣雨聽完。","cat":"銀灰虎斑縮著四腳坐成麵包狀，耳朵立著，尾巴貼著身體，留在乾燥座面上","light":"afternoon","weather":"rain","kind":"open","focus":0.5,"landmarkBounds":[0.72,0.285,0.88,0.36],"asset":"../art/rio/afternoon-1182.829ba2f11e.webp"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"陽傘收起，海風還在","place":"Copacabana 海邊意象 · 收攤前的小亭","caption":"喝完這顆椰子，再沿著海邊走回去。","cat":"棕虎斑在步道上伸懶腰，前腿向前探，臀部抬高，尾巴自然彎向側面","light":"sunset","weather":"cloud","kind":"river","sound":"waves","focus":0.5,"landmarkBounds":[0.46,0.27,0.58,0.33],"asset":"../art/rio/sunset-1182.6d49747db5.webp"},
-  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"球場的燈，比晚風慢一點","place":"街坊意象 · 夜間小球場外","caption":"比賽踢完了，還捨不得回家。","cat":"薑黃長毛貓四腳站在寬看臺上，身體朝向球場，回頭看向觀者，蓬鬆尾巴完整可見","light":"night","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.4,0.13,0.52,0.21],"portraitFocusY":0.35,"asset":"../art/rio/evening-1182.4468c87b91.webp"}
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"球場的燈，比晚風慢一點","place":"街坊意象 · 夜間小球場外","caption":"比賽踢完了，還捨不得回家。","cat":"薑黃長毛貓四腳站在寬看臺上，身體朝向球場，回頭看向觀者，蓬鬆尾巴完整可見","light":"night","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.4,0.13,0.52,0.21],"portraitFocusY":0.35,"asset":"../art/rio/evening-1182.4468c87b91.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"穿白衣服的人，都往海邊走了","place":"科帕卡巴納意象 · 沙灘上的白花","caption":"跳過七個浪，今年就算全部過去。","cat":"奶油色貓坐在沙灘上，前面放著一束白花","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.686,0.296,0.845,0.42],"portraitFocusY":0.64,"asset":"../art/rio/evening-yearend-1182.9c7e0ebc76.webp"}
  ]},
  "hongkong":{"name":"香港","english":"HONG KONG","zone":"Asia/Hong_Kong","path":"hongkong-eight","point":[22.3193,114.1694],"aliases":{"has":["hongkong","hong kong","hong_kong"],"is":["hkg","香港"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"布料店收工，牠還沒下班","place":"深水埗意象 · 收舖後的布料小店","caption":"布收好了，抽屜先借牠睡一晚。","cat":"銀灰貓蜷睡在低處敞開的淺抽屜裡，頭枕前腳，尾巴環著身體","light":"night","weather":"sun","kind":"arcade","focus":0.5,"asset":"../art/hongkong/midnight-1182.4d78e767ea.webp"},
@@ -182,7 +204,12 @@ globalThis.CityCatalog={
   {"id":"noon","start":720,"end":840,"period":"正午","title":"連廊這一角，剛好有點涼","place":"屋邨生活意象 · 午間連廊歇腳角","caption":"菜先掛著，涼一下再煮飯。","cat":"奶油色短毛貓側躺在陰涼地面，前腳放鬆伸開，後腳鬆鬆擺著，完整尾巴留在旁邊","light":"day","weather":"sun","kind":"arcade","focus":0.5,"asset":"../art/hongkong/noon-1182.a0f5d125cc.webp"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"等下一班船，先洗個臉","place":"天星碼頭意象 · 午後候船長椅","caption":"船剛離開對岸，還可以多坐一會兒。","cat":"黑貓坐在寬木座上，抬起一隻前腳舔洗，尾巴完整沿座面放著","light":"afternoon","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.375,0.212,0.865,0.43],"asset":"../art/hongkong/afternoon-1182.3c63add30b.webp"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"長洲慢一點，海風還沒收工","place":"長洲海旁意象 · 單車店門前","caption":"漁船都回來了，今天到這裡就好。","cat":"玳瑁貓在乾燥低臺上伸懶腰，前腿向前探、臀部抬高，尾巴自然彎起","light":"sunset","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.5,0.222,0.88,0.365],"asset":"../art/hongkong/sunset-1182.1972fbc03c.webp"},
-  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"大排檔的熱氣，慢慢散開","place":"大坑街坊意象 · 夜間大排檔旁","caption":"最後一鍋還冒著煙，椅子慢慢收。","cat":"藍灰長毛貓四腳站在棚下乾燥門檻，身體朝向街口，回頭張望，蓬鬆尾巴完整可見","light":"night","weather":"sun","kind":"awning","focus":0.5,"asset":"../art/hongkong/evening-1182.aca66968ca.webp"}
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"大排檔的熱氣，慢慢散開","place":"大坑街坊意象 · 夜間大排檔旁","caption":"最後一鍋還冒著煙，椅子慢慢收。","cat":"藍灰長毛貓四腳站在棚下乾燥門檻，身體朝向街口，回頭張望，蓬鬆尾巴完整可見","light":"night","weather":"sun","kind":"awning","focus":0.5,"asset":"../art/hongkong/evening-1182.aca66968ca.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"對岸的燈，今天捨不得關","place":"尖沙咀意象 · 海邊等跨年","caption":"風從海上來，把倒數聲吹得很近。","cat":"灰色長毛貓坐在矮石墩上看海","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.268,0.335,0.323,0.623],"portraitFocusY":0.55,"asset":"../art/hongkong/evening-yearend-1182.5a2f616455.webp"},
+  {"id":"morning-newyear","start":540,"end":720,"period":"上午","title":"桃花太高，搭不進計程車","place":"年宵花市意象 · 收攤的早晨","caption":"整棵抱著走回家，路上掉了三朵。","cat":"灰虎斑坐在一疊空花籃旁","light":"day","weather":"sun","kind":"open","focus":0.5,"season":"newyear","portraitFocusY":0.53,"asset":"../art/hongkong/morning-newyear-1182.89ee9df5a7.webp"},
+  {"id":"afternoon-newyear","start":840,"end":1020,"period":"午後","title":"紅包收好了，全盒還沒蓋上","place":"公屋意象 · 初二的客廳","caption":"瓜子一直剝，話也一直講。","cat":"奶油貓趴在窗邊矮櫃上，前腳收在胸前","light":"afternoon","weather":"sun","kind":"window","focus":0.5,"season":"newyear","asset":"../art/hongkong/afternoon-newyear-1182.2f9414779c.webp"},
+  {"id":"sunset-newyear","start":1020,"end":1140,"period":"黃昏","title":"風車轉一轉，壞的都轉走","place":"車公廟意象 · 賣風車的小攤","caption":"挑最大的那支，一路轉回家。","cat":"三花貓坐在石階上，看風車轉","light":"sunset","weather":"sun","kind":"open","focus":0.5,"season":"newyear","landmarkBounds":[0.262,0.205,0.284,0.335],"asset":"../art/hongkong/sunset-newyear-1182.f74812215e.webp"},
+  {"id":"evening-newyear","start":1140,"end":1440,"period":"夜晚","title":"船到對岸，剛好走完一年","place":"天星碼頭意象 · 年初一的渡輪","caption":"幾塊錢的海風，今天也不加價。","cat":"黑貓坐在木長椅上，望著海面","light":"night","weather":"sun","kind":"river","focus":0.5,"season":"newyear","landmarkBounds":[0.785,0.298,0.822,0.43],"portraitFocusY":0.64,"asset":"../art/hongkong/evening-newyear-1182.52c27aa93c.webp"}
  ]},
  "copenhagen":{"name":"哥本哈根","english":"COPENHAGEN","zone":"Europe/Copenhagen","path":"copenhagen-eight","point":[55.6761,12.5683],"aliases":{"has":["copenhagen","kobenhavn","københavn"],"is":["cph","哥本哈根"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"單車回家，庭院還亮著","place":"Nørrebro 住宅意象 · 共用單車庭院","caption":"車停好了，樓上還有人沒睡。","cat":"橘白貓縮成麵包狀，醒著趴在貨運單車的摺好雨罩上，尾巴貼著身旁","light":"night","weather":"sun","kind":"open","focus":0.5,"asset":"../art/copenhagen/midnight-1182.250f7acc36.webp"},
@@ -196,7 +223,9 @@ globalThis.CityCatalog={
   {"id":"morning-winter","start":540,"end":720,"period":"上午","title":"水面結了薄冰，房子照鏡子","place":"新港意象 · 冬日的彩色房子","caption":"船不走了，剛好讓人慢慢看。","cat":"灰貓沿著岸邊石板走，低頭聞雪，尾巴向後伸","light":"day","weather":"sun","kind":"river","focus":0.5,"season":"winter","portraitFocusY":0.36,"landmarkBounds":[0.2,0.11,0.88,0.57],"asset":"../art/copenhagen/morning-winter-1182.e6d60f51a9.webp"},
   {"id":"afternoon-winter","start":840,"end":1020,"period":"午後","title":"選好顏色，冬天就有事做了","place":"街角意象 · 毛線店工作桌","caption":"一頂帽子的時間，剛好等天黑。","cat":"三花貓坐在寬木桌邊，前腳按著一顆毛線球，尾巴垂在桌前","light":"afternoon","weather":"sun","kind":"window","focus":0.5,"season":"winter","portraitFocusY":0.62,"asset":"../art/copenhagen/afternoon-winter-1182.8b4cd8790c.webp"},
   {"id":"sunset-winter","start":1020,"end":1140,"period":"黃昏","title":"騎到橋上，剛好追到夕陽","place":"湖橋意象 · 積雪的單車","caption":"坐墊上的雪，拍一拍就能走。","cat":"黑貓坐在橋邊腳踏車旁，抬頭看夕陽，尾巴放在石板上","light":"sunset","weather":"sun","kind":"open","focus":0.5,"season":"winter","landmarkBounds":[0.33,0.23,0.92,0.47],"asset":"../art/copenhagen/sunset-winter-1182.1d231ff383.webp"},
-  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"點一根蠟燭，冬天就不長了","place":"住家意象 · 窗臺的燭光","caption":"外面零度，裡面剛剛好。","cat":"奶油色長毛貓蜷睡在羊毛地毯上，蓬鬆尾巴圍著身體","light":"night","weather":"sun","kind":"window","focus":0.5,"season":"winter","asset":"../art/copenhagen/evening-winter-1182.2d70d7430a.webp"}
+  {"id":"evening-winter","start":1140,"end":1440,"period":"夜晚","title":"點一根蠟燭，冬天就不長了","place":"住家意象 · 窗臺的燭光","caption":"外面零度，裡面剛剛好。","cat":"奶油色長毛貓蜷睡在羊毛地毯上，蓬鬆尾巴圍著身體","light":"night","weather":"sun","kind":"window","focus":0.5,"season":"winter","asset":"../art/copenhagen/evening-winter-1182.2d70d7430a.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"跳下椅子，就算跳進新的一年","place":"運河邊意象 · 河岸的跨年夜","caption":"丹麥人會從椅子上跳過午夜，貓早就會了。","cat":"黑貓站在木椅上，尾巴翹起","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.63,0.04,0.747,0.43],"portraitFocusY":0.07,"asset":"../art/copenhagen/evening-yearend-1182.6ef7d94259.webp"},
+  {"id":"sunset-christmas","start":1020,"end":1140,"period":"黃昏","title":"紅白紙心，一個接一個摺好","place":"新港意象 · 運河邊的小攤","caption":"摺壞的那個，自己留著最好看。","cat":"白貓坐在木箱上，看著垂下來的紙心","light":"sunset","weather":"sun","kind":"river","focus":0.5,"season":"christmas","asset":"../art/copenhagen/sunset-christmas-1182.c08bc8e57c.webp"}
  ]},
  "mexicocity":{"name":"墨西哥城","english":"MEXICO CITY","zone":"America/Mexico_City","path":"mexicocity-eight","point":[19.4326,-99.1332],"aliases":{"has":["mexicocity","mexico city","mexico_city","ciudad de mexico"],"is":["mex","nlu","cdmx","mexico","墨西哥城"]},"scenes":[
   {"id":"midnight","start":0,"end":300,"period":"深夜","title":"小院留一盞燈，先洗個臉","place":"老城住宅意象 · 夜間共用小院","caption":"門沒關緊，等最後一個人回來。","cat":"巧克力棕短毛貓坐在寬低階上，抬起一隻前腳洗臉，完整尾巴沿階面放著","light":"night","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.462,0.108,0.512,0.255],"portraitFocusY":0.36,"asset":"../art/mexicocity/midnight-1182.38b1dd0877.webp"},
@@ -206,19 +235,22 @@ globalThis.CityCatalog={
   {"id":"noon","start":720,"end":840,"period":"正午","title":"院子裡的涼水，先喝一口","place":"住家意象 · 午間洗衣小庭院","caption":"衣服很快就乾，涼水記得再添一點。","cat":"奶油橘短毛貓四腳踏穩，低頭喝淺陶水碗裡的水，完整尾巴自然伸在旁邊","light":"day","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.44,0.097,0.49,0.238],"portraitFocusY":0.3,"asset":"../art/mexicocity/noon-1182.7260724f87.webp"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"窗開一半，午後留給貓","place":"Santa María la Ribera 住家意象 · 午後小客廳","caption":"唱片放完一面，先不急著翻。","cat":"藍灰長毛貓側蜷在寬皮椅上睡覺，一隻前腳垂過椅緣，蓬鬆尾巴完整留在座面","light":"afternoon","weather":"sun","kind":"window","focus":0.5,"landmarkBounds":[0.488,0.268,0.58,0.382],"asset":"../art/mexicocity/afternoon-1182.bafe1c5b36.webp"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"穿過公園，晚霞剛好同行","place":"Alameda Central 意象 · 黃昏公園步道","caption":"下班的人慢慢走，圓頂還留著一點金。","cat":"三花貓斜向走過寬步道，前後腳自然交替，尾巴低低伸在身後，微微看向前方","light":"sunset","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.44,0.2,0.85,0.49],"asset":"../art/mexicocity/sunset-1182.503a4e1875.webp"},
-  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"Taco 車還亮著，今晚先躺平","place":"街坊意象 · 夜間街角 Taco 車","caption":"再來一份就收攤，街上還很暖。","cat":"薑黃短毛貓在寬門檻上翻肚放鬆，前腳鬆彎、後腳一收一伸，尾巴完整攤在旁邊","light":"night","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.335,0.138,0.376,0.27],"portraitFocusY":0.42,"asset":"../art/mexicocity/evening-1182.08c4f8da7a.webp"}
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"Taco 車還亮著，今晚先躺平","place":"街坊意象 · 夜間街角 Taco 車","caption":"再來一份就收攤，街上還很暖。","cat":"薑黃短毛貓在寬門檻上翻肚放鬆，前腳鬆彎、後腳一收一伸，尾巴完整攤在旁邊","light":"night","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.335,0.138,0.376,0.27],"portraitFocusY":0.42,"asset":"../art/mexicocity/evening-1182.08c4f8da7a.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"十二顆葡萄，要跟上十二聲","place":"屋頂意象 · 看著老城等新年","caption":"第八顆還沒吞下去，新年就到了。","cat":"灰貓坐在屋頂矮牆上","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.636,0.193,0.709,0.482],"asset":"../art/mexicocity/evening-yearend-1182.9d496812a2.webp"}
  ]},
  "bangkok":{"name":"曼谷","english":"BANGKOK","zone":"Asia/Bangkok","path":"bangkok-eight","point":[13.7563,100.5018],"aliases":{"has":["bangkok"],"is":["bkk","dmk","曼谷"]},"scenes":[
   {"id":"morning","start":540,"end":720,"period":"上午","title":"花串好了，城市也香了","place":"花市意象 · 清晨的萬壽菊","caption":"一串掛在車上，一串留給家裡。","cat":"橘貓坐在空竹籃旁，低頭舔前腳，尾巴平放在地上","light":"day","weather":"sun","kind":"awning","focus":0.5,"asset":"../art/bangkok/morning-1182.70948ce131.webp"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"風扇轉一圈，船就過一艘","place":"運河意象 · 木屋廊下","caption":"水聲很近，午覺很長。","cat":"白貓側躺在木地板上，四腳放鬆伸開，尾巴完整攤在身後","light":"afternoon","weather":"sun","kind":"river","focus":0.5,"asset":"../art/bangkok/afternoon-1182.8b779a0cc0.webp"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"船一靠岸，天就換了顏色","place":"昭披耶河意象 · 渡船碼頭","caption":"對岸的塔，還留著最後一點光。","cat":"黑貓蹲在碼頭木板上看著河面，尾巴垂在身後","light":"sunset","weather":"sun","kind":"river","focus":0.5,"landmarkBounds":[0.585,0.225,0.845,0.43],"asset":"../art/bangkok/sunset-1182.23f9e65add.webp"},
-  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"鍋子一響，宵夜就到了","place":"街坊意象 · 路邊炒粿條攤","caption":"大火三十秒，剩下的時間慢慢吃。","cat":"三花貓半蹲在騎樓階上，抬頭聞香味，尾巴繞在旁邊","light":"night","weather":"sun","kind":"awning","focus":0.5,"asset":"../art/bangkok/evening-1182.9fac48f83a.webp"}
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"鍋子一響，宵夜就到了","place":"街坊意象 · 路邊炒粿條攤","caption":"大火三十秒，剩下的時間慢慢吃。","cat":"三花貓半蹲在騎樓階上，抬頭聞香味，尾巴繞在旁邊","light":"night","weather":"sun","kind":"awning","focus":0.5,"asset":"../art/bangkok/evening-1182.9fac48f83a.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"頂樓的風，把舊的一年吹涼了","place":"河邊公寓意象 · 頂樓看鄭王廟","caption":"塑膠椅搬上來兩張，一張給貓。","cat":"橘白貓趴在藍色塑膠椅上","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.509,0.211,0.85,0.502],"asset":"../art/bangkok/evening-yearend-1182.27f23250c1.webp"}
  ]},
  "honolulu":{"name":"夏威夷","english":"HONOLULU","zone":"Pacific/Honolulu","path":"honolulu-eight","point":[21.3069,-157.8583],"aliases":{"has":["honolulu","hawaii"],"is":["hnl","夏威夷","檀香山"]},"scenes":[
   {"id":"morning","start":540,"end":720,"period":"上午","title":"浪剛好，頭髮還是濕的","place":"威基基意象 · 衝浪板架旁","caption":"先看一眼浪，再決定今天忙不忙。","cat":"虎斑貓伸懶腰，前腳往前壓低，臀部抬高，尾巴翹起","light":"day","weather":"sun","kind":"open","focus":0.5,"sound":"waves","asset":"../art/honolulu/morning-1182.b370d458d8.webp"},
   {"id":"afternoon","start":840,"end":1020,"period":"午後","title":"芒果掉下來，誰先撿到算誰的","place":"鑽石頭山意象 · 家裡的後院","caption":"隔壁又送來一袋，今天吃不完了。","cat":"奶油色貓在草地上翻身露出肚子，尾巴完整攤開","light":"afternoon","weather":"sun","kind":"open","focus":0.5,"landmarkBounds":[0.45,0.32,0.925,0.4],"asset":"../art/honolulu/afternoon-1182.268b70772e.webp"},
   {"id":"sunset","start":1020,"end":1140,"period":"黃昏","title":"太陽下班了，海還沒有","place":"威基基意象 · 沙灘矮牆","caption":"坐一下就好，結果坐到天黑。","cat":"灰貓坐在矮牆上背對我們看海，尾巴順著牆面垂下","light":"sunset","weather":"sun","kind":"river","focus":0.5,"sound":"waves","landmarkBounds":[0.7,0.415,0.93,0.482],"asset":"../art/honolulu/sunset-1182.77ae1de580.webp"},
-  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"最後一碗，彩虹先收起來","place":"街角意象 · 刨冰小店收攤","caption":"糖漿洗乾淨了，手還是藍色的。","cat":"黑白貓側身蜷坐在店門木階上，尾巴繞到前面","light":"night","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.19,0.37,0.41,0.44],"asset":"../art/honolulu/evening-1182.88a3ec65e0.webp"}
+  {"id":"evening","start":1140,"end":1440,"period":"夜晚","title":"最後一碗，彩虹先收起來","place":"街角意象 · 刨冰小店收攤","caption":"糖漿洗乾淨了，手還是藍色的。","cat":"黑白貓側身蜷坐在店門木階上，尾巴繞到前面","light":"night","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.19,0.37,0.41,0.44],"asset":"../art/honolulu/evening-1182.88a3ec65e0.webp"},
+  {"id":"evening-yearend","start":1140,"end":1440,"period":"夜晚","title":"全世界都過完了，這裡才剛要開始","place":"威基基意象 · 海堤邊等新年","caption":"晚一點到沒關係，浪一直都在。","cat":"虎斑白貓側坐在海堤上","light":"night","weather":"sun","kind":"open","focus":0.5,"season":"yearend","landmarkBounds":[0.4,0.29,0.92,0.411],"asset":"../art/honolulu/evening-yearend-1182.31c8929ab2.webp"}
  ]},
  "cairo":{"name":"開羅","english":"CAIRO","zone":"Africa/Cairo","path":"cairo-eight","point":[30.0444,31.2357],"aliases":{"has":["cairo"],"is":["cai","開羅","开罗"]},"scenes":[
   {"id":"morning","start":540,"end":720,"period":"上午","title":"大餅鼓起來，像一顆小氣球","place":"街坊意象 · 清晨的大餅店","caption":"頂在頭上騎車，一個都不會掉。","cat":"巧克力棕貓蹲在空木架旁，伸長脖子往前看，尾巴放在身後","light":"day","weather":"sun","kind":"awning","focus":0.5,"landmarkBounds":[0.44,0.245,0.53,0.345],"asset":"../art/cairo/morning-1182.4fcceb4c65.webp"},
@@ -309,7 +341,8 @@ globalThis.PortraitArt={
   "morning-winter":{"cat":[0.41,0.65,0.53,0.8],"rain":[[[0,0],[0.95,0],[0.32,0.215],[0.35,0.3],[0.35,0.72],[0.33,0.74],[0,0.74]]],"sky":[[[0.2,0.03],[0.3,0],[0.95,0],[0.75,0.07],[0.5,0.145],[0.32,0.2],[0.26,0.2],[0.22,0.27],[0.1,0.29],[0.1,0.15]]],"steam":null},
   "afternoon-winter":{"cat":[0.42,0.44,0.665,0.715],"rain":[[[0.53,0.178],[0.838,0.147],[0.838,0.436],[0.4482,0.436]],[[0.838,0.436],[0.838,0.53],[0.669,0.5447],[0.669,0.436]]],"sky":[[[0.53,0.178],[0.838,0.147],[0.838,0.32],[0.82,0.27],[0.76,0.27],[0.73,0.305],[0.6,0.31],[0.5,0.31]]],"steam":null},
   "sunset-winter":{"cat":[0.285,0.675,0.525,0.8],"rain":[[[0,0],[1,0],[1,0.42],[0.72,0.45],[0.57,0.49],[0.37,0.53],[0.37,0.58],[0.14,0.56],[0.14,0.66],[0,0.66]]],"sky":[[[0,0],[1,0],[1,0.31],[0.93,0.33],[0.88,0.35],[0.82,0.37],[0.7,0.41],[0.67,0.42],[0.64,0.35],[0.63,0.23],[0.62,0.35],[0.59,0.43],[0.47,0.44],[0.3,0.43],[0.14,0.43],[0.14,0.14],[0.07,0.12],[0,0.13]]],"steam":null,"river":[[[0.15,0.53],[0.38,0.525],[0.37,0.575],[0.15,0.55]]]},
-  "evening-winter":{"cat":[0.362,0.595,0.54,0.84],"rain":[[[0,0],[1,0],[1,0.591],[0.505,0.591],[0.5,0.59],[0.5,0.42],[0.5,0.3],[0.35,0.15],[0,0.15]],[[1,0.591],[1,0.6],[0.8,0.62],[0.55,0.6],[0.544,0.5988],[0.544,0.591]]],"sky":[[[0,0],[0.95,0],[0.88,0.08],[0.85,0.11],[0.75,0.11],[0.7,0.15],[0.6,0.19],[0.5,0.2],[0.43,0.2],[0.35,0.14],[0.1,0.13],[0,0.12]]],"steam":null}
+  "evening-winter":{"cat":[0.362,0.595,0.54,0.84],"rain":[[[0,0],[1,0],[1,0.591],[0.505,0.591],[0.5,0.59],[0.5,0.42],[0.5,0.3],[0.35,0.15],[0,0.15]],[[1,0.591],[1,0.6],[0.8,0.62],[0.55,0.6],[0.544,0.5988],[0.544,0.591]]],"sky":[[[0,0],[0.95,0],[0.88,0.08],[0.85,0.11],[0.75,0.11],[0.7,0.15],[0.6,0.19],[0.5,0.2],[0.43,0.2],[0.35,0.14],[0.1,0.13],[0,0.12]]],"steam":null},
+  "morning-christmas":{"cat":[0.293,0.721,0.394,0.867],"rain":[[[0,0],[0.385,0],[0.345,0.029],[0.3,0.122],[0.295,0.567],[0.38,0.682],[0.38,0.709],[0,0.709]]],"sky":[[[0,0],[0.3,0],[0.3,0.158],[0.285,0.136],[0.255,0.136],[0.225,0.202],[0.215,0.247],[0.17,0.242],[0.14,0.256],[0.125,0.211],[0.095,0.144],[0.062,0.153],[0.04,0.1],[0.035,0.042],[0,0.042]]],"steam":null}
  },
  "taipei":{
   "midnight":{"cat":[0.52,0.64,0.78,0.77],"rain":[[[0.31,0.145],[0.48,0.145],[0.48,0.335],[0.31,0.335]],[[0.515,0.145],[0.85,0.145],[0.85,0.335],[0.515,0.335]],[[0.905,0.145],[1,0.145],[1,0.335],[0.905,0.335]],[[0.31,0.36],[0.48,0.36],[0.48,0.46],[0.31,0.46]],[[0.515,0.36],[0.705,0.36],[0.705,0.5],[0.515,0.5]],[[0.73,0.36],[0.85,0.36],[0.85,0.395],[0.73,0.395]],[[0.905,0.36],[1,0.36],[1,0.46],[0.905,0.46]]],"sky":[[[0.53,0.15],[0.7,0.15],[0.7,0.27],[0.53,0.27]]],"steam":[0.423,0.55]},
@@ -343,7 +376,18 @@ globalThis.PortraitArt={
   "noon-newyear":{"cat":[0.333,0.632,0.588,0.747],"rain":[[[0,0],[0.66,0],[0.64,0.055],[0.68,0.075],[0.775,0.12],[0.775,0.36],[0.665,0.42],[0.7,0.6],[0.33,0.6],[0.33,0.43],[0.1,0.35],[0.08,0.3],[0,0.3]]],"sky":[[[0,0],[0.66,0],[0.64,0.06],[0.68,0.075],[0.775,0.12],[0.775,0.29],[0.74,0.29],[0.725,0.2],[0.712,0.13],[0.7,0.2],[0.695,0.3],[0.63,0.29],[0.62,0.18],[0.52,0.15],[0.47,0.112],[0.42,0.12],[0.35,0.14],[0.21,0.155],[0.1,0.105],[0.02,0.08],[0,0.085]]],"steam":null},
   "afternoon-newyear":{"cat":[0.305,0.455,0.563,0.765],"rain":[[[0,0],[1,0],[1,0.451],[0.4988,0.451],[0.2,0.34],[0,0.34]],[[1,0.451],[1,0.5],[0.9,0.6],[0.6,0.52],[0.567,0.487],[0.567,0.451]]],"sky":[[[0,0],[0.4,0],[0.45,0.05],[0.42,0.09],[0.5,0.15],[0.6,0.2],[0.66,0.2],[0.66,0.24],[0.5,0.21],[0.3,0.25],[0.2,0.23],[0.1,0.15],[0,0.13]]],"steam":null},
   "sunset-newyear":{"cat":[0.25,0.455,0.435,0.888],"rain":[[[0,0],[0.388,0],[0.388,0.125],[0,0.1]],[[0,0.116],[0.39,0.137],[0.39,0.285],[0.25,0.28],[0.15,0.25],[0.08,0.28],[0,0.28]],[[0.421,0],[0.44,0],[0.44,0.28],[0.421,0.285]]],"sky":[[[0,0],[0.388,0],[0.388,0.125],[0,0.1]],[[0.1,0.123],[0.39,0.138],[0.39,0.165],[0.3,0.19],[0.2,0.18],[0.19,0.13]]],"steam":[0.73,0.32]},
-  "evening-newyear":{"cat":[0.537,0.515,0.66,0.798],"rain":[[[0,0],[0.98,0],[0.78,0.12],[0.8,0.16],[0.87,0.22],[0.84,0.4],[0.78,0.42],[0.78,0.511],[0.4565,0.511],[0.45,0.42],[0.32,0.33],[0.32,0.27],[0.12,0.17],[0,0.14]],[[0.533,0.5746],[0.46,0.56],[0.4565,0.511],[0.533,0.511]],[[0.78,0.511],[0.78,0.6],[0.664,0.6483],[0.664,0.511]]],"sky":[[[0,0],[0.98,0],[0.78,0.12],[0.8,0.155],[0.84,0.2],[0.7,0.25],[0.51,0.3],[0.42,0.27],[0.3,0.22],[0.12,0.17],[0,0.13]]],"steam":null}
+  "evening-newyear":{"cat":[0.537,0.515,0.66,0.798],"rain":[[[0,0],[0.98,0],[0.78,0.12],[0.8,0.16],[0.87,0.22],[0.84,0.4],[0.78,0.42],[0.78,0.511],[0.4565,0.511],[0.45,0.42],[0.32,0.33],[0.32,0.27],[0.12,0.17],[0,0.14]],[[0.533,0.5746],[0.46,0.56],[0.4565,0.511],[0.533,0.511]],[[0.78,0.511],[0.78,0.6],[0.664,0.6483],[0.664,0.511]]],"sky":[[[0,0],[0.98,0],[0.78,0.12],[0.8,0.155],[0.84,0.2],[0.7,0.25],[0.51,0.3],[0.42,0.27],[0.3,0.22],[0.12,0.17],[0,0.13]]],"steam":null},
+  "evening-yearend":{"cat":[0.344,0.502,0.468,0.682],"rain":[[[0,0],[1,0],[1,0.5],[0,0.5]]],"sky":[[[0,0],[1,0],[1,0.368],[0.924,0.371],[0.884,0.387],[0.75,0.389],[0.746,0.449],[0.744,0.389],[0.711,0.387],[0.709,0.299],[0.694,0.288],[0.683,0.193],[0.67,0.191],[0.659,0.284],[0.641,0.299],[0.639,0.389],[0.519,0.399],[0.363,0.381],[0.254,0.389],[0.21,0.376],[0,0.374]]],"steam":null},
+  "sunset-valentine":{"cat":[0.346,0.794,0.472,0.888],"rain":[[[0,0],[0.9,0],[0.9,0],[0.44,0.22],[0.2,0.247],[0.195,0.407],[0.13,0.442],[0.13,0.602],[0.32,0.691],[0.34,0.789],[0,0.789]]],"sky":[[[0.25,0],[0.88,0],[0.88,0],[0.61,0.127],[0.53,0.122],[0.525,0.051],[0.512,0.051],[0.51,0.14],[0.3,0.171],[0.195,0.264],[0.13,0.336],[0.1,0.38],[0.04,0.393],[0.03,0.318],[0,0.313],[0,0.18],[0.09,0.167],[0.185,0.096],[0.25,0.024]]],"steam":null},
+  "evening-lantern":{"cat":[0.414,0.42,0.528,0.628],"rain":[[[0,0],[1,0],[1,0.567],[0.86,0.558],[0.74,0.513],[0.53,0.531],[0.53,0.407],[0,0.407]]],"sky":[[[0,0],[0.712,0],[0.715,0.007],[0.725,0.122],[0.8,0.153],[0.89,0.211],[0.865,0.222],[0.84,0.26],[0.74,0.28],[0.655,0.256],[0.622,0.198],[0.612,0.202],[0.628,0.273],[0.59,0.3],[0.52,0.309],[0.43,0.269],[0.38,0.273],[0.34,0.229],[0.27,0.209],[0.195,0.233],[0.16,0.202],[0.13,0.177],[0,0.153]]],"steam":null},
+  "morning-dragonboat":{"cat":[0.348,0.552,0.518,0.89],"rain":[[[0.19,0],[0.557,0],[0.557,0.331],[0.19,0.327]]],"sky":[[[0.26,0],[0.557,0],[0.557,0.153],[0.42,0.167],[0.33,0.158],[0.29,0.078]]],"steam":null},
+  "afternoon-dragonboat":{"cat":[0.204,0.712,0.405,0.826],"rain":[[[0,0],[1,0],[1,0.513],[0,0.513]]],"sky":[[[0.73,0],[1,0],[1,0.349],[0.93,0.344],[0.77,0.322],[0.69,0.309],[0.54,0.327],[0.35,0.309],[0.3,0.278],[0.3,0.247],[0.28,0.176],[0.4,0.18],[0.505,0.104],[0.6,0.082],[0.665,0.029],[0.73,0]]],"steam":null},
+  "sunset-midautumn":{"cat":[0.153,0.554,0.323,0.751],"rain":[[[0,0],[0.345,0],[0.345,0],[0.54,0.158],[0.54,0.362],[0.47,0.389],[0.47,0.478],[0.4,0.549],[0.15,0.549],[0.148,0.638],[0,0.682]]],"sky":[[[0.13,0],[0.365,0],[0.365,0],[0.45,0.078],[0.535,0.14],[0.535,0.238],[0.49,0.224],[0.455,0.251],[0.44,0.3],[0.375,0.3],[0.365,0.247],[0.35,0.264],[0.3,0.211],[0.165,0.162],[0.14,0.136],[0.15,0.06],[0.125,0]]],"steam":null},
+  "evening-midautumn":{"cat":[0.306,0.572,0.487,0.901],"rain":[[[0,0],[1,0],[1,0.738],[0.495,0.738],[0.495,0.564],[0.3,0.564],[0.3,0.676],[0,0.676]]],"sky":[[[0,0],[1,0],[1,0.564],[0.9,0.582],[0.8,0.604],[0.75,0.604],[0.56,0.582],[0.45,0.556],[0.4,0.542],[0.34,0.551],[0.33,0.524],[0.323,0.498],[0.316,0.524],[0.308,0.556],[0.18,0.56],[0.11,0.547],[0.04,0.551],[0.04,0.524],[0,0.56]]],"steam":null},
+  "midnight-midautumn":{"cat":[0.45,0.628,0.611,0.731],"rain":[[[0.322,0.104],[0.947,0.016],[0.947,0.469],[0.65,0.407],[0.54,0.407],[0.53,0.336],[0.44,0.336],[0.322,0.389]],[[0.228,0.122],[0.268,0.113],[0.268,0.478],[0.228,0.513]]],"sky":[[[0.322,0.104],[0.947,0.016],[0.947,0.198],[0.895,0.202],[0.87,0.233],[0.75,0.238],[0.735,0.227],[0.72,0.242],[0.6,0.229],[0.55,0.211],[0.51,0.224],[0.49,0.177],[0.44,0.177],[0.435,0.202],[0.385,0.198],[0.385,0.151],[0.325,0.153]]],"steam":null},
+  "evening-solstice":{"cat":[0.268,0.688,0.416,0.92],"rain":[[[0.207,0.205],[0.382,0.205],[0.382,0.407],[0.3,0.442],[0.27,0.398],[0.207,0.407]],[[0,0.211],[0.165,0.22],[0.165,0.478],[0,0.487]]],"sky":[[[0.207,0.205],[0.33,0.205],[0.325,0.229],[0.27,0.256],[0.24,0.238],[0.207,0.242]]],"steam":null},
+  "evening-christmas":{"cat":[0.464,0.648,0.632,0.832],"rain":[[[0.122,0],[0.28,0],[0.285,0.389],[0.24,0.424],[0.122,0.371]]],"sky":[[[0.122,0],[0.28,0],[0.28,0.091],[0.25,0.091],[0.245,0.113],[0.215,0.136],[0.185,0.149],[0.18,0.167],[0.15,0.144],[0.122,0.122]]],"steam":null},
+  "sunset-christmas":{"cat":[0.232,0.703,0.322,0.83],"rain":[[[0,0],[0.375,0],[0.37,0],[0.345,0.042],[0.25,0.158],[0.24,0.424],[0.32,0.602],[0.33,0.691],[0,0.691]]],"sky":[[[0,0],[0.378,0],[0.375,0],[0.345,0.024],[0.33,0.078],[0.285,0.078],[0.26,0.158],[0.235,0.211],[0.215,0.198],[0.2,0.238],[0.125,0.238],[0.11,0.211],[0.075,0.211],[0.06,0.18],[0.04,0.144],[0.035,0.118],[0,0.109]]],"steam":null}
  },
  "sf":{
   "midnight":{"cat":[0.43,0.6,0.79,0.71],"rain":[[[0.4,0.12],[0.54,0.12],[0.54,0.225],[0.4,0.225]],[[0.57,0.12],[0.82,0.12],[0.82,0.225],[0.57,0.225]],[[0.4,0.245],[0.54,0.245],[0.54,0.365],[0.4,0.365]],[[0.57,0.245],[0.82,0.245],[0.82,0.365],[0.57,0.365]],[[0.4,0.39],[0.54,0.39],[0.54,0.48],[0.4,0.48]],[[0.57,0.39],[0.82,0.39],[0.82,0.48],[0.57,0.48]]],"sky":[[[0.42,0.13],[0.8,0.13],[0.8,0.21],[0.42,0.21]]],"steam":[0.24,0.6]},
@@ -367,7 +411,8 @@ globalThis.PortraitArt={
   "morning-winter":{"cat":[0.168,0.535,0.51,0.73],"rain":[[[0,0],[1,0],[1,0.531],[0.5001,0.531],[0.5,0.53],[0.495,0.531],[0,0.531]],[[0.164,0.65],[0.16,0.65],[0,0.72],[0,0.531],[0.164,0.531]],[[1,0.531],[1,0.6],[0.9,0.62],[0.68,0.64],[0.66,0.67],[0.514,0.6603],[0.514,0.531]]],"sky":[[[0,0],[0.5,0],[0.45,0.1],[0.5,0.17],[0.42,0.2],[0.38,0.28],[0.2,0.29],[0.28,0.2],[0.15,0.12],[0,0.09]]],"steam":null,"river":[[[0.22,0.43],[0.4,0.42],[0.5,0.45],[0.53,0.49],[0.72,0.52],[0.9,0.64],[0.95,0.7],[0.7,0.66],[0.51,0.66],[0.51,0.56],[0.45,0.54],[0.4,0.575],[0.28,0.575],[0.24,0.65],[0.16,0.65],[0,0.73],[0,0.53],[0.14,0.47]]]},
   "afternoon-winter":{"cat":[0.218,0.675,0.71,0.8],"rain":[[[0.757,0],[1,0],[1,0.02],[0.757,0.063]],[[0.757,0.08],[0.908,0.047],[0.908,0.285],[0.757,0.292]],[[0.925,0.045],[1,0.028],[1,0.275],[0.925,0.282]]],"sky":[[[0.757,0.08],[0.908,0.047],[0.908,0.16],[0.85,0.15],[0.757,0.17]]],"steam":null},
   "sunset-winter":{"cat":[0.318,0.6,0.517,0.77],"rain":[[[0,0],[1,0],[1,0.596],[0,0.596]],[[0.314,0.6412],[0.3,0.64],[0,0.6],[0,0.596],[0.314,0.596]],[[1,0.596],[1,0.645],[0.7,0.67],[0.521,0.6601],[0.521,0.596]]],"sky":[[[0,0],[1,0],[1,0.45],[0.9,0.42],[0.88,0.42],[0.87,0.455],[0.68,0.45],[0.665,0.4],[0.655,0.46],[0.5,0.46],[0.3,0.44],[0.14,0.44],[0,0.45]]],"steam":null},
-  "evening-winter":{"cat":[0.285,0.655,0.415,0.747],"rain":[[[0.2,0],[1,0],[1,0.6],[0.83,0.7],[0.6,0.72],[0.45,0.72],[0.43,0.65],[0.4,0.6],[0.4,0.33],[0.44,0.24],[0.23,0.11]]],"sky":[[[0,0],[0.55,0],[0.62,0.07],[0.62,0.25],[0.6,0.36],[0.55,0.38],[0.53,0.27],[0.5,0.17],[0.48,0.26],[0.47,0.37],[0.41,0.37],[0.41,0.26],[0.44,0.245],[0.24,0.11],[0.12,0.11],[0,0.12]]],"steam":null}
+  "evening-winter":{"cat":[0.285,0.655,0.415,0.747],"rain":[[[0.2,0],[1,0],[1,0.6],[0.83,0.7],[0.6,0.72],[0.45,0.72],[0.43,0.65],[0.4,0.6],[0.4,0.33],[0.44,0.24],[0.23,0.11]]],"sky":[[[0,0],[0.55,0],[0.62,0.07],[0.62,0.25],[0.6,0.36],[0.55,0.38],[0.53,0.27],[0.5,0.17],[0.48,0.26],[0.47,0.37],[0.41,0.37],[0.41,0.26],[0.44,0.245],[0.24,0.11],[0.12,0.11],[0,0.12]]],"steam":null},
+  "sunset-christmas":{"cat":[0.357,0.52,0.462,0.656],"rain":[[[0.23,0.044],[0.262,0.056],[0.262,0.304],[0.226,0.304]],[[0.322,0.067],[0.576,0.085],[0.576,0.311],[0.322,0.311]],[[0.322,0.322],[0.578,0.325],[0.578,0.513],[0.322,0.513]],[[0.642,0.082],[0.722,0.076],[0.722,0.311],[0.642,0.311]],[[0.642,0.322],[0.72,0.322],[0.72,0.442],[0.642,0.513]]],"sky":[[[0.322,0.067],[0.576,0.085],[0.576,0.184],[0.55,0.153],[0.515,0.153],[0.515,0.193],[0.48,0.207],[0.445,0.18],[0.41,0.18],[0.405,0.216],[0.38,0.22],[0.36,0.202],[0.34,0.22],[0.322,0.233]],[[0.642,0.082],[0.722,0.076],[0.722,0.113],[0.68,0.118],[0.672,0.153],[0.642,0.158]]],"steam":null}
  },
  "nyc":{
   "midnight":{"cat":[0.41,0.515,0.82,0.665],"rain":[[[0.49,0.085],[0.62,0.085],[0.62,0.2],[0.49,0.2]],[[0.64,0.085],[0.725,0.085],[0.725,0.2],[0.64,0.2]],[[0.74,0.085],[0.87,0.085],[0.87,0.2],[0.74,0.2]],[[0.49,0.215],[0.62,0.215],[0.62,0.33],[0.49,0.33]],[[0.64,0.215],[0.725,0.215],[0.725,0.33],[0.64,0.33]],[[0.74,0.215],[0.87,0.215],[0.87,0.33],[0.74,0.33]],[[0.49,0.345],[0.62,0.345],[0.62,0.45],[0.49,0.45]],[[0.64,0.345],[0.725,0.345],[0.725,0.415],[0.64,0.415]],[[0.74,0.345],[0.87,0.345],[0.87,0.405],[0.74,0.405]]],"sky":[[[0.5,0.09],[0.85,0.09],[0.85,0.16],[0.5,0.16]]],"steam":[0.24,0.552]},
@@ -381,7 +426,8 @@ globalThis.PortraitArt={
   "morning-winter":{"cat":[0.363,0.575,0.615,0.745],"rain":[[[0,0],[0.48,0],[0.48,0.11],[0.47,0.13],[0.48,0.39],[0.42,0.46],[0.42,0.571],[0,0.571]],[[0.359,0.69],[0,0.69],[0,0.571],[0.359,0.571]]],"sky":[[[0.05,0],[0.48,0],[0.48,0.14],[0.38,0.165],[0.22,0.275],[0.15,0.33],[0.1,0.32],[0.12,0.2],[0.2,0.1]]],"steam":null},
   "afternoon-winter":{"cat":[0.405,0.52,0.575,0.777],"rain":[[[0,0],[1,0],[1,0.516],[0,0.516]],[[0.401,0.5899],[0.3,0.6],[0,0.6],[0,0.516],[0.401,0.516]],[[1,0.516],[1,0.57],[0.6,0.57],[0.579,0.5721],[0.579,0.516]]],"sky":[[[0.37,0],[1,0],[1,0.2],[0.92,0.19],[0.9,0.2],[0.865,0.2],[0.855,0.14],[0.83,0.14],[0.82,0.18],[0.8,0.18],[0.785,0.14],[0.765,0.15],[0.75,0.22],[0.7,0.21],[0.6,0.2],[0.5,0.2],[0.35,0.2]]],"steam":null,"river":[[[0.5,0.425],[0.85,0.425],[0.95,0.45],[1,0.46],[1,0.49],[0.75,0.485],[0.45,0.445]]]},
   "sunset-winter":{"cat":[0.42,0.455,0.55,0.695],"rain":[[[0,0],[1,0],[1,0.451],[0.3,0.451],[0.3,0.31],[0.32,0.28],[0,0.24]],[[0.416,0.5748],[0.3,0.57],[0.3,0.451],[0.416,0.451]],[[1,0.451],[1,0.62],[0.7,0.61],[0.554,0.5954],[0.554,0.451]]],"sky":[[[0,0],[1,0],[1,0.4],[0.83,0.42],[0.81,0.36],[0.81,0.27],[0.74,0.235],[0.67,0.27],[0.66,0.4],[0.65,0.31],[0.59,0.27],[0.54,0.31],[0.54,0.4],[0.42,0.41],[0.4,0.36],[0.3,0.4],[0.31,0.27],[0.08,0.235],[0.11,0.19],[0.07,0.165],[0.02,0.19],[0.04,0.23],[0,0.23]]],"steam":null},
-  "evening-winter":{"cat":[0.4,0.61,0.61,0.73],"rain":[[[0,0],[1,0],[1,0.6],[0.4,0.6],[0.4,0.5],[0.35,0.42],[0.2,0.3],[0,0.22]]],"sky":[[[0,0],[0.4,0],[0.4,0.1],[0.3,0.1],[0.15,0.11],[0,0.15]]],"steam":null}
+  "evening-winter":{"cat":[0.4,0.61,0.61,0.73],"rain":[[[0,0],[1,0],[1,0.6],[0.4,0.6],[0.4,0.5],[0.35,0.42],[0.2,0.3],[0,0.22]]],"sky":[[[0,0],[0.4,0],[0.4,0.1],[0.3,0.1],[0.15,0.11],[0,0.15]]],"steam":null},
+  "evening-christmas":{"cat":[0.362,0.608,0.539,0.839],"rain":[[[0,0],[1,0],[1,0.513],[0,0.513]]],"sky":[[[0.355,0],[1,0],[1,0.024],[0.93,0.026],[0.62,0.184],[0.59,0.171],[0.56,0.149],[0.512,0.144],[0.515,0.087],[0.48,0.051],[0.44,0.008],[0.395,0.02],[0.355,0.003]]],"steam":null}
  },
  "kyoto":{
   "midnight":{"cat":[0.385,0.64,0.91,0.805],"rain":[[[0.323,0.131],[0.451,0.131],[0.451,0.496],[0.323,0.496]],[[0.478,0.131],[0.92,0.131],[0.92,0.348],[0.478,0.348]],[[0.478,0.348],[0.833,0.348],[0.833,0.496],[0.478,0.496]]],"sky":[[[0.49,0.14],[0.87,0.14],[0.87,0.215],[0.49,0.215]]],"steam":[0.17,0.67],"river":[[[0.48,0.45],[0.83,0.45],[0.83,0.495],[0.48,0.495]]]},
@@ -395,7 +441,8 @@ globalThis.PortraitArt={
   "morning-winter":{"cat":[0.315,0.6,0.575,0.71],"rain":[[[0,0],[1,0],[1,0.45],[0.87,0.46],[0.86,0.55],[0.78,0.55],[0.78,0.59],[0.5,0.585],[0,0.6]]],"sky":[[[0,0],[1,0],[1,0.13],[0.92,0.14],[0.9,0.175],[0.72,0.2],[0.66,0.17],[0.6,0.145],[0.5,0.17],[0.44,0.25],[0.3,0.2],[0.3,0.13],[0.1,0.13],[0,0.13]]],"steam":null},
   "afternoon-winter":{"cat":[0.27,0.575,0.465,0.72],"rain":[[[0,0],[1,0],[1,0.571],[0.4601,0.571],[0.46,0.57],[0.41,0.57],[0.4094,0.571],[0,0.571]],[[0.266,0.68],[0.1,0.68],[0,0.6],[0,0.571],[0.266,0.571]],[[1,0.571],[1,0.7],[0.65,0.72],[0.6,0.69],[0.47,0.68],[0.469,0.669],[0.469,0.571]]],"sky":[[[0,0],[1,0],[1,0.17],[0.9,0.175],[0.8,0.2],[0.74,0.21],[0.72,0.2],[0.7,0.215],[0.5,0.225],[0.35,0.23],[0.28,0.2],[0.12,0.19],[0,0.165]]],"steam":null,"river":[[[0.17,0.49],[0.3,0.49],[0.31,0.515],[0.62,0.52],[0.6,0.485],[1,0.485],[1,0.51],[0.88,0.53],[0.85,0.58],[1,0.585],[1,0.7],[0.8,0.71],[0.66,0.72],[0.6,0.69],[0.48,0.69],[0.47,0.58],[0.42,0.57],[0.37,0.65],[0.29,0.65],[0.25,0.58],[0.17,0.55]]]},
   "sunset-winter":{"cat":[0.385,0.56,0.64,0.705],"rain":[[[0,0],[1,0],[1,0.53],[0.8,0.55],[0.7832,0.556],[0,0.556]],[[0.381,0.6197],[0.38,0.62],[0.3663,0.709],[0,0.709],[0,0.556],[0.381,0.556]],[[0.7832,0.556],[0.66,0.6],[0.644,0.6],[0.644,0.556]],[[0.3663,0.709],[0.36,0.75],[0,0.75],[0,0.709]]],"sky":[[[0,0],[0.6,0],[0.58,0.1],[0.6,0.23],[0.45,0.25],[0.3,0.275],[0.17,0.27],[0.1,0.23],[0,0.21]]],"steam":null,"river":[[[0,0.49],[0.2,0.485],[0.76,0.485],[0.88,0.49],[0.75,0.53],[0.63,0.58],[0.58,0.56],[0.5,0.56],[0.44,0.595],[0.38,0.62],[0.4,0.67],[0.36,0.76],[0.4,0.81],[0.45,0.84],[0.3,0.92],[0.1,1],[0,1]]]},
-  "evening-winter":{"cat":[0.262,0.675,0.49,0.8],"rain":[[[0.124,0.168],[0.386,0.222],[0.386,0.565],[0.34,0.62],[0.124,0.645]]],"sky":[[[0.13,0.175],[0.3,0.208],[0.25,0.24],[0.2,0.25],[0.2,0.21],[0.13,0.22]]],"steam":null}
+  "evening-winter":{"cat":[0.262,0.675,0.49,0.8],"rain":[[[0.124,0.168],[0.386,0.222],[0.386,0.565],[0.34,0.62],[0.124,0.645]]],"sky":[[[0.13,0.175],[0.3,0.208],[0.25,0.24],[0.2,0.25],[0.2,0.21],[0.13,0.22]]],"steam":null},
+  "evening-christmas":{"cat":[0.26,0.609,0.459,0.864],"rain":[[[0.208,0.064],[0.384,0.087],[0.384,0.26],[0.208,0.247]],[[0.398,0.103],[0.502,0.118],[0.495,0.54],[0.398,0.549]]],"sky":[[[0.398,0.122],[0.495,0.144],[0.495,0.176],[0.445,0.193],[0.44,0.238],[0.398,0.22]]],"steam":null}
  },
  "venice":{
   "midnight":{"cat":[0.61,0.445,0.78,0.68],"rain":[[[0.332,0.111],[0.425,0.111],[0.425,0.22],[0.332,0.22]],[[0.332,0.233],[0.425,0.233],[0.425,0.515],[0.332,0.515]],[[0.437,0.111],[0.575,0.111],[0.575,0.22],[0.437,0.22]],[[0.437,0.233],[0.575,0.233],[0.575,0.515],[0.437,0.515]],[[0.607,0.111],[0.765,0.111],[0.765,0.22],[0.607,0.22]],[[0.607,0.233],[0.765,0.233],[0.765,0.435],[0.607,0.435]],[[0.779,0.111],[0.899,0.111],[0.899,0.22],[0.779,0.22]],[[0.779,0.233],[0.899,0.233],[0.899,0.435],[0.779,0.435]]],"sky":[[[0.45,0.12],[0.85,0.12],[0.85,0.2],[0.45,0.2]]],"steam":[0.23,0.573],"river":[[[0.44,0.425],[0.57,0.425],[0.57,0.505],[0.44,0.505]],[[0.8,0.425],[0.89,0.425],[0.89,0.495],[0.8,0.495]]]},
@@ -425,7 +472,8 @@ globalThis.PortraitArt={
   "noon":{"cat":[0.5,0.49,0.78,0.79],"rain":[[[0.42,0.13],[0.8,0.13],[0.8,0.365],[0.42,0.365]],[[0.52,0.365],[0.79,0.365],[0.79,0.48],[0.52,0.48]]],"sky":[[[0.46,0.06],[0.76,0.06],[0.76,0.13],[0.46,0.13]]],"steam":[0.27,0.603]},
   "afternoon":{"cat":[0.43,0.62,0.84,0.78],"rain":[[[0.28,0.15],[0.92,0.15],[0.92,0.52],[0.28,0.52]]],"sky":[[[0.45,0.14],[0.85,0.14],[0.85,0.24],[0.45,0.24]]],"steam":[0.275,0.535],"river":[[[0.42,0.355],[0.92,0.355],[0.92,0.44],[0.42,0.44]]]},
   "sunset":{"cat":[0.35,0.48,0.71,0.71],"rain":[[[0.2,0],[1,0],[1,0.455],[0.2,0.455]]],"sky":[[[0.42,0.04],[0.82,0.04],[0.82,0.14],[0.42,0.14]]],"steam":[0.29,0.66],"river":[[[0.32,0.36],[0.92,0.36],[0.92,0.45],[0.32,0.45]]]},
-  "evening":{"cat":[0.59,0.465,0.76,0.71],"rain":[[[0.41,0.097],[0.553,0.097],[0.553,0.311],[0.41,0.311]],[[0.568,0.097],[0.739,0.097],[0.739,0.311],[0.568,0.311]],[[0.756,0.097],[0.887,0.097],[0.887,0.311],[0.756,0.311]],[[0.41,0.325],[0.553,0.325],[0.553,0.47],[0.41,0.47]],[[0.568,0.325],[0.739,0.325],[0.739,0.455],[0.568,0.455]],[[0.775,0.325],[0.887,0.325],[0.887,0.548],[0.775,0.548]]],"sky":[[[0.58,0.105],[0.73,0.105],[0.73,0.185],[0.58,0.185]]],"steam":[0.17,0.653]}
+  "evening":{"cat":[0.59,0.465,0.76,0.71],"rain":[[[0.41,0.097],[0.553,0.097],[0.553,0.311],[0.41,0.311]],[[0.568,0.097],[0.739,0.097],[0.739,0.311],[0.568,0.311]],[[0.756,0.097],[0.887,0.097],[0.887,0.311],[0.756,0.311]],[[0.41,0.325],[0.553,0.325],[0.553,0.47],[0.41,0.47]],[[0.568,0.325],[0.739,0.325],[0.739,0.455],[0.568,0.455]],[[0.775,0.325],[0.887,0.325],[0.887,0.548],[0.775,0.548]]],"sky":[[[0.58,0.105],[0.73,0.105],[0.73,0.185],[0.58,0.185]]],"steam":[0.17,0.653]},
+  "morning-christmas":{"cat":[0.31,0.744,0.57,0.815],"rain":[[[0,0],[1,0],[1,0.567],[0.245,0.567],[0.24,0.131],[0,0.091]]],"sky":[[[0,0],[0.6,0],[0.64,0.024],[0.62,0.087],[0.56,0.122],[0.54,0.184],[0.57,0.238],[0.61,0.278],[0.525,0.278],[0.5,0.26],[0.38,0.247],[0.35,0.233],[0.24,0.238],[0.24,0.131],[0,0.091]]],"steam":null}
  },
  "shanghai":{
   "midnight":{"cat":[0.048,0.73,0.54,0.88],"rain":[[[0.131,0.205],[0.225,0.205],[0.225,0.62],[0.2,0.62],[0.2,0.543],[0.131,0.543]],[[0.257,0.2],[0.772,0.2],[0.772,0.53],[0.7,0.53],[0.7,0.572],[0.5,0.572],[0.5,0.62],[0.257,0.62]],[[0.793,0.2],[0.883,0.2],[0.883,0.265],[0.793,0.265]]],"sky":[[[0.27,0.205],[0.46,0.205],[0.46,0.325],[0.27,0.325]],[[0.52,0.205],[0.76,0.205],[0.76,0.305],[0.52,0.305]]],"steam":null,"river":[[[0.26,0.48],[0.7,0.48],[0.7,0.57],[0.26,0.57]]]},
@@ -439,7 +487,11 @@ globalThis.PortraitArt={
   "morning-winter":{"cat":[0.484,0.619,0.762,0.728],"rain":[[[0,0],[1,0],[1,0.27],[0.64,0.34],[0.5,0.4],[0.5,0.6],[0.495,0.615],[0.2858,0.615],[0.28,0.58],[0.28,0.27],[0.3,0.24],[0.24,0.215],[0,0.1]],[[0.48,0.66],[0.3,0.7],[0.2858,0.615],[0.48,0.615]]],"sky":[[[0,0],[0.34,0],[0.35,0.12],[0.45,0.15],[0.6,0.15],[0.68,0.17],[0.62,0.2],[0.55,0.24],[0.47,0.24],[0.38,0.19],[0.32,0.22],[0.3,0.24],[0.24,0.215],[0,0.1]]],"steam":null},
   "afternoon-winter":{"cat":[0.364,0.654,0.547,0.773],"rain":[[[0,0],[1,0],[1,0.46],[0.74,0.46],[0.71,0.5],[0.71,0.62],[0.45,0.61],[0.34,0.57],[0.24,0.55],[0.24,0.34],[0,0.2]]],"sky":[[[0,0],[0.26,0],[0.27,0.06],[0.26,0.15],[0.2,0.22],[0,0.19]],[[0.56,0],[0.75,0],[0.78,0.1],[0.8,0.18],[0.74,0.17],[0.7,0.16],[0.6,0.18],[0.54,0.23],[0.53,0.12]]],"steam":[0.85,0.46]},
   "sunset-winter":{"cat":[0.354,0.636,0.471,0.822],"rain":[[[0.11,0],[1,0],[1,0.632],[0.22,0.632],[0.22,0.43],[0.13,0.38],[0.11,0.3]],[[0.35,0.685],[0.22,0.685],[0.22,0.632],[0.35,0.632]],[[1,0.632],[1,0.685],[0.475,0.685],[0.475,0.632]]],"sky":[[[0.11,0],[0.5,0],[0.42,0.1],[0.45,0.16],[0.6,0.19],[0.75,0.15],[0.86,0.15],[0.9,0.2],[0.9,0.3],[0.88,0.21],[0.845,0.21],[0.84,0.3],[0.82,0.265],[0.79,0.27],[0.78,0.37],[0.75,0.3],[0.73,0.37],[0.64,0.38],[0.63,0.28],[0.61,0.17],[0.605,0.18],[0.59,0.28],[0.59,0.4],[0.5,0.39],[0.42,0.42],[0.24,0.45],[0.2,0.41],[0.13,0.38],[0.11,0.3]]],"steam":null,"river":[[[0.24,0.485],[1,0.485],[1,0.685],[0.48,0.685],[0.48,0.63],[0.24,0.63]]]},
-  "evening-winter":{"cat":[0.345,0.589,0.509,0.845],"rain":[[[0,0],[0.66,0],[0.24,0.19],[0.25,0.22],[0.15,0.255],[0.185,0.28],[0.185,0.47],[0.14,0.55],[0.14,0.72],[0,0.72]]],"sky":[[[0,0],[0.64,0],[0.4,0.11],[0.3,0.15],[0.2,0.2],[0.13,0.2],[0.07,0.12],[0,0.12]]],"steam":[0.89,0.345]}
+  "evening-winter":{"cat":[0.345,0.589,0.509,0.845],"rain":[[[0,0],[0.66,0],[0.24,0.19],[0.25,0.22],[0.15,0.255],[0.185,0.28],[0.185,0.47],[0.14,0.55],[0.14,0.72],[0,0.72]]],"sky":[[[0,0],[0.64,0],[0.4,0.11],[0.3,0.15],[0.2,0.2],[0.13,0.2],[0.07,0.12],[0,0.12]]],"steam":[0.89,0.345]},
+  "morning-newyear":{"cat":[0.383,0.629,0.514,0.876],"rain":[[[0.703,0.011],[0.745,0],[0.798,0],[0.798,0.094],[0.703,0.119]],[[0.703,0.133],[0.798,0.106],[0.798,0.469],[0.75,0.464],[0.703,0.438]],[[0.823,0],[0.932,0],[0.932,0.032],[0.823,0.085]],[[0.823,0.096],[0.932,0.044],[0.932,0.491],[0.823,0.476]],[[0.946,0.033],[1,0.007],[1,0.497],[0.946,0.494]],[[0.855,0.496],[0.932,0.506],[0.932,0.642],[0.855,0.611]]],"sky":[[[0.703,0.011],[0.745,0],[0.798,0],[0.798,0.094],[0.703,0.119]],[[0.703,0.133],[0.798,0.106],[0.798,0.193],[0.76,0.238],[0.72,0.193],[0.703,0.176]]],"steam":null},
+  "afternoon-newyear":{"cat":[0.36,0.74,0.491,0.91],"rain":[[[0,0],[1,0],[1,0.647],[0.4,0.611],[0.385,0.593],[0.25,0.553],[0.14,0.478],[0,0.398]]],"sky":[[[0,0],[0.905,0],[0.905,0.144],[0.632,0.189],[0.64,0.371],[0.54,0.407],[0.48,0.389],[0.4,0.371],[0.3,0.344],[0.21,0.389],[0.16,0.371],[0.07,0.371],[0.06,0.3],[0,0.318]]],"steam":null},
+  "sunset-newyear":{"cat":[0.458,0.734,0.598,0.793],"rain":[[[0,0],[1,0],[1,0.549],[0.75,0.558],[0.56,0.567],[0.42,0.629],[0.24,0.7],[0.19,0.673],[0.18,0.736],[0,0.744]]],"sky":[[[0.215,0],[0.79,0],[0.77,0.033],[0.83,0.122],[0.78,0.202],[0.79,0.242],[0.67,0.238],[0.6,0.282],[0.56,0.3],[0.48,0.318],[0.42,0.3],[0.38,0.26],[0.29,0.26],[0.24,0.309],[0.17,0.318],[0.13,0.291],[0.06,0.238],[0,0.22],[0,0.167],[0.13,0.113],[0.21,0.051]]],"steam":null,"river":[[[0.3,0.531],[0.52,0.527],[0.52,0.567],[0.41,0.611],[0.3,0.664]],[[0.79,0.669],[0.87,0.638],[1,0.664],[1,0.993],[0.86,0.949],[0.84,0.878],[0.78,0.887],[0.73,0.816],[0.74,0.744]]]},
+  "evening-newyear":{"cat":[0.283,0.661,0.433,0.885],"rain":[[[0.327,0],[0.545,0],[0.545,0.309],[0.5,0.336],[0.495,0.358],[0.327,0.358]]],"sky":[[[0.327,0],[0.545,0],[0.545,0.011],[0.5,0.042],[0.43,0.06],[0.42,0.091],[0.365,0.042],[0.327,0.029]]],"steam":[0.855,0.327]}
  },
  "marrakech":{
   "midnight":{"cat":[0.172,0.65,0.338,0.745],"rain":[[[0.2,0],[1,0],[1,0.7],[0.75,0.7],[0.55,0.64],[0.36,0.63],[0.2,0.55]]],"sky":[[[0.42,0],[0.93,0],[0.58,0.12],[0.5,0.085],[0.44,0.03]]],"steam":null,"river":[[[0.58,0.655],[0.78,0.635],[1,0.64],[1,0.7],[0.84,0.715]]]},
@@ -459,7 +511,8 @@ globalThis.PortraitArt={
   "noon":{"cat":[0.24,0.56,0.48,0.692],"rain":[[[0.243,0.135],[0.458,0.135],[0.458,0.385],[0.24,0.385]]],"sky":[[[0.243,0.135],[0.458,0.135],[0.458,0.165],[0.36,0.165],[0.243,0.205]]],"steam":[0.7,0.4]},
   "afternoon":{"cat":[0.565,0.63,0.87,0.76],"rain":[[[0.36,0.253],[0.865,0.232],[0.865,0.575],[0.72,0.575],[0.7,0.625],[0.36,0.625]]],"sky":[[[0.5,0.247],[0.865,0.232],[0.865,0.33],[0.73,0.34],[0.6,0.32],[0.53,0.3]]],"steam":null},
   "sunset":{"cat":[0.253,0.497,0.608,0.707],"rain":[[[0,0],[1,0],[1,0.44],[0.62,0.46],[0.5,0.49],[0,0.49]]],"sky":[[[0,0],[1,0],[1,0.3],[0.8,0.26],[0.6,0.3],[0.37,0.25],[0.2,0.3],[0,0.3]]],"steam":null,"river":[[[0,0.375],[1,0.375],[1,0.445],[0.6,0.46],[0.6,0.49],[0,0.505]]]},
-  "evening":{"cat":[0.325,0.68,0.615,0.795],"rain":[[[0,0],[1,0],[1,0.62],[0,0.62]]],"sky":[[[0.375,0],[0.93,0],[0.93,0.035],[0.6,0.1],[0.38,0.13],[0.4,0.07]]],"steam":null}
+  "evening":{"cat":[0.325,0.68,0.615,0.795],"rain":[[[0,0],[1,0],[1,0.62],[0,0.62]]],"sky":[[[0.375,0],[0.93,0],[0.93,0.035],[0.6,0.1],[0.38,0.13],[0.4,0.07]]],"steam":null},
+  "evening-yearend":{"cat":[0.26,0.487,0.385,0.714],"rain":[[[0,0],[1,0],[1,0.48],[0,0.48]]],"sky":[[[0,0],[1,0],[1,0.358],[0.978,0.35],[0.877,0.355],[0.873,0.322],[0.845,0.309],[0.827,0.312],[0.818,0.346],[0.731,0.356],[0.641,0.35],[0.639,0.359],[0.606,0.358],[0.595,0.35],[0.593,0.289],[0.58,0.286],[0.562,0.291],[0.56,0.35],[0.538,0.363],[0.51,0.363],[0.503,0.342],[0.431,0.342],[0.429,0.363],[0.153,0.364],[0.151,0.382],[0.11,0.386],[0.033,0.384],[0.031,0.368],[0,0.368]]],"steam":null}
  },
  "rio":{
   "midnight":{"cat":[0.37,0.645,0.59,0.765],"rain":[[[0.367,0.105],[0.78,0.112],[0.78,0.392],[0.372,0.392]]],"sky":[[[0.367,0.105],[0.78,0.112],[0.78,0.25],[0.62,0.25],[0.58,0.22],[0.5,0.23],[0.37,0.28]]],"steam":null},
@@ -469,7 +522,8 @@ globalThis.PortraitArt={
   "noon":{"cat":[0.332,0.637,0.81,0.76],"rain":[[[0.13,0],[0.195,0],[0.25,0.05],[0.25,0.605],[0.128,0.655]]],"sky":[[[0.2,0.13],[0.25,0.1],[0.25,0.26],[0.2,0.23],[0.15,0.21],[0.13,0.25],[0.13,0.2]]],"steam":null},
   "afternoon":{"cat":[0.37,0.605,0.545,0.73],"rain":[[[0.3,0.225],[0.5,0.185],[0.7,0.165],[0.8,0.17],[0.95,0.02],[1,0],[1,0.75],[0.65,0.7],[0.56,0.595],[0.46,0.585],[0.44,0.575],[0.3,0.585]]],"sky":[[[0.62,0.2],[0.78,0.18],[0.82,0.2],[1,0.15],[1,0.28],[0.93,0.32],[0.8,0.29],[0.7,0.31],[0.68,0.26]]],"steam":null},
   "sunset":{"cat":[0.318,0.535,0.607,0.752],"rain":[[[0,0],[0.97,0],[0.6,0.16],[0.575,0.21],[0.6,0.22],[0.83,0.235],[0.83,0.35],[0.78,0.43],[0.73,0.44],[0.75,0.525],[0,0.525]]],"sky":[[[0.1,0.12],[0.4,0.14],[0.5,0.06],[0.65,0],[0.95,0],[0.6,0.15],[0.57,0.21],[0.6,0.28],[0.52,0.26],[0.46,0.31],[0.3,0.34],[0.12,0.34],[0.1,0.2]]],"steam":null,"river":[[[0.15,0.375],[0.75,0.375],[0.7,0.41],[0.5,0.435],[0.14,0.475]]]},
-  "evening":{"cat":[0.258,0.47,0.605,0.708],"rain":[[[0,0],[1,0],[1,0.46],[0,0.46]]],"sky":[[[0.1,0],[1,0],[1,0.1],[0.9,0.13],[0.7,0.13],[0.66,0.22],[0.53,0.2],[0.48,0.13],[0.4,0.17],[0.3,0.2],[0.2,0.14],[0.13,0.09]]],"steam":null}
+  "evening":{"cat":[0.258,0.47,0.605,0.708],"rain":[[[0,0],[1,0],[1,0.46],[0,0.46]]],"sky":[[[0.1,0],[1,0],[1,0.1],[0.9,0.13],[0.7,0.13],[0.66,0.22],[0.53,0.2],[0.48,0.13],[0.4,0.17],[0.3,0.2],[0.2,0.14],[0.13,0.09]]],"steam":null},
+  "evening-yearend":{"cat":[0.3,0.676,0.452,0.89],"rain":[[[0,0],[1,0],[1,0.66],[0,0.66]]],"sky":[[[0,0],[1,0],[1,0.42],[0.919,0.415],[0.884,0.389],[0.842,0.382],[0.761,0.306],[0.711,0.306],[0.681,0.364],[0.643,0.364],[0.571,0.392],[0.35,0.379],[0.337,0.346],[0.289,0.346],[0.26,0.361],[0.21,0.364],[0.193,0.353],[0.109,0.356],[0.101,0.34],[0,0.327]]],"steam":null}
  },
  "hongkong":{
   "midnight":{"cat":[0.362,0.562,0.615,0.694],"rain":[[[0.846,0.465],[1,0.5],[1,0.77],[0.846,0.615]]],"sky":[[[0.846,0.465],[1,0.5],[1,0.525],[0.846,0.49]]],"steam":null},
@@ -479,7 +533,12 @@ globalThis.PortraitArt={
   "noon":{"cat":[0.246,0.648,0.652,0.757],"rain":[[[0.362,0.2],[0.762,0.145],[0.762,0.415],[0.708,0.425],[0.708,0.525],[0.362,0.485]]],"sky":[[[0.5,0.175],[0.64,0.158],[0.64,0.168],[0.59,0.182]]],"steam":null},
   "afternoon":{"cat":[0.318,0.515,0.61,0.712],"rain":[[[0.205,0.12],[0.54,0.152],[1,0.238],[1,0.51],[0.205,0.503]]],"sky":[[[0.205,0.12],[0.56,0.157],[1,0.24],[1,0.29],[0.7,0.25],[0.55,0.285],[0.43,0.285],[0.42,0.215],[0.38,0.215],[0.375,0.29],[0.205,0.3]]],"steam":null,"river":[[[0.205,0.392],[0.62,0.392],[0.62,0.42],[0.87,0.42],[0.87,0.392],[1,0.392],[1,0.468],[0.205,0.455]]]},
   "sunset":{"cat":[0.323,0.436,0.685,0.747],"rain":[[[0.44,0],[1,0],[1,0.53],[0.7,0.49],[0.7,0.43],[0.335,0.43],[0.335,0.07],[0.43,0.065]]],"sky":[[[0.52,0],[1,0],[1,0.29],[0.87,0.29],[0.8,0.25],[0.7,0.225],[0.55,0.235],[0.52,0.2],[0.53,0.17],[0.62,0.09]]],"steam":null,"river":[[[0.52,0.345],[0.58,0.305],[1,0.305],[1,0.44],[0.6,0.41],[0.46,0.375]]]},
-  "evening":{"cat":[0.348,0.498,0.645,0.748],"rain":[[[0.3,0.172],[0.96,0.158],[0.955,0.475],[0.3,0.475]]],"sky":[[[0.78,0.168],[0.85,0.168],[0.85,0.29],[0.79,0.29]]],"steam":[0.145,0.345]}
+  "evening":{"cat":[0.348,0.498,0.645,0.748],"rain":[[[0.3,0.172],[0.96,0.158],[0.955,0.475],[0.3,0.475]]],"sky":[[[0.78,0.168],[0.85,0.168],[0.85,0.29],[0.79,0.29]]],"steam":[0.145,0.345]},
+  "evening-yearend":{"cat":[0.455,0.641,0.585,0.866],"rain":[[[0,0],[1,0],[1,0.63],[0,0.63]]],"sky":[[[0,0],[1,0],[1,0.549],[0.735,0.51],[0.726,0.487],[0.698,0.487],[0.692,0.495],[0.669,0.487],[0.584,0.436],[0.527,0.426],[0.523,0.415],[0.455,0.444],[0.365,0.458],[0.357,0.467],[0.324,0.462],[0.313,0.335],[0.297,0.324],[0.274,0.343],[0.267,0.474],[0.245,0.489],[0.239,0.48],[0.129,0.474],[0.098,0.464],[0,0.462]]],"steam":null},
+  "morning-newyear":{"cat":[0.293,0.728,0.395,0.863],"rain":[[[0,0],[1,0],[1,0.87],[0.41,0.87],[0.41,0.72],[0.2,0.72],[0.33,0.52],[0.4,0.4],[0.318,0.312],[0.164,0.183],[0,0.146]]],"sky":[[[0,0],[0.62,0],[0.54,0.06],[0.59,0.15],[0.545,0.21],[0.49,0.28],[0.436,0.245],[0.355,0.23],[0.245,0.19],[0.12,0.134],[0,0.1]]],"steam":null},
+  "afternoon-newyear":{"cat":[0.239,0.526,0.47,0.652],"rain":[[[0.165,0],[0.31,0],[0.31,0.44],[0.122,0.46],[0.122,0.1],[0.165,0.05]],[[0.345,0],[0.52,0],[0.52,0.335],[0.48,0.36],[0.5,0.42],[0.345,0.437]]],"sky":[[[0.345,0],[0.52,0],[0.52,0.095],[0.436,0.063],[0.345,0.033]]],"steam":null},
+  "sunset-newyear":{"cat":[0.38,0.63,0.537,0.847],"rain":[[[0,0],[1,0],[1,0.6],[0,0.6]]],"sky":[[[0,0],[1,0],[0.97,0.03],[0.9,0.05],[0.8,0.06],[0.7,0.08],[0.68,0.12],[0.7,0.17],[0.6,0.2],[0.52,0.235],[0.45,0.26],[0.3,0.245],[0.28,0.2],[0.26,0.245],[0.1,0.24],[0.06,0.22],[0,0.215]]],"steam":null},
+  "evening-newyear":{"cat":[0.31,0.612,0.449,0.889],"rain":[[[0.67,0.145],[1,0.02],[1,0.635],[0.665,0.59]],[[0.292,0.275],[0.603,0.155],[0.615,0.565],[0.535,0.55],[0.34,0.535],[0.295,0.525]],[[0.135,0.335],[0.25,0.285],[0.262,0.515],[0.135,0.49]]],"sky":[[[0.67,0.145],[1,0.02],[1,0.345],[0.9,0.37],[0.84,0.38],[0.82,0.37],[0.815,0.32],[0.8,0.29],[0.788,0.33],[0.785,0.38],[0.67,0.39]],[[0.292,0.275],[0.603,0.155],[0.605,0.395],[0.45,0.42],[0.3,0.44]]],"steam":null}
  },
  "copenhagen":{
   "midnight":{"cat":[0.36,0.531,0.542,0.635],"rain":[[[0,0],[1,0],[1,0.6],[0.56,0.6],[0.56,0.525],[0.345,0.525],[0.345,0.6],[0,0.6]]],"sky":[[[0.85,0],[1,0],[1,0.075],[0.965,0.075],[0.955,0.043],[0.925,0.045],[0.915,0.08]]],"steam":null},
@@ -493,7 +552,9 @@ globalThis.PortraitArt={
   "morning-winter":{"cat":[0.302,0.662,0.564,0.797],"rain":[[[0,0],[1,0],[1,0.658],[0.1458,0.658],[0.16,0.62],[0.1,0.59],[0,0.59]],[[0.298,0.7198],[0.13,0.7],[0.1458,0.658],[0.298,0.658]],[[1,0.658],[1,0.79],[0.568,0.7612],[0.568,0.658]]],"sky":[[[0,0],[1,0],[1,0.06],[0.97,0.08],[0.9,0.1],[0.86,0.1],[0.82,0.12],[0.77,0.11],[0.72,0.13],[0.62,0.155],[0.6,0.17],[0.5,0.2],[0.45,0.24],[0.42,0.26],[0.4,0.2],[0.39,0.11],[0.38,0.11],[0.37,0.2],[0.34,0.28],[0.3,0.3],[0.25,0.24],[0.15,0.25],[0.08,0.27],[0,0.3]]],"steam":null,"river":[[[0.5,0.58],[0.6,0.59],[1,0.6],[1,0.77],[0.6,0.72],[0.57,0.655],[0.4,0.65],[0.2,0.6]]]},
   "afternoon-winter":{"cat":[0.327,0.494,0.588,0.882],"rain":[[[0.617,0],[0.755,0],[0.755,0.09],[0.617,0.135]],[[0.803,0],[0.94,0],[0.94,0.015],[0.803,0.07]],[[0.617,0.145],[0.755,0.1],[0.755,0.3],[0.617,0.33]],[[0.803,0.085],[0.94,0.035],[0.94,0.28],[0.803,0.3]],[[0.958,0.03],[1,0.015],[1,0.27],[0.958,0.28]],[[0.617,0.345],[0.755,0.32],[0.755,0.64],[0.617,0.625]],[[0.803,0.315],[0.94,0.295],[0.94,0.65],[0.803,0.64]],[[0.958,0.29],[1,0.285],[1,0.65],[0.958,0.65]]],"sky":[[[0.617,0],[0.755,0],[0.755,0.09],[0.617,0.135]],[[0.803,0],[0.94,0],[0.94,0.015],[0.803,0.07]],[[0.617,0.145],[0.755,0.1],[0.755,0.21],[0.7,0.22],[0.617,0.28]],[[0.803,0.085],[0.94,0.035],[0.94,0.14],[0.88,0.15],[0.803,0.2]]],"steam":null,"river":[[[0.617,0.555],[0.755,0.555],[0.755,0.6],[0.617,0.6]],[[0.803,0.56],[1,0.575],[1,0.62],[0.803,0.6]]]},
   "sunset-winter":{"cat":[0.252,0.643,0.432,0.804],"rain":[[[0,0],[1,0],[1,0.639],[0.2,0.639],[0.2,0.52],[0.1,0.5],[0,0.5]],[[0.248,0.76],[0.2,0.76],[0.2,0.639],[0.248,0.639]],[[1,0.639],[1,0.76],[0.436,0.76],[0.436,0.639]]],"sky":[[[0.7,0],[1,0],[1,0.29],[0.87,0.3],[0.8,0.33],[0.7,0.33],[0.6,0.34],[0.55,0.36],[0.54,0.3],[0.52,0.23],[0.51,0.3],[0.5,0.35],[0.3,0.36],[0.3,0.3],[0.45,0.22],[0.5,0.15],[0.6,0.1]]],"steam":null},
-  "evening-winter":{"cat":[0.337,0.635,0.645,0.803],"rain":[[[0.585,0],[0.755,0],[0.755,0.18],[0.585,0.185]],[[0.583,0.2],[0.755,0.195],[0.755,0.31],[0.68,0.3],[0.67,0.39],[0.583,0.39]],[[0.812,0],[0.99,0],[0.99,0.165],[0.812,0.175]],[[0.83,0.19],[0.99,0.185],[0.99,0.405],[0.83,0.4]]],"sky":[[[0.585,0],[0.755,0],[0.755,0.1],[0.72,0.085],[0.7,0.1],[0.66,0.09],[0.65,0.06],[0.63,0.07],[0.585,0.08]],[[0.812,0],[0.99,0],[0.99,0.07],[0.94,0.05],[0.92,0.06],[0.87,0.07],[0.812,0.1]]],"steam":null}
+  "evening-winter":{"cat":[0.337,0.635,0.645,0.803],"rain":[[[0.585,0],[0.755,0],[0.755,0.18],[0.585,0.185]],[[0.583,0.2],[0.755,0.195],[0.755,0.31],[0.68,0.3],[0.67,0.39],[0.583,0.39]],[[0.812,0],[0.99,0],[0.99,0.165],[0.812,0.175]],[[0.83,0.19],[0.99,0.185],[0.99,0.405],[0.83,0.4]]],"sky":[[[0.585,0],[0.755,0],[0.755,0.1],[0.72,0.085],[0.7,0.1],[0.66,0.09],[0.65,0.06],[0.63,0.07],[0.585,0.08]],[[0.812,0],[0.99,0],[0.99,0.07],[0.94,0.05],[0.92,0.06],[0.87,0.07],[0.812,0.1]]],"steam":null},
+  "evening-yearend":{"cat":[0.3,0.508,0.455,0.691],"rain":[[[0,0],[1,0],[1,0.5],[0,0.5]]],"sky":[[[0,0],[1,0],[1,0.358],[0.871,0.368],[0.864,0.379],[0.808,0.387],[0.786,0.387],[0.783,0.374],[0.766,0.374],[0.755,0.407],[0.748,0.4],[0.746,0.343],[0.72,0.268],[0.698,0.119],[0.696,0.044],[0.681,0.044],[0.678,0.141],[0.626,0.41],[0.608,0.399],[0.599,0.399],[0.597,0.408],[0.573,0.408],[0.547,0.443],[0.374,0.433],[0.337,0.436],[0.319,0.448],[0.274,0.448],[0.263,0.431],[0.18,0.431],[0.162,0.451],[0.16,0.467],[0.145,0.467],[0.142,0.485],[0.116,0.485],[0.114,0.493],[0,0.482]]],"steam":null},
+  "sunset-christmas":{"cat":[0.42,0.605,0.555,0.828],"rain":[[[0,0],[1,0],[1,0.104],[0.78,0.162],[0.465,0.316],[0.53,0.389],[0.56,0.567],[0.416,0.598],[0.41,0.647],[0,0.798]]],"sky":[[[0,0],[1,0],[1,0.104],[0.78,0.162],[0.6,0.278],[0.5,0.311],[0.47,0.344],[0.43,0.318],[0.425,0.251],[0.415,0.251],[0.41,0.309],[0.37,0.3],[0.35,0.322],[0.29,0.296],[0.25,0.313],[0.207,0.242],[0.2,0.242],[0.19,0.26],[0.13,0.224],[0.065,0.227],[0.03,0.256],[0,0.236]]],"steam":null}
  },
  "mexicocity":{
   "midnight":{"cat":[0.28,0.555,0.597,0.78],"rain":[[[0.382,0],[1,0],[1,0.65],[0.61,0.64],[0.61,0.55],[0.382,0.55]]],"sky":[[[0.382,0],[0.82,0],[0.72,0.07],[0.55,0.185],[0.575,0.2],[0.575,0.22],[0.51,0.235],[0.505,0.16],[0.487,0.11],[0.47,0.16],[0.465,0.23],[0.382,0.19]]],"steam":null},
@@ -503,19 +564,22 @@ globalThis.PortraitArt={
   "noon":{"cat":[0.343,0.619,0.722,0.805],"rain":[[[0,0],[0.735,0],[0.735,0.215],[0.69,0.25],[0.69,0.29],[0.82,0.29],[0.82,0.6],[0.33,0.6],[0.33,0.52],[0,0.5]]],"sky":[[[0.41,0],[0.73,0],[0.73,0.15],[0.67,0.19],[0.665,0.145],[0.615,0.145],[0.615,0.21],[0.57,0.19],[0.49,0.21],[0.475,0.11],[0.455,0.1],[0.45,0.2],[0.4,0.165],[0.33,0.175],[0.28,0.18],[0.29,0.11],[0.4,0.07]]],"steam":null},
   "afternoon":{"cat":[0.44,0.545,0.777,0.728],"rain":[[[0.222,0.147],[0.41,0.15],[0.41,0.275],[0.222,0.271]],[[0.222,0.285],[0.41,0.288],[0.41,0.4],[0.222,0.4]],[[0.42,0.155],[0.62,0.162],[0.62,0.409],[0.42,0.409]]],"sky":[[[0.57,0.162],[0.62,0.163],[0.62,0.26],[0.58,0.27],[0.535,0.265],[0.5,0.29],[0.47,0.29],[0.545,0.22]]],"steam":null},
   "sunset":{"cat":[0.378,0.62,0.63,0.824],"rain":[[[0,0],[1,0],[1,0.6],[0.6,0.6],[0,0.6]]],"sky":[[[0.7,0],[0.92,0],[0.86,0.07],[0.81,0.17],[0.77,0.22],[0.8,0.3],[0.76,0.31],[0.71,0.29],[0.69,0.245],[0.64,0.23],[0.625,0.2],[0.6,0.24],[0.55,0.28],[0.5,0.29],[0.46,0.31],[0.44,0.29],[0.46,0.24],[0.43,0.19],[0.5,0.18],[0.54,0.11],[0.65,0.1]]],"steam":null},
-  "evening":{"cat":[0.39,0.592,0.879,0.739],"rain":[[[0,0],[0.6,0],[0.55,0.055],[0.475,0.195],[0.6,0.2],[0.595,0.57],[0.38,0.585],[0.34,0.6],[0.31,0.72],[0,0.72]]],"sky":[[[0.3,0.1],[0.39,0.08],[0.49,0.03],[0.5,0.1],[0.475,0.195],[0.4,0.23],[0.375,0.23],[0.37,0.17],[0.357,0.14],[0.345,0.17],[0.34,0.24],[0.31,0.21],[0.29,0.17]]],"steam":[0.47,0.355]}
+  "evening":{"cat":[0.39,0.592,0.879,0.739],"rain":[[[0,0],[0.6,0],[0.55,0.055],[0.475,0.195],[0.6,0.2],[0.595,0.57],[0.38,0.585],[0.34,0.6],[0.31,0.72],[0,0.72]]],"sky":[[[0.3,0.1],[0.39,0.08],[0.49,0.03],[0.5,0.1],[0.475,0.195],[0.4,0.23],[0.375,0.23],[0.37,0.17],[0.357,0.14],[0.345,0.17],[0.34,0.24],[0.31,0.21],[0.29,0.17]]],"steam":[0.47,0.355]},
+  "evening-yearend":{"cat":[0.38,0.573,0.482,0.79],"rain":[[[0,0],[1,0],[1,0.565],[0,0.565]]],"sky":[[[0,0],[1,0],[1,0.466],[0.969,0.454],[0.919,0.454],[0.917,0.467],[0.82,0.472],[0.807,0.471],[0.805,0.446],[0.711,0.449],[0.707,0.297],[0.689,0.263],[0.683,0.191],[0.674,0.191],[0.669,0.258],[0.646,0.299],[0.639,0.454],[0.63,0.446],[0.602,0.458],[0.6,0.444],[0.545,0.444],[0.543,0.459],[0.508,0.456],[0.471,0.438],[0.464,0.404],[0.448,0.404],[0.442,0.435],[0.403,0.456],[0.267,0.464],[0.265,0.456],[0.204,0.456],[0.203,0.479],[0.134,0.485],[0.133,0.454],[0.118,0.448],[0.114,0.425],[0.098,0.42],[0.087,0.426],[0.085,0.448],[0.053,0.461],[0.018,0.461],[0.017,0.48],[0,0.48]]],"steam":null}
  },
  "bangkok":{
   "morning":{"cat":[0.308,0.558,0.593,0.78],"rain":[[[0.42,0.28],[0.6,0.225],[0.7,0.19],[0.69,0.26],[0.7,0.28],[0.69,0.48],[0.6801,0.554],[0.4347,0.554],[0.36,0.54],[0.36,0.28]]],"sky":[[[0.5,0.24],[0.65,0.212],[0.69,0.2],[0.68,0.27],[0.5,0.27]]],"steam":null},
   "afternoon":{"cat":[0.158,0.68,0.64,0.805],"rain":[[[0.275,0.25],[0.395,0.205],[0.395,0.5],[0.3,0.5],[0.275,0.4]],[[0.43,0.19],[0.692,0.1],[0.692,0.47],[0.62,0.47],[0.43,0.43]],[[0.745,0.078],[0.95,0],[1,0],[1,0.42],[0.95,0.42],[0.9,0.39],[0.82,0.39],[0.745,0.45]]],"sky":[[[0.745,0.08],[0.95,0],[1,0],[1,0.1],[0.97,0.1],[0.9,0.05],[0.82,0.12],[0.745,0.16]]],"steam":null,"river":[[[0.43,0.385],[0.51,0.38],[0.56,0.4],[0.69,0.4],[0.69,0.46],[0.44,0.425]],[[0.745,0.41],[0.81,0.4],[0.77,0.45],[0.745,0.45]]]},
   "sunset":{"cat":[0.255,0.64,0.54,0.828],"rain":[[[0,0],[1,0],[1,0.636],[0.2776,0.636],[0.22,0.6],[0.16,0.55],[0.16,0.35],[0.3,0.27],[0.33,0.245],[0.2,0.2],[0,0.145]],[[1,0.636],[1,0.79],[0.55,0.75],[0.544,0.717],[0.544,0.636]]],"sky":[[[0,0],[1,0],[1,0.37],[0.9,0.38],[0.84,0.37],[0.8,0.35],[0.76,0.36],[0.74,0.25],[0.725,0.22],[0.7,0.28],[0.68,0.36],[0.6,0.35],[0.58,0.39],[0.42,0.38],[0.25,0.38],[0.17,0.38],[0.17,0.34],[0.3,0.275],[0.33,0.245],[0.2,0.195],[0,0.14]]],"steam":null,"river":[[[0.17,0.49],[0.25,0.49],[0.26,0.52],[0.44,0.52],[0.44,0.49],[1,0.49],[1,0.78],[0.55,0.75],[0.53,0.65],[0.47,0.64],[0.4,0.69],[0.31,0.73],[0.3,0.65],[0.22,0.59],[0.17,0.58]]]},
-  "evening":{"cat":[0.255,0.59,0.495,0.755],"rain":[[[0,0],[1,0],[1,0.2],[0.9,0.2],[0.58,0.285],[0.64,0.3],[0.64,0.46],[0.56,0.5],[0.53,0.56],[0.46,0.585],[0.4527,0.586],[0.35,0.586],[0.35,0.52],[0.28,0.51],[0.28,0.17],[0.22,0.165],[0,0.1]]],"sky":[[[0,0],[0.5,0],[0.52,0.05],[0.6,0.09],[0.57,0.12],[0.47,0.17],[0.42,0.13],[0.36,0.17],[0.28,0.17],[0.23,0.165],[0,0.1]]],"steam":[0.86,0.47]}
+  "evening":{"cat":[0.255,0.59,0.495,0.755],"rain":[[[0,0],[1,0],[1,0.2],[0.9,0.2],[0.58,0.285],[0.64,0.3],[0.64,0.46],[0.56,0.5],[0.53,0.56],[0.46,0.585],[0.4527,0.586],[0.35,0.586],[0.35,0.52],[0.28,0.51],[0.28,0.17],[0.22,0.165],[0,0.1]]],"sky":[[[0,0],[0.5,0],[0.52,0.05],[0.6,0.09],[0.57,0.12],[0.47,0.17],[0.42,0.13],[0.36,0.17],[0.28,0.17],[0.23,0.165],[0,0.1]]],"steam":[0.86,0.47]},
+  "evening-yearend":{"cat":[0.377,0.698,0.497,0.827],"rain":[[[0,0],[1,0],[1,0.585],[0,0.585]]],"sky":[[[0,0],[1,0],[1,0.436],[0.869,0.438],[0.862,0.426],[0.849,0.433],[0.842,0.43],[0.831,0.369],[0.82,0.371],[0.81,0.425],[0.803,0.4],[0.796,0.4],[0.781,0.43],[0.768,0.356],[0.757,0.358],[0.746,0.415],[0.716,0.356],[0.698,0.24],[0.685,0.209],[0.676,0.211],[0.667,0.239],[0.646,0.355],[0.632,0.386],[0.63,0.376],[0.619,0.376],[0.606,0.418],[0.595,0.423],[0.586,0.404],[0.576,0.404],[0.571,0.426],[0.552,0.425],[0.541,0.361],[0.53,0.361],[0.517,0.425],[0.438,0.435],[0.193,0.43],[0.169,0.408],[0.153,0.413],[0.151,0.386],[0.138,0.374],[0.123,0.374],[0.122,0.389],[0.099,0.384],[0.088,0.41],[0.087,0.4],[0.055,0.404],[0.033,0.395],[0.031,0.428],[0.028,0.395],[0.009,0.395],[0,0.422]]],"steam":null}
  },
  "honolulu":{
   "morning":{"cat":[0.33,0.55,0.605,0.8],"rain":[[[0,0],[1,0],[1,0.3],[0.64,0.36],[0.62,0.54],[0.5,0.54],[0.34,0.46],[0.34,0.42],[0,0.42]]],"sky":[[[0,0],[0.56,0],[0.6,0.04],[0.53,0.08],[0.4,0.1],[0.37,0.16],[0.31,0.19],[0.34,0.25],[0.47,0.24],[0.48,0.29],[0.53,0.36],[0.56,0.42],[0.34,0.42],[0.32,0.27],[0.3,0.21],[0.22,0.21],[0.13,0.2],[0,0.2]]],"steam":null,"river":[[[0.35,0.42],[0.6,0.42],[0.62,0.46],[0.48,0.48],[0.42,0.495],[0.36,0.49]]]},
   "afternoon":{"cat":[0.183,0.685,0.635,0.825],"rain":[[[0,0],[1,0],[1,0.6],[0.28,0.6],[0.31,0.31],[0.45,0.29],[0.3,0.24],[0,0.1]]],"sky":[[[0,0],[0.41,0],[0.42,0.08],[0.46,0.16],[0.55,0.2],[0.62,0.15],[0.7,0.18],[0.71,0.26],[0.82,0.3],[0.88,0.32],[0.86,0.34],[0.8,0.32],[0.7,0.34],[0.55,0.36],[0.47,0.37],[0.4,0.33],[0.32,0.33],[0.32,0.31],[0.45,0.29],[0.3,0.235],[0,0.095]]],"steam":null},
   "sunset":{"cat":[0.4,0.53,0.505,0.815],"rain":[[[0,0],[1,0],[1,0.526],[0,0.526]],[[0.396,0.6703],[0.15,0.69],[0.14,0.62],[0.08,0.62],[0.07,0.71],[0,0.72],[0,0.526],[0.396,0.526]],[[1,0.526],[1,0.6],[0.7,0.645],[0.51,0.655],[0.509,0.6425],[0.509,0.526]]],"sky":[[[0,0],[0.65,0],[0.66,0.08],[0.55,0.12],[0.47,0.2],[0.5,0.33],[0.64,0.39],[0.69,0.3],[0.76,0.36],[0.78,0.42],[0.7,0.44],[0.56,0.48],[0,0.48]]],"steam":null,"river":[[[0,0.485],[0.8,0.485],[0.85,0.61],[0.7,0.645],[0.51,0.65],[0.5,0.53],[0.45,0.53],[0.42,0.6],[0.4,0.65],[0.3,0.63],[0.15,0.59],[0,0.565]]]},
-  "evening":{"cat":[0.46,0.64,0.6,0.77],"rain":[[[0,0],[0.86,0],[0.32,0.2],[0.34,0.245],[0.4,0.25],[0.34,0.33],[0.35,0.35],[0.41,0.335],[0.41,0.56],[0.3,0.6],[0.24,0.54],[0,0.54]]],"sky":[[[0,0],[0.85,0],[0.6,0.1],[0.42,0.165],[0.37,0.135],[0.28,0.11],[0.22,0.1],[0.15,0.1],[0.12,0.07],[0,0.08]]],"steam":null}
+  "evening":{"cat":[0.46,0.64,0.6,0.77],"rain":[[[0,0],[0.86,0],[0.32,0.2],[0.34,0.245],[0.4,0.25],[0.34,0.33],[0.35,0.35],[0.41,0.335],[0.41,0.56],[0.3,0.6],[0.24,0.54],[0,0.54]]],"sky":[[[0,0],[0.85,0],[0.6,0.1],[0.42,0.165],[0.37,0.135],[0.28,0.11],[0.22,0.1],[0.15,0.1],[0.12,0.07],[0,0.08]]],"steam":null},
+  "evening-yearend":{"cat":[0.245,0.571,0.476,0.753],"rain":[[[0,0],[1,0],[1,0.56],[0,0.56]]],"sky":[[[0,0],[1,0],[1,0.379],[0.948,0.373],[0.937,0.361],[0.869,0.34],[0.805,0.292],[0.757,0.292],[0.676,0.315],[0.554,0.317],[0.436,0.342],[0.366,0.389],[0.256,0.399],[0.225,0.415],[0,0.41]]],"steam":null}
  },
  "cairo":{
   "morning":{"cat":[0.23,0.695,0.6,0.82],"rain":[[[0,0],[0.54,0],[0.54,0.09],[0.45,0.15],[0.45,0.195],[0.53,0.2],[0.535,0.4],[0.5,0.41],[0.3,0.46],[0.28,0.6],[0.05,0.55],[0,0.5]]],"sky":[[[0,0],[0.54,0],[0.54,0.09],[0.45,0.14],[0.45,0.195],[0.53,0.2],[0.53,0.33],[0.5,0.32],[0.49,0.25],[0.48,0.32],[0.35,0.28],[0.33,0.23],[0.25,0.195],[0.14,0.16],[0,0.155]]],"steam":null},
@@ -592,7 +656,7 @@ globalThis.PortraitArt={
 };
 
 /* Generated from cities/*.json by scripts/make-site.mjs. Do not edit. */
-globalThis.SceneArt={widths:[960,1182],cats:"art/cats.7366f96541.webp",marks:{"paris":{"midnight":"d1e78afe72","dawn":"478efbfa2d","breakfast":"9c17b4c44e","morning":"569bd57b06","noon":"99f640d84f","afternoon":"f52c62b46f","sunset":"0b70ee78d3","evening":"32adc50f9c","morning-winter":"6e9555914c","afternoon-winter":"c9c7fff23f","sunset-winter":"d46a9c5fe5","evening-winter":"46b1c73be7"},"taipei":{"midnight":"0d84497f5c","yangmingshan":"dfd93f5aa9","dawn":"0becf017bf","tamsui":"883ba1a1bb","breakfast":"c112f1d3ea","nanmen":"ddd9dd8297","morning":"3e392c3911","daan":"3996bccb34","noon":"f21dd4f445","yongkang":"a337914c00","afternoon":"b0dfb77ce9","huashan":"6bbf10dc68","sunset":"fec775b9e9","maokong":"ccfebd7ab4","evening":"b1996964f2","ximen":"9c52e54eea","midnight-winter":"9b6acc0e23","dawn-winter":"dc7bfd6059","breakfast-winter":"51bfb0d15f","morning-winter":"e163308e4d","noon-winter":"3bb5ae99f0","afternoon-winter":"f5a199c98c","sunset-winter":"33efb0ce50","evening-winter":"401d691950","midnight-newyear":"ab44ba67d2","dawn-newyear":"30288e8966","breakfast-newyear":"2e998a8b6a","morning-newyear":"f7c7d0fc7b","noon-newyear":"24318b511b","afternoon-newyear":"a2a4475fdb","sunset-newyear":"5a5d64b780","evening-newyear":"a773b0cac9"},"sf":{"midnight":"857c588a47","dawn":"f150d0258d","breakfast":"e9aeaa6ed2","morning":"ed6029740f","noon":"b708f8e911","afternoon":"8cb40e816b","sunset":"00911ef7f8","evening":"2c100a9de3"},"london":{"midnight":"4898b081ab","dawn":"e8ef9f80f3","breakfast":"86aab1a3d3","morning":"bbfa7966e2","noon":"141f0e6a84","afternoon":"fec728aa36","sunset":"d92e6ed7c0","evening":"8802b12630","morning-winter":"ae7caeea3f","afternoon-winter":"696ab7edb1","sunset-winter":"6f74a7dcc9","evening-winter":"961bff2b4b"},"nyc":{"midnight":"63cb77a1b2","dawn":"38413521dd","breakfast":"78ca58d915","morning":"3e1ac103a5","noon":"c4bb29c242","afternoon":"2a27535aba","sunset":"78db58ad55","evening":"1edfdc967a","morning-winter":"47f5394a4f","afternoon-winter":"2e18eb859d","sunset-winter":"e3a74e499b","evening-winter":"a5bbf14ed7"},"kyoto":{"midnight":"da91a36f1a","dawn":"9847f5600a","breakfast":"3ef06d9b84","morning":"720a26f117","noon":"a41da24be7","afternoon":"7e93164d3c","sunset":"31ae2d0936","evening":"2044985b36","morning-winter":"96e5b73849","afternoon-winter":"f54da8c5c1","sunset-winter":"6558df8128","evening-winter":"43f0af7d7b"},"venice":{"midnight":"6d3729281b","dawn":"5f13f03a78","breakfast":"17e5327d30","morning":"5aa4d4d814","noon":"8c06506084","afternoon":"978035ddb5","sunset":"db11440f50","evening":"573773bc31"},"istanbul":{"midnight":"966d7d8fe1","dawn":"d694c68ad2","breakfast":"58a6092999","morning":"158ad7601e","noon":"2083bd7021","afternoon":"9d90eec018","sunset":"0e563b6f73","evening":"7bd80b544a"},"sydney":{"midnight":"7000141ebb","dawn":"523082d3d1","breakfast":"66f894ed8c","morning":"ac8e05b6e6","noon":"e461e45857","afternoon":"627b7c7a27","sunset":"f9ad829d20","evening":"91f9b7fbe3"},"shanghai":{"midnight":"235397e50c","dawn":"fdde903099","breakfast":"c0915b76c6","morning":"26d8d988b2","noon":"3511a05fe8","afternoon":"af7da371ed","sunset":"276a19c38f","evening":"f4423bf6ce","morning-winter":"ab67f2ead2","afternoon-winter":"f24c39727d","sunset-winter":"50fa88b316","evening-winter":"932c49c8c7"},"marrakech":{"midnight":"a7bb5794e5","dawn":"a813f41293","breakfast":"afb95db294","morning":"2938f8590d","noon":"469d2d6615","afternoon":"153b489142","sunset":"cd87c83fb2","evening":"80574af7b4"},"lisbon":{"midnight":"5b87acd584","dawn":"12ae45b568","breakfast":"80f8598348","morning":"7ff38476d7","noon":"38523174ed","afternoon":"74cc3eee65","sunset":"65ee2be058","evening":"e6d0c0a3e0"},"rio":{"midnight":"241eea5266","dawn":"42c2de492e","breakfast":"ef1da83143","morning":"5c982ce072","noon":"b6b6bb34a6","afternoon":"829ba2f11e","sunset":"6d49747db5","evening":"4468c87b91"},"hongkong":{"midnight":"4d78e767ea","dawn":"6aa7f7eef9","breakfast":"e68cc3bced","morning":"fd0b25c4da","noon":"a0f5d125cc","afternoon":"3c63add30b","sunset":"1972fbc03c","evening":"aca66968ca"},"copenhagen":{"midnight":"250f7acc36","dawn":"3ffcb5d804","breakfast":"161ad6d744","morning":"b3f4a6b562","noon":"73151b6c4b","afternoon":"7ecfcb566b","sunset":"be99966bb5","evening":"58d08fa0a2","morning-winter":"e6d60f51a9","afternoon-winter":"8b4cd8790c","sunset-winter":"1d231ff383","evening-winter":"2d70d7430a"},"mexicocity":{"midnight":"38b1dd0877","dawn":"fb41b648b8","breakfast":"63e329563f","morning":"05e52b5acf","noon":"7260724f87","afternoon":"bafe1c5b36","sunset":"503a4e1875","evening":"08c4f8da7a"},"bangkok":{"morning":"70948ce131","afternoon":"8b779a0cc0","sunset":"23f9e65add","evening":"9fac48f83a"},"honolulu":{"morning":"b370d458d8","afternoon":"268b70772e","sunset":"77ae1de580","evening":"88a3ec65e0"},"cairo":{"morning":"4fcceb4c65","afternoon":"f9565d8209","sunset":"2ba793b9f0","evening":"0755d4440a"},"grandcanyon":{"morning":"62bb4e51f0","afternoon":"bbf5a6ba29","sunset":"4fb56adbbc","evening":"8ead5fd320"},"queenstown":{"morning":"2263f6fe79","afternoon":"2ed3813c9c","sunset":"ed751d1e7f","evening":"0fb339aa03"},"maldives":{"morning":"9d1b4dac74","afternoon":"ad161e584d","sunset":"596114348c","evening":"f817afb3fe"},"dubai":{"morning":"dd766a0e5f","afternoon":"0c311bbd9a","sunset":"083e38ed63","evening":"f480e62b2f"},"fairbanks":{"morning":"ee0c40f68f","afternoon":"06186762b1","sunset":"49a23df559","evening":"a1c9fac639"},"ilulissat":{"morning":"30b6a8e894","afternoon":"7d5aa75f45","sunset":"96a2e498ed","evening":"d1e68993ab"},"uyuni":{"morning":"ed879feb76","afternoon":"5718204f5d","sunset":"7cc2f6c57e","evening":"78f4a0644d"},"paro":{"morning":"7104f5094b","afternoon":"8ad77321de","sunset":"ade181d057","evening":"0a01fac1f9"},"azores":{"morning":"ee86cbe37e","afternoon":"f6160259d7","sunset":"58bc59c7b0","evening":"c7a3a4e2ad"},"noumea":{"morning":"c1d23b788c","afternoon":"706d105224","sunset":"946b940370","evening":"ba98505fc8"},"pagopago":{"morning":"8a3a7a9c24","afternoon":"3616a77c38","sunset":"a5fdf32e79","evening":"3761d56018"}},url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp"};
+globalThis.SceneArt={widths:[960,1182],cats:"art/cats.2ebd1387f3.webp",marks:{"paris":{"midnight":"d1e78afe72","dawn":"478efbfa2d","breakfast":"9c17b4c44e","morning":"569bd57b06","noon":"99f640d84f","afternoon":"f52c62b46f","sunset":"0b70ee78d3","evening":"32adc50f9c","morning-winter":"6e9555914c","afternoon-winter":"c9c7fff23f","sunset-winter":"d46a9c5fe5","evening-winter":"46b1c73be7","morning-christmas":"b0dfcbb260"},"taipei":{"midnight":"0d84497f5c","yangmingshan":"dfd93f5aa9","dawn":"0becf017bf","tamsui":"883ba1a1bb","breakfast":"c112f1d3ea","nanmen":"ddd9dd8297","morning":"3e392c3911","daan":"3996bccb34","noon":"f21dd4f445","yongkang":"a337914c00","afternoon":"b0dfb77ce9","huashan":"6bbf10dc68","sunset":"fec775b9e9","maokong":"ccfebd7ab4","evening":"b1996964f2","ximen":"9c52e54eea","midnight-winter":"9b6acc0e23","dawn-winter":"dc7bfd6059","breakfast-winter":"51bfb0d15f","morning-winter":"e163308e4d","noon-winter":"3bb5ae99f0","afternoon-winter":"f5a199c98c","sunset-winter":"33efb0ce50","evening-winter":"401d691950","midnight-newyear":"ab44ba67d2","dawn-newyear":"30288e8966","breakfast-newyear":"2e998a8b6a","morning-newyear":"f7c7d0fc7b","noon-newyear":"24318b511b","afternoon-newyear":"a2a4475fdb","sunset-newyear":"5a5d64b780","evening-newyear":"a773b0cac9","evening-yearend":"85018e0aaa","sunset-valentine":"9d98a8cdda","evening-lantern":"f0c1be3291","morning-dragonboat":"5e3cee74ca","afternoon-dragonboat":"4a01c06c52","sunset-midautumn":"1b9dede1e5","evening-midautumn":"64a6b8c2a4","midnight-midautumn":"ed52af867c","evening-solstice":"c4d7c5d6ac","evening-christmas":"0909950630","sunset-christmas":"818c63400b"},"sf":{"midnight":"857c588a47","dawn":"f150d0258d","breakfast":"e9aeaa6ed2","morning":"ed6029740f","noon":"b708f8e911","afternoon":"8cb40e816b","sunset":"00911ef7f8","evening":"2c100a9de3"},"london":{"midnight":"4898b081ab","dawn":"e8ef9f80f3","breakfast":"86aab1a3d3","morning":"bbfa7966e2","noon":"141f0e6a84","afternoon":"fec728aa36","sunset":"d92e6ed7c0","evening":"8802b12630","morning-winter":"ae7caeea3f","afternoon-winter":"696ab7edb1","sunset-winter":"6f74a7dcc9","evening-winter":"961bff2b4b","sunset-christmas":"a967054932"},"nyc":{"midnight":"63cb77a1b2","dawn":"38413521dd","breakfast":"78ca58d915","morning":"3e1ac103a5","noon":"c4bb29c242","afternoon":"2a27535aba","sunset":"78db58ad55","evening":"1edfdc967a","morning-winter":"47f5394a4f","afternoon-winter":"2e18eb859d","sunset-winter":"e3a74e499b","evening-winter":"a5bbf14ed7","evening-christmas":"01c91b55e3"},"kyoto":{"midnight":"da91a36f1a","dawn":"9847f5600a","breakfast":"3ef06d9b84","morning":"720a26f117","noon":"a41da24be7","afternoon":"7e93164d3c","sunset":"31ae2d0936","evening":"2044985b36","morning-winter":"96e5b73849","afternoon-winter":"f54da8c5c1","sunset-winter":"6558df8128","evening-winter":"43f0af7d7b","evening-christmas":"17cb8a4f8d"},"venice":{"midnight":"6d3729281b","dawn":"5f13f03a78","breakfast":"17e5327d30","morning":"5aa4d4d814","noon":"8c06506084","afternoon":"978035ddb5","sunset":"db11440f50","evening":"573773bc31"},"istanbul":{"midnight":"966d7d8fe1","dawn":"d694c68ad2","breakfast":"58a6092999","morning":"158ad7601e","noon":"2083bd7021","afternoon":"9d90eec018","sunset":"0e563b6f73","evening":"7bd80b544a"},"sydney":{"midnight":"7000141ebb","dawn":"523082d3d1","breakfast":"66f894ed8c","morning":"ac8e05b6e6","noon":"e461e45857","afternoon":"627b7c7a27","sunset":"f9ad829d20","evening":"91f9b7fbe3","morning-christmas":"35ab18f852"},"shanghai":{"midnight":"235397e50c","dawn":"fdde903099","breakfast":"c0915b76c6","morning":"26d8d988b2","noon":"3511a05fe8","afternoon":"af7da371ed","sunset":"276a19c38f","evening":"f4423bf6ce","morning-winter":"ab67f2ead2","afternoon-winter":"f24c39727d","sunset-winter":"50fa88b316","evening-winter":"932c49c8c7","morning-newyear":"96869e5a10","afternoon-newyear":"cb0680ff08","sunset-newyear":"c70541c706","evening-newyear":"d2441738dd"},"marrakech":{"midnight":"a7bb5794e5","dawn":"a813f41293","breakfast":"afb95db294","morning":"2938f8590d","noon":"469d2d6615","afternoon":"153b489142","sunset":"cd87c83fb2","evening":"80574af7b4"},"lisbon":{"midnight":"5b87acd584","dawn":"12ae45b568","breakfast":"80f8598348","morning":"7ff38476d7","noon":"38523174ed","afternoon":"74cc3eee65","sunset":"65ee2be058","evening":"e6d0c0a3e0","evening-yearend":"6107c630f4"},"rio":{"midnight":"241eea5266","dawn":"42c2de492e","breakfast":"ef1da83143","morning":"5c982ce072","noon":"b6b6bb34a6","afternoon":"829ba2f11e","sunset":"6d49747db5","evening":"4468c87b91","evening-yearend":"9c7e0ebc76"},"hongkong":{"midnight":"4d78e767ea","dawn":"6aa7f7eef9","breakfast":"e68cc3bced","morning":"fd0b25c4da","noon":"a0f5d125cc","afternoon":"3c63add30b","sunset":"1972fbc03c","evening":"aca66968ca","evening-yearend":"5a2f616455","morning-newyear":"89ee9df5a7","afternoon-newyear":"2f9414779c","sunset-newyear":"f74812215e","evening-newyear":"52c27aa93c"},"copenhagen":{"midnight":"250f7acc36","dawn":"3ffcb5d804","breakfast":"161ad6d744","morning":"b3f4a6b562","noon":"73151b6c4b","afternoon":"7ecfcb566b","sunset":"be99966bb5","evening":"58d08fa0a2","morning-winter":"e6d60f51a9","afternoon-winter":"8b4cd8790c","sunset-winter":"1d231ff383","evening-winter":"2d70d7430a","evening-yearend":"6ef7d94259","sunset-christmas":"c08bc8e57c"},"mexicocity":{"midnight":"38b1dd0877","dawn":"fb41b648b8","breakfast":"63e329563f","morning":"05e52b5acf","noon":"7260724f87","afternoon":"bafe1c5b36","sunset":"503a4e1875","evening":"08c4f8da7a","evening-yearend":"9d496812a2"},"bangkok":{"morning":"70948ce131","afternoon":"8b779a0cc0","sunset":"23f9e65add","evening":"9fac48f83a","evening-yearend":"27f23250c1"},"honolulu":{"morning":"b370d458d8","afternoon":"268b70772e","sunset":"77ae1de580","evening":"88a3ec65e0","evening-yearend":"31c8929ab2"},"cairo":{"morning":"4fcceb4c65","afternoon":"f9565d8209","sunset":"2ba793b9f0","evening":"0755d4440a"},"grandcanyon":{"morning":"62bb4e51f0","afternoon":"bbf5a6ba29","sunset":"4fb56adbbc","evening":"8ead5fd320"},"queenstown":{"morning":"2263f6fe79","afternoon":"2ed3813c9c","sunset":"ed751d1e7f","evening":"0fb339aa03"},"maldives":{"morning":"9d1b4dac74","afternoon":"ad161e584d","sunset":"596114348c","evening":"f817afb3fe"},"dubai":{"morning":"dd766a0e5f","afternoon":"0c311bbd9a","sunset":"083e38ed63","evening":"f480e62b2f"},"fairbanks":{"morning":"ee0c40f68f","afternoon":"06186762b1","sunset":"49a23df559","evening":"a1c9fac639"},"ilulissat":{"morning":"30b6a8e894","afternoon":"7d5aa75f45","sunset":"96a2e498ed","evening":"d1e68993ab"},"uyuni":{"morning":"ed879feb76","afternoon":"5718204f5d","sunset":"7cc2f6c57e","evening":"78f4a0644d"},"paro":{"morning":"7104f5094b","afternoon":"8ad77321de","sunset":"ade181d057","evening":"0a01fac1f9"},"azores":{"morning":"ee86cbe37e","afternoon":"f6160259d7","sunset":"58bc59c7b0","evening":"c7a3a4e2ad"},"noumea":{"morning":"c1d23b788c","afternoon":"706d105224","sunset":"946b940370","evening":"ba98505fc8"},"pagopago":{"morning":"8a3a7a9c24","afternoon":"3616a77c38","sunset":"a5fdf32e79","evening":"3761d56018"}},url:(city,scene,width)=>"art/"+city+"/"+scene+"-"+width+"."+SceneArt.marks[city][scene]+".webp",meeting:{"forms":{"wide":{"size":[16,9],"widths":[1280,2048]},"tall":{"size":[9,16],"widths":[828,1152]}},"marks":{"door":{"wide":"d1e35f2681","tall":"f301c113fc"},"day":{"wide":"f65a56eb57","tall":"4050fd7099"},"night":{"wide":"e522b458e0","tall":"4652897c3d"}},"scenes":[{"id":"door","title":"門開了，這次不是視訊","place":"家門口意象 · 玄關","caption":"行李先放著，鞋子也先放著。","cat":"三花貓和銀灰貓在玄關鼻尖碰鼻尖","light":"night","kind":"window","period":"","masks":{"wide":{"cat":[0.303,0.6,0.587,0.893],"rain":[],"sky":[],"steam":null},"tall":{"cat":[0.274,0.645,0.628,0.837],"rain":[],"sky":[],"steam":null}}},{"id":"day","title":"同一個下午，同一面牆","place":"頂樓意象 · 兩個人的臺北","caption":"今天不用算時差。","cat":"兩隻貓並肩坐在頂樓矮牆上，尾巴繞在一起","light":"day","kind":"open","period":"","masks":{"wide":{"cat":[0.353,0.42,0.502,0.787],"rain":[[[0,0],[1,0],[1,0.415],[0,0.415]]],"sky":[[[0.205,0],[1,0],[1,0.32],[0.87,0.345],[0.775,0.33],[0.775,0.2],[0.757,0.14],[0.74,0.2],[0.74,0.32],[0.56,0.335],[0.43,0.3],[0.35,0.26],[0.29,0.28],[0.29,0.17],[0.205,0.11]]],"steam":null},"tall":{"cat":[0.237,0.558,0.556,0.825],"rain":[[[0,0],[1,0],[1,0.553],[0,0.553]]],"sky":[[[0,0],[1,0],[1,0.46],[0.9,0.455],[0.79,0.45],[0.77,0.39],[0.755,0.32],[0.74,0.35],[0.725,0.39],[0.72,0.47],[0.6,0.47],[0.4,0.465],[0.25,0.445],[0.13,0.425],[0,0.41]]],"steam":null}}},{"id":"night","title":"今天的晚安，不用打字","place":"家裡意象 · 兩隻貓的夜晚","caption":"燈關掉一盞，留一盞。","cat":"兩隻貓抱在一起，睡在同一張毯子上","light":"night","kind":"window","period":"","masks":{"wide":{"cat":[0.314,0.683,0.639,0.925],"rain":[[[0.337,0],[0.415,0],[0.415,0.343],[0.34,0.343]],[[0.43,0],[0.763,0],[0.763,0.5],[0.43,0.5]],[[0.778,0],[0.85,0],[0.845,0.343],[0.778,0.343]]],"sky":[[[0.43,0],[0.763,0],[0.763,0.2],[0.685,0.19],[0.672,0.1],[0.664,0.02],[0.655,0.1],[0.65,0.19],[0.55,0.18],[0.43,0.21]]],"steam":null},"tall":{"cat":[0.253,0.723,0.7,0.922],"rain":[[[0.355,0],[0.418,0],[0.418,0.555],[0.365,0.555]],[[0.442,0],[0.828,0],[0.828,0.573],[0.442,0.573]],[[0.85,0],[0.93,0],[0.915,0.555],[0.85,0.555]]],"sky":[[[0.442,0],[0.828,0],[0.828,0.265],[0.79,0.25],[0.775,0.17],[0.76,0.25],[0.65,0.28],[0.55,0.245],[0.442,0.27]]],"steam":null}}}]},meetingUrl:(id,form,width)=>"art/meeting/"+id+"-"+form+"-"+width+"."+SceneArt.meeting.marks[id][form]+".webp"};
 
 /* Which scene belongs to which local minute, and which city the changing window shows.
    Dawn and dusk follow the real sun; everything between them follows the clock. */
@@ -603,18 +667,27 @@ globalThis.DayPlan=(()=>{
  const PERIODS=Object.fromEntries(Object.entries(C).map(([city,{scenes}])=>[city,FIXED.slice(1).map((end,slot)=>scenes.flatMap((s,i)=>s.start>=FIXED[slot]&&s.start<end?[i]:[]))]));
  // Scenes painted for a season ("season" in the city file) only come up in that season.
  // A set of four or more takes the place of the leafy outdoor scenes; fewer, or an evergreen city, share the day with them.
- const NAMES={spring:'春',summer:'夏',autumn:'秋',winter:'冬',newyear:'過年'},ORDER=['winter','spring','summer','autumn'];
+ const NAMES={spring:'春',summer:'夏',autumn:'秋',winter:'冬',newyear:'過年',christmas:'聖誕',yearend:'跨年',valentine:'情人節',lantern:'元宵',dragonboat:'端午',midautumn:'中秋',solstice:'冬至'},ORDER=['winter','spring','summer','autumn'];
  const NEW_YEAR={2027:[1,6],2028:[0,26],2029:[1,13],2030:[1,3],2031:[0,23],2032:[1,11]};
+ // Written out, because browsers' own lunar calendars miss new moons close to midnight (2027 and 2030).
+ const DRAGON_BOAT={2027:[5,9],2028:[4,28],2029:[5,16],2030:[5,5],2031:[5,24],2032:[5,12]},MID_AUTUMN={2027:[8,15],2028:[9,3],2029:[8,22],2030:[8,12],2031:[9,1],2032:[8,19]};
+ // Each feast: its day, the days around it on which its scenes come up, and the days that belong to them alone.
+ const FEASTS={newyear:[NEW_YEAR,-14,15,-1,2],lantern:[NEW_YEAR,12,15,14,14],christmas:[[11,25],-24,11,-1,0],yearend:[[0,1],-3,0,-1,-1],valentine:[[1,14],-4,0,0,0],dragonboat:[DRAGON_BOAT,-7,0,0,0],midautumn:[MID_AUTUMN,-4,1,0,0],solstice:[[11,22],-3,0,-1,0]};
+ function feasts(day){
+  const year=new Date(day*DAY).getUTCFullYear(),away=when=>[year-1,year,year+1].map(y=>[y,Array.isArray(when)?when:when[y]]).filter(v=>v[1]).map(([y,date])=>day-Date.UTC(y,...date)/DAY);
+  return Object.entries(FEASTS).flatMap(([key,[when,from,to,first,last]])=>{const d=away(when).find(n=>n>=from&&n<=to);return d===undefined?[]:[{key,main:d>=first&&d<=last}];});
+ }
  function seasons(city,day){
-  const date=new Date(day*DAY),year=NEW_YEAR[date.getUTCFullYear()],turn=C[city].point[0]<0?2:0,found=[ORDER[(Math.floor((date.getUTCMonth()+1)%12/3)+turn)%4]];
-  if(year){const days=day-Date.UTC(date.getUTCFullYear(),...year)/DAY;if(days>=-14&&days<=15)found.push('newyear');}
-  return found;
+  const turn=C[city].point[0]<0?2:0;
+  return [ORDER[(Math.floor((new Date(day*DAY).getUTCMonth()+1)%12/3)+turn)%4],...feasts(day).map(f=>f.key)];
  }
  // A city may start with a few scenes: an empty period borrows from the one whose light is closest.
  const BORROW=[[7,1,6],[2,3,0],[3,1,4],[2,4,5],[5,3,2],[4,3,6],[5,7,4],[0,6,5]];
  function scenesFor(city,day){
   const now=seasons(city,day),{scenes,evergreen}=C[city],dressed=!evergreen&&scenes.filter(s=>now.includes(s.season)).length>=4;
   const own=PERIODS[city].map(list=>list.filter(i=>scenes[i].season?now.includes(scenes[i].season):!dressed||scenes[i].kind==='window'));
+  // On the day itself its own scenes do not share their hours.
+  const today=feasts(day).filter(f=>f.main).map(f=>f.key);own.forEach((list,slot)=>{const mine=list.filter(i=>today.includes(scenes[i].season));if(mine.length)own[slot]=mine;});
   return own.map((list,slot)=>list.length?list:BORROW[slot].concat(own.map((_,n)=>n)).map(n=>own[n]).find(l=>l.length)||[]);
  }
  const formatters={},days=new Map(),recent=new Map();
@@ -647,14 +720,18 @@ globalThis.DayPlan=(()=>{
   const key=city+day;if(days.has(key))return days.get(key);
   const edges=cuts(city,day),plan=[];
   // Scenes that share a period take turns daily, so the same hour shows a
-  // different scene tomorrow while a whole day still contains them all.
-  scenesFor(city,day).forEach((list,slot)=>list.forEach((_,part)=>{
-   const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/list.length);
-   const index=list[(part+day)%list.length],last=plan.at(-1);
-   if(last?.index===index)last.end=cut(part+1);else plan.push({index,start:cut(part),end:cut(part+1)});
-  }));
+  // different scene tomorrow while a whole day still contains them all. Where
+  // that would leave under 20 minutes each, one of them waits until tomorrow.
+  scenesFor(city,day).forEach((list,slot)=>{
+   const span=edges[slot+1]-edges[slot],parts=Math.max(1,Math.min(list.length,Math.floor(span/20))),cut=n=>Math.round(edges[slot]+span*n/parts);
+   for(let part=0;part<parts;part++){
+    const index=list[(part+day)%list.length],last=plan.at(-1);
+    if(last?.index===index)last.end=cut(part+1);else plan.push({index,start:cut(part),end:cut(part+1)});
+   }
+  });
   if(days.size>40)days.clear();plan.forEach(Object.freeze);days.set(key,Object.freeze(plan));return days.get(key);
  }
+ const dayIn=(city,instant)=>local(city,instant).day;
  const has=(city,count)=>Boolean(C[city])&&(count===undefined||C[city].scenes.length===count);
  function segments(city,instant){
   const minute=Math.floor(instant/60000),last=recent.get(city);if(last?.minute===minute)return last.plan;
@@ -674,7 +751,7 @@ globalThis.DayPlan=(()=>{
  function guest(host){let seen=[];try{const saved=JSON.parse(localStorage.getItem(SEEN));if(Array.isArray(saved))seen=saved;}catch{}
   const next=draw(host,seen);try{localStorage.setItem(SEEN,JSON.stringify(next.seen));}catch{}return next.city;}
  const home=(zone=Intl.DateTimeFormat().resolvedOptions().timeZone)=>Object.keys(C).find(c=>C[c].zone===zone)||'taipei';
- return Object.freeze({FIXED,has,sun,daylight,segments,at,seasons,seasonName:key=>NAMES[key]||'',calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
+ return Object.freeze({FIXED,has,sun,dayIn,daylight,segments,at,seasons,seasonName:key=>NAMES[key]||'',calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
 })();
 
 globalThis.PairedDay=(()=>{
@@ -898,7 +975,8 @@ globalThis.WindowLabel=(()=>{
   values.sort((a,b)=>a-b);return values[Math.min(values.length-1,Math.floor(values.length*(bright?.95:.05)))];
  }
  function needed(data,text,veil,bright){const own=luminance(...text);for(let alpha=0;alpha<MOST;alpha+=.04)if(contrast(own,hardest(data,veil,alpha,bright))>=TARGET)return alpha;return MOST;}
- function choose(data){const cream=needed(data,CREAM,DARK,true),ink=needed(data,INK,LIGHT,false);return ink<cream?{ink:true,veil:ink}:{ink:false,veil:cream};}
+ // A dusk painting can ask for cream, so its blue sky is not covered by a pale veil.
+ function choose(data,prefer){const cream=needed(data,CREAM,DARK,true),ink=prefer==='cream'?1:needed(data,INK,LIGHT,false);return ink<cream?{ink:true,veil:ink}:{ink:false,veil:cream};}
  // A slim landmark mostly hidden behind the label: how wide the label may be to stand beside it, or 0 to leave it.
  const HIDDEN=.4,NARROWEST=90;
  function room(label,landmark){
@@ -1016,11 +1094,14 @@ globalThis.Postcard=(()=>{
   const layer=document.createElement('canvas');layer.width=W;layer.height=H;const ctx=layer.getContext('2d');ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';
   sides.forEach((s,i)=>{const x=40+i*780,y=40,w=740,h=832,scene=Album.sceneOf(s.city,s.scene);if(images[i])ctx.drawImage(images[i],x,y,w,h);else{ctx.fillStyle='#e6dfcd';ctx.fillRect(x,y,w,h);}
    if(images[i]&&s.weather)sky(ctx,WeatherNow.describe(s.weather.code,s.weather.day).effect,masks?.[s.city]?.[s.scene],scene,x,y,w,h);
+   // A card made in the first half hour of a year keeps the fireworks.
+   if(images[i]&&masks&&globalThis.NewYear&&scene.light==='night'&&(NewYear.since(s.city,card.at)??-1)>=0){try{const found=NewYear.sky(images[i],masks[s.city][s.scene],{w,h});NewYear.paint(ctx,s.city,9.4+Math.floor(card.at/1000)%40,found,x,y,w,h);}catch{}}
    ctx.fillStyle=INK;ctx.textAlign='left';ctx.font='600 40px '+SANS;ctx.fillText(C[s.city].name,x+4,944);ctx.textAlign='right';ctx.font='300 44px '+SANS;ctx.fillText(timeIn(s.city,card.at),x+w-4,944);
    ctx.fillStyle=SOFT;ctx.textAlign='left';fitted(ctx,scene.place,x+4,990,29,390,SANS);ctx.textAlign='right';fitted(ctx,[dateIn(s.city,card.at),weatherText(s.weather)].filter(Boolean).join(' · '),x+w-4,990,29,330,SANS);});
   ctx.strokeStyle='#2b3d3326';ctx.beginPath();ctx.moveTo(44,1022);ctx.lineTo(W-44,1022);ctx.stroke();
   ctx.fillStyle=INK;ctx.textAlign='center';if(card.note){ctx.font='46px '+SERIF;const long=ctx.measureText(card.note).width>W-160,letters=[...card.note],half=Math.ceil(letters.length/2),space=letters.findIndex((c,i)=>i>=half-6&&i<=half+6&&/[\s，。！？、,.!?]/.test(c)),cut=space<0?half:space+1;
    if(long)[letters.slice(0,cut),letters.slice(cut)].forEach((part,i)=>fitted(ctx,part.join('').trim(),W/2,1070+i*46,36,W-160,SERIF));else ctx.fillText(card.note,W/2,1092);}
+  if(globalThis.NewYear&&sides.some(s=>(NewYear.since(s.city,card.at)??-1)>=0)){ctx.fillStyle='#a5543a';ctx.textAlign='center';ctx.font='32px '+SERIF;ctx.fillText('新年快樂 '+NewYear.yearAt(card.at),W/2,1158);}
   ctx.fillStyle=SOFT;ctx.textAlign='left';ctx.font='27px '+SANS;ctx.fillText(dayText(card.day),44,1158);ctx.textAlign='right';ctx.fillText('兩地之間 · quiet-hours.vercel.app',W-44,1158);
   canvas.width=W;canvas.height=H;canvas.getContext('2d').drawImage(layer,0,0);
  }
@@ -1088,6 +1169,102 @@ globalThis.ScreenCare=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)activity();else tick();});tick();return {activity,snapshot:()=>current};
  }
  return Object.freeze({state,apply,attach});
+})();
+
+/* New Year's Eve, handed from city to city. Everything here follows from the clock alone:
+   which cities greet the year next, which window shows its night sky, and the fireworks in it. */
+globalThis.NewYear=(()=>{
+ const C=CityCatalog,MINUTE=60000,HOUR=60*MINUTE,SETTLE=10*MINUTE,LINGER=30*MINUTE,SHOW=10*60,LIFE=2.8;
+ // The painting with the widest view of the night, shown around midnight.
+ const NIGHT={paris:'midnight',taipei:'midnight',sf:'midnight',london:'midnight',nyc:'midnight',kyoto:'midnight',venice:'midnight',istanbul:'midnight',sydney:'midnight',shanghai:'midnight',copenhagen:'evening-winter'};
+ // Places where the night stays dark: a bell, a fire or the stars instead of fireworks.
+ const QUIET={kyoto:'寺院的鐘，慢慢敲了一百零八下',grandcanyon:'峽谷很靜，星星替大家倒數',uyuni:'天上一個新年，水裡也一個',paro:'山裡很靜，爐火還亮著'};
+ const formatters={};
+ function parts(city,at){const f=formatters[city]??=new Intl.DateTimeFormat('en-GB',{timeZone:C[city].zone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});return Object.fromEntries(f.formatToParts(new Date(at)).map(p=>[p.type,Number(p.value)]));}
+ // The moment a year begins in a city.
+ const known=new Map();
+ function midnight(city,year){
+  const key=city+year;if(known.has(key))return known.get(key);const wall=Date.UTC(year,0,1);let at=wall;
+  for(let i=0;i<3;i++){const p=parts(city,at);at+=wall-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);}
+  known.set(key,at);return at;
+ }
+ // The year whose beginning is nearest: in December the coming one, in January this one.
+ const yearAt=at=>{const d=new Date(at+15*24*HOUR);return d.getUTCFullYear();};
+ // Seconds since midnight in this city, negative before it; null outside the hours that matter.
+ function since(city,at){const s=(at-midnight(city,yearAt(at)))/1000;return s>=-3600&&s<LINGER/1000?s:null;}
+ function scene(city,at){
+  const s=since(city,at);if(s===null||s<-SETTLE/1000)return null;
+  // A painting made for this night comes first.
+  const own=C[city].scenes.findIndex(x=>x.season==='yearend'&&x.light==='night'),index=own<0?C[city].scenes.findIndex(x=>x.id===(NIGHT[city]||'evening')):own;return index<0?null:index;
+ }
+ function words(city,at){
+  const s=since(city,at);if(s===null)return null;const year=yearAt(at);
+  if(s<0){const left=Math.ceil(-s);return {title:left>60?'再過 '+Math.ceil(left/60)+' 分鐘，就是 '+year:'再過 '+left+' 秒，就是 '+year,...(left<=10?{big:String(left)}:{})};}
+  return {title:QUIET[city]||year+' 的第一個夜晚',...(s<14?{big:String(year),note:C[city].name+'，新年快樂'}:{})};
+ }
+
+ // The relay: every midnight on the way around the world, with the cities that share it.
+ const routes=new Map();
+ function route(year){
+  if(routes.has(year))return routes.get(year);const stops=new Map();
+  for(const city of Object.keys(C)){const at=midnight(city,year);stops.set(at,[...(stops.get(at)||[]),city]);}
+  const list=Object.freeze([...stops].sort((a,b)=>a[0]-b[0]).map(([at,cities])=>Object.freeze({at,cities})));routes.set(year,list);return list;
+ }
+ // From half a day before the first city until an hour after the last one.
+ function relay(at){
+  const year=yearAt(at),stops=route(year),first=stops[0].at,last=stops.at(-1).at;if(at<first-12*HOUR||at>=last+HOUR)return null;
+  // A stop keeps the window for a quarter of an hour, then the year moves on.
+  const next=stops.findIndex(s=>at<s.at),here=stops.findLastIndex(s=>at>=s.at&&at<s.at+15*MINUTE),show=here>=0?here:next>=0?next:stops.length-1;
+  return {year,stops,passed:next<0?stops.length:next,next:next<0?null:stops[next],here:here<0?null:stops[here],show:stops[show]};
+ }
+ const near=at=>{const stops=route(yearAt(at));return at>=stops[0].at-9*24*HOUR&&at<stops.at(-1).at+HOUR;};
+ function left(ms){const m=Math.ceil(ms/MINUTE);return m<=1?'不到 1 分':m<60?m+' 分':Math.floor(m/60)+' 小時'+(m%60?' '+m%60+' 分':'');}
+
+ // Fireworks. The same second always looks the same, in the window and on a card.
+ const hash=(...n)=>{let h=2166136261;for(const v of n){h^=v+1;h=Math.imul(h,16777619);h^=h>>>13;}h=Math.imul(h^h>>>16,2246822507);return ((h^h>>>13)>>>0)/4294967296;};
+ const COLOURS=[[255,205,120],[255,150,120],[255,236,200],[150,205,255],[190,235,190],[245,170,215]];
+ // Which parts of a painting are night sky: roofs, leaves and window frames stay in front.
+ function sky(image,mask,view,scale=1){
+  const w=Math.max(1,Math.round(view.w*scale)),h=Math.max(1,Math.round(view.h*scale)),layer=document.createElement('canvas'),ctx=layer.getContext('2d',{willReadFrequently:true});layer.width=w;layer.height=h;
+  const exact=mask.sky.some(p=>p.length>5),trace=list=>{ctx.beginPath();for(const p of list)p.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h)),ctx.closePath();};
+  trace(exact?mask.sky:mask.rain);ctx.save();ctx.clip();ctx.drawImage(image,0,0,w,h);ctx.restore();
+  const data=ctx.getImageData(0,0,w,h),d=data.data,found=[];let top=h,bottom=0,area=0;
+  for(let i=0;i<d.length;i+=4){
+   if(!d[i+3])continue;const r=d[i],g=d[i+1],b=d[i+2],light=.3*r+.59*g+.11*b;
+   // Night blue is clearly bluer than it is red; an exact outline needs only the lamps and branches left out.
+   const open=exact?Math.min(1,Math.max(0,(b-r+30)/24)):Math.min(1,Math.max(0,(b-r-14)/16))*Math.min(1,Math.max(0,(128-light)/24));d[i+3]*=open;
+   if(open>.6){const y=Math.floor(i/4/w);area++;if(y<top)top=y;if(y>bottom)bottom=y;if(area%37===0)found.push([(i/4)%w/w,y/h]);}
+  }
+  ctx.putImageData(data,0,0);const line=(top+(bottom-top)*.5)/h,high=found.filter(p=>p[1]<=line);
+  return {layer,w,h,spots:high.length?high:[],size:Math.min(.24,Math.max(.075,Math.sqrt(area/(w*h))*.42))};
+ }
+ const every=t=>t<60?.62:t<300?1.5:3.1;
+ function shell(ctx,k,start,age,{w,h,spots,size},salt){
+  const spot=spots[Math.floor(hash(k,salt,1)*spots.length)],x=spot[0]*w,y=spot[1]*h,colour=COLOURS[Math.floor(hash(k,salt,2)*COLOURS.length)],rise=.55;
+  if(age<rise){const p=age/rise,from=y+size*w*2.2,at=from+(y-from)*(1-(1-p)*(1-p));ctx.strokeStyle=`rgba(255,226,170,${.55*p})`;ctx.lineWidth=Math.max(.7,w/900);ctx.beginPath();ctx.moveTo(x,at);ctx.lineTo(x,at+size*w*.18);ctx.stroke();return;}
+  const life=(age-rise)/(LIFE-rise),fade=Math.max(0,1-life)**1.5,open=1-(1-Math.min(1,life*1.25))**3,reach=size*w*(.75+hash(k,salt,3)*.6)*open,fall=size*w*.38*life*life,count=64;
+  const glow=ctx.createRadialGradient(x,y,0,x,y,reach*1.7+1);glow.addColorStop(0,`rgba(${colour},${.42*fade})`);glow.addColorStop(1,`rgba(${colour},0)`);ctx.fillStyle=glow;ctx.fillRect(x-reach*1.8,y-reach*1.8,reach*3.6,reach*3.6);
+  ctx.lineCap='round';
+  if(life<.22){const core=ctx.createRadialGradient(x,y,0,x,y,size*w*.34),a=1-life/.22;core.addColorStop(0,`rgba(255,250,235,${a})`);core.addColorStop(1,'rgba(255,250,235,0)');ctx.fillStyle=core;ctx.fillRect(x-size*w*.34,y-size*w*.34,size*w*.68,size*w*.68);}
+  for(let i=0;i<count;i++){
+   const turn=i/count*6.283+hash(k,i,4)*.12,ring=i%3===0?.55:1,far=reach*ring*(.88+hash(k,i,5)*.2),px=x+Math.cos(turn)*far,py=y+Math.sin(turn)*far+fall,tail=.2+.22*(1-life),twinkle=life>.55?.45+.55*hash(k,i,Math.floor(age*12)):1;
+   ctx.strokeStyle=`rgba(${colour},${.8*fade*twinkle})`;ctx.lineWidth=Math.max(1.1,w/430)*(1-.35*life);ctx.beginPath();ctx.moveTo(px-Math.cos(turn)*far*tail,py-Math.sin(turn)*far*tail-fall*.12);ctx.lineTo(px,py);ctx.stroke();
+   // A bright head on every spark.
+   const dot=Math.max(1.3,w/300)*(1-.3*life);ctx.fillStyle=`rgba(255,246,222,${fade*twinkle})`;ctx.fillRect(px-dot/2,py-dot/2,dot,dot);
+  }
+ }
+ function star(ctx,t,{w,h,spots},salt){const k=Math.floor(t/7),age=t-k*7;if(age>1.1)return;const [sx,sy]=spots[Math.floor(hash(k,salt,6)*spots.length)],p=age/1.1,x=(sx-.05+p*.2)*w,y=(sy+p*.07)*h,g=ctx.createLinearGradient(x,y,x-.09*w,y-.032*h),a=Math.sin(p*Math.PI)*.9;g.addColorStop(0,`rgba(255,250,235,${a})`);g.addColorStop(1,'rgba(255,250,235,0)');ctx.strokeStyle=g;ctx.lineWidth=Math.max(1,w/620);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-.09*w,y-.032*h);ctx.stroke();}
+ // Draws one moment onto a window or a card; found is what sky() returned for that painting.
+ function paint(ctx,city,t,found,x,y,w,h){
+  if(t<0||t>=SHOW+LIFE||!found.spots.length)return;const salt=[...city].reduce((n,c)=>n*31+c.charCodeAt(0)|0,7)&65535;
+  found.draw??=document.createElement('canvas');const layer=found.draw;if(layer.width!==found.w||layer.height!==found.h){layer.width=found.w;layer.height=found.h;}
+  const c=layer.getContext('2d');c.globalCompositeOperation='source-over';c.clearRect(0,0,found.w,found.h);
+  if(QUIET[city])star(c,t,found,salt);
+  else{c.globalCompositeOperation='lighter';const gap=every(t),last=Math.floor(t/gap);for(let k=last;k>=0&&t-k*gap<LIFE;k--)if(k*gap<SHOW)shell(c,k,k*gap,t-k*gap,found,salt);}
+  c.globalCompositeOperation='destination-in';c.drawImage(found.layer,0,0);
+  ctx.save();ctx.globalCompositeOperation='screen';ctx.drawImage(layer,x,y,w,h);ctx.restore();
+ }
+ return Object.freeze({midnight,yearAt,since,scene,words,route,relay,near,left,sky,paint,every,QUIET,NIGHT,SHOW});
 })();
 
 /* The sound outside each window: rain, water, waves, wind, birds, crickets, a distant street.
@@ -1185,8 +1362,15 @@ globalThis.Surround=(()=>{
    if(!open())return;resume();const now=context.currentTime+.05;
    for(const [i,f] of [523.25,783.99,1046.5].entries()){const o=context.createOscillator(),g=context.createGain(),at=now+i*.35;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.13/(i+1),at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+3.5);o.connect(g).connect(context.destination);o.start(at);o.stop(at+3.6);}
   }
+  // One firework far away: a soft low thud, only while the sound outside is on.
+  function thud(side=0,strength=1){
+   if(!on||!context)return;const now=context.currentTime+.02,source=context.createBufferSource(),low=context.createBiquadFilter(),gain=context.createGain(),pan=context.createStereoPanner?.();
+   let buffer=buffers.thud;if(!buffer){const data=render('wind');buffer=buffers.thud=context.createBuffer(1,data.length,RATE);buffer.getChannelData(0).set(data);}
+   source.buffer=buffer;low.type='lowpass';low.frequency.setValueAtTime(420,now);low.frequency.exponentialRampToValueAtTime(70,now+.8);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(2.2*strength,now+.03);gain.gain.exponentialRampToValueAtTime(.0001,now+1.3);
+   source.connect(low).connect(gain);if(pan){pan.pan.value=side*.4;gain.connect(pan).connect(master);}else gain.connect(master);source.start(now,strength*3%1);source.stop(now+1.4);
+  }
   globalThis.document?.addEventListener?.('visibilitychange',()=>{if(context&&(on||held)&&!document.hidden)resume();});
-  return {play,stop,hear,hold,chime,isPlaying:()=>on,setVolume(value){volume=Math.max(0,Math.min(1,value));if(on)glide(master.gain,volume,.4);}};
+  return {play,stop,hear,hold,chime,thud,isPlaying:()=>on,setVolume(value){volume=Math.max(0,Math.min(1,value));if(on)glide(master.gain,volume,.4);}};
  }
  return Object.freeze({KINDS,RATE,mix,render,create});
 })();
@@ -1208,6 +1392,60 @@ globalThis.QuietTimer=(()=>{
  return Object.freeze({state,load,save,label});
 })();
 
+/* The day two people meet: a date, a city, and what to say until then.
+   Kept in this browser; in a link it sits after the #, like the names. Days are counted in the city where they meet. */
+globalThis.Meeting=(()=>{
+ const KEY='quiet-hours.meeting.v1',DAY=86400000,LONGEST=60;
+ const dayOf=text=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(text||'');if(!m)return null;const at=Date.UTC(+m[1],m[2]-1,+m[3]);return new Date(at).toISOString().slice(0,10)===text?at/DAY:null;};
+ const textOf=day=>new Date(day*DAY).toISOString().slice(0,10);
+ function clean(value){
+  const from=dayOf(value?.from),city=value?.city;if(from===null||typeof city!=='string'||!Object.hasOwn(CityCatalog,city))return null;
+  const to=dayOf(value.to);return {from:value.from,to:to===null||to<from?value.from:textOf(Math.min(to,from+LONGEST)),city};
+ }
+ function load(storage=globalThis.localStorage){try{return clean(JSON.parse(storage.getItem(KEY)));}catch{return null;}}
+ function save(value,storage=globalThis.localStorage){try{storage.setItem(KEY,JSON.stringify(value));}catch{}}
+ const pack=m=>m.from+(m.to===m.from?'':'~'+m.to)+'@'+m.city;
+ function unpack(text){const m=/^([\d-]+)(?:~([\d-]+))?@([a-z]+)$/.exec(text||'');return m?clean({from:m[1],to:m[2],city:m[3]}):null;}
+ const formats={},today=(city,at)=>dayOf((formats[city]??=new Intl.DateTimeFormat('en-CA',{timeZone:CityCatalog[city].zone,year:'numeric',month:'2-digit',day:'2-digit'})).format(new Date(at)));
+ function state(m,at){const now=today(m.city,at),from=dayOf(m.from),to=dayOf(m.to);return {phase:now<from?'before':now<=to?'now':'after',left:from-now,day:now-from+1};}
+ function words(m,at){const s=state(m,at);return s.phase==='after'?'':s.phase==='now'?s.day===1?'今天見面':'在一起的第 '+s.day+' 天':s.left===1?'明天見面':'再 '+s.left+' 天見面';}
+ // Which of the paintings with two cats is on screen; null leaves the window to the city's own.
+ // The door opens first, on the day itself and in the preview. Taipei then has an afternoon of its own on that day, and a night for every day together.
+ function painting({city,day,minute,open,peek}){
+  if(day===1&&open<(peek?9000:14000))return 'door';if(city!=='taipei')return null;
+  return minute>=1140||minute<300?'night':day===1&&minute>=480&&minute<1020?'day':null;
+ }
+ const dateText=m=>new Intl.DateTimeFormat('zh-TW',{timeZone:'UTC',month:'long',day:'numeric'}).format(new Date(m.from));
+ return Object.freeze({clean,load,save,pack,unpack,state,words,painting,today:(city,at)=>textOf(today(city,at)),dateText});
+})();
+
+/* One sentence about the other side: the sky there, what someone is probably doing, and when to call. */
+globalThis.FarLine=(()=>{
+ const DAY=1440,OPEN=480,CLOSE=1320;
+ function sky(minute,rise,set){
+  if(rise!==null){if(minute>=rise-60&&minute<rise)return '天快亮了';if(minute>=rise&&minute<rise+60)return '天剛亮';if(minute>=set-45&&minute<set)return '天快黑了';if(minute>=set&&minute<set+60)return '天剛黑';}
+  return minute<300?'還是深夜':minute<540?'是清晨':minute<690?'是上午':minute<810?'是中午':minute<1080?'是下午':minute<1320?'是晚上':'夜深了';
+ }
+ function air(weather){
+  if(!weather)return '';const {effect}=WeatherNow.describe(weather.code,weather.day),{t}=weather;
+  return effect==='rain'?'在下雨':effect==='snow'?'在下雪':effect==='fog'?'起霧了':t<=5?'只有 '+t+' 度':t>=32?'熱到 '+t+' 度':effect==='sun'?weather.day?'太陽很好':'沒有雲':'';
+ }
+ const doing=minute=>minute<390?'應該還在睡':minute<510?'大概剛起床':minute>=705&&minute<780?'大概在吃午餐':minute>=1080&&minute<1170?'大概在吃晚餐':minute>=CLOSE?'差不多要睡了':'';
+ // The next moment when it is between eight in the morning and ten at night on both sides.
+ function call(here,there){
+  const fine=m=>(m%=DAY,m>=OPEN&&m<CLOSE);if(fine(here)&&fine(there))return '現在打過去剛好';
+  let wait=1;while(wait<DAY&&!(fine(here+wait)&&fine(there+wait)))wait++;if(wait>=DAY)return '';
+  if(wait<=360){const hours=Math.ceil(wait/60);return wait<=30?'再半小時打過去剛好':'再'+(hours===2?'兩':['','一','','三','四','五','六'][hours])+'小時打過去剛好';}
+  const at=(here+wait)%DAY,hour=Math.ceil(at/60)%24;return '你這裡'+(hour<12?'早上':hour<13?'中午':hour<18?'下午':'晚上')+' '+(hour>12?hour-12:hour)+' 點打過去剛好';
+ }
+ // here and there are minutes of the day; short leaves out the guess, for narrow windows.
+ function say({name,here,there,rise=null,set=null,weather=null,short=false}){
+  const first=name+'那邊'+[sky(there,rise,set),air(weather)].filter(Boolean).join('，')+'。',guess=short?'':doing(there),when=here===there?'':call(here,there);
+  return first+(guess||when?[guess,when].filter(Boolean).join('，')+'。':'');
+ }
+ return Object.freeze({say,call,sky});
+})();
+
 /* Windows with a name: whose city it is, and a link that hands your own window to someone.
    Names stay in this browser. In a link they sit after the #, which browsers never send to a server. */
 globalThis.WindowNames=(()=>{
@@ -1217,102 +1455,10 @@ globalThis.WindowNames=(()=>{
  function load(storage=globalThis.localStorage){const names={};try{for(const [city,name] of Object.entries(JSON.parse(storage.getItem(KEY))||{}))if(Object.hasOwn(CityCatalog,city)&&clean(name))names[city]=clean(name);}catch{}return names;}
  function save(names,storage=globalThis.localStorage){try{storage.setItem(KEY,JSON.stringify(names));}catch{}}
  // The receiver sees the sender's city on the left, and their own on the right when it is known.
- function link(home,{mine,theirs=null,from}){const url=new URL(home);url.search='';url.hash='';url.searchParams.set('left',mine);if(theirs&&theirs!==mine)url.searchParams.set('right',theirs);url.hash='from='+encodeURIComponent(clean(from));return String(url);}
+ function link(home,{mine,theirs=null,from,meet=null}){const url=new URL(home);url.search='';url.hash='';url.searchParams.set('left',mine);if(theirs&&theirs!==mine)url.searchParams.set('right',theirs);url.hash='from='+encodeURIComponent(clean(from))+(meet?'&meet='+encodeURIComponent(Meeting.pack(meet)):'');return String(url);}
  const sender=hash=>clean(new URLSearchParams((hash||'').replace(/^#/,'')).get('from')||'');
- return Object.freeze({MAX,clean,title,load,save,link,sender});
-})();
-
-/* Two people, one lamp each: when one opens the page, a lamp lights in the other's window.
-   A link carries a random secret after the #, which browsers never send to a server. From it both
-   sides work out the same address (a one-way fingerprint) and the same key. The name and city go to
-   the server only encrypted with that key; the server can say when the other side last came. */
-globalThis.Lights=(()=>{
- const KEY='quiet-hours.lights.v1',MAX=6,MINUTE=60000,EVERY=5*MINUTE,FORM=/^[\w-]{22}$/,PAD=192,bytes=text=>new TextEncoder().encode(text);
- const pack=data=>btoa(String.fromCharCode(...data)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
- const unpack=text=>Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
- const supported=()=>Boolean(globalThis.crypto?.subtle&&globalThis.fetch);
- const random=()=>pack(crypto.getRandomValues(new Uint8Array(16)));
- const digest=async(use,secret)=>new Uint8Array(await crypto.subtle.digest('SHA-256',bytes('quiet-hours '+use+' '+secret)));
- const address=async secret=>pack(await digest('address',secret));
- const cipher=async secret=>crypto.subtle.importKey('raw',await digest('card',secret),'AES-GCM',false,['encrypt','decrypt']);
- const clean=card=>({name:WindowNames.clean(card?.name),city:Object.hasOwn(CityCatalog,card?.city)?card.city:null});
- // Always the same length, so the size does not hint at the name.
- async function seal(secret,card){
-  const plain=new Uint8Array(PAD).fill(32),iv=crypto.getRandomValues(new Uint8Array(12));plain.set(bytes(JSON.stringify(clean(card))));
-  const hidden=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cipher(secret),plain));return pack(new Uint8Array([...iv,...hidden]));
- }
- async function open(secret,text){try{const all=unpack(text);return clean(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},await cipher(secret),all.slice(12)))));}catch{return null;}}
-
- // What a link brings: an invitation from someone, or one of your own lamps carried to another browser.
- function parse(hash){
-  const values=new URLSearchParams((hash||'').replace(/^#/,'')),secret=values.get('light'),carry=(values.get('carry')||'').split('.');
-  if(FORM.test(secret||''))return {kind:'invite',secret};
-  if(carry.length===3&&FORM.test(carry[0])&&FORM.test(carry[1])&&/^[ab]$/.test(carry[2]))return {kind:'carry',secret:carry[0],key:carry[1],side:carry[2],city:clean({city:values.get('city')}).city,name:WindowNames.clean(values.get('name')||''),mine:clean({city:values.get('mine')}).city,from:WindowNames.clean(values.get('from')||'')};
-  return null;
- }
- // LINE opens links in its own browser, which forgets what is kept; this asks it for the real one.
- const outside=url=>{url.searchParams.set('openExternalBrowser','1');return url;};
- function inviteLink(link,secret){const url=outside(new URL(link));url.hash+='&light='+secret;return String(url);}
- function carryLink(home,l,from=''){const url=outside(new URL(home));url.hash=String(new URLSearchParams({carry:[l.secret,l.key,l.side].join('.'),...(l.city?{city:l.city}:{}),...(l.name?{name:l.name}:{}),...(l.mine?{mine:l.mine}:{}),...(from?{from}:{})}));return String(url);}
-
- const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
- // Only ever: here now, today, yesterday. Longer silence is not counted or shown.
- function state(l,now){
-  if(!l.joined||l.leaving)return null;const at=new Date(now);
-  if(l.here&&now-l.asked<EVERY*2)return {on:true,text:'也在窗邊'};
-  if(l.seen&&sameDay(l.seen,now))return {on:false,text:'今天來過'};
-  at.setDate(at.getDate()-1);return l.seen&&sameDay(l.seen,at)?{on:false,text:'昨天來過'}:null;
- }
-
- function create({base='',me=()=>'',onChange=()=>{},storage=globalThis.localStorage}={}){
-  const list=()=>{try{const all=JSON.parse(storage.getItem(KEY));return Array.isArray(all)?all.filter(l=>FORM.test(l?.secret||'')&&FORM.test(l.key||'')&&/^[ab]$/.test(l.side)).map(l=>({...l,...clean(l),mine:clean({city:l.mine}).city})):[];}catch{return [];}};
-  const save=all=>{try{storage.setItem(KEY,JSON.stringify(all));}catch{}};
-  // Another tab may have changed the list while we waited, so every change starts from what is stored.
-  const patch=(secret,change)=>save(list().map(l=>l.secret===secret?{...l,...change}:l)),drop=secret=>save(list().filter(l=>l.secret!==secret)),find=secret=>list().find(l=>l.secret===secret)||null;
-  async function ask(l,what){
-   const mine=JSON.stringify([me(),l.mine]),card=what!=='leave'&&(l.sent!==mine||what!=='visit')?await seal(l.secret,{name:me(),city:l.mine}):undefined;
-   let status=0,body=null;try{const reply=await fetch(base+'api/lights',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({do:what,id:await address(l.secret),key:l.key,...(card?{card}:{})}),signal:AbortSignal.timeout(6000)});status=reply.status;body=await reply.json();}catch{}
-   return {status,body,...(card?{sent:mine}:{})};
-  }
-  async function take(l,reply){
-   const {body,sent}=reply,theirs=body.card?await open(l.secret,body.card):null,before=find(l.secret);if(!before)return null;
-   patch(l.secret,{made:true,joined:body.joined===true,here:body.here===true,seen:Number(body.seen)||null,asked:Date.now(),...(sent?{sent}:{}),...(theirs?{name:theirs.name||before.name,city:theirs.city||before.city}:{})});
-   return find(l.secret);
-  }
-  // One quiet round: say we are here, hear whether they are.
-  let busy=null,again=false,last=0;
-  async function round(){
-   const news=[];last=Date.now();
-   await Promise.all(list().map(async l=>{
-    if(l.leaving){const {status}=await ask(l,'leave');if(status===200||status===404)drop(l.secret);return;}
-    const reply=await ask(l,l.made?'visit':l.side==='a'?'invite':'join');
-    if(reply.status===404||reply.status===409){const now=find(l.secret);if(now&&!now.leaving){drop(l.secret);if(l.joined)news.push({kind:'gone',light:l});}return;}
-    if(reply.status!==200)return;const now=await take(l,reply);if(now?.joined&&!l.joined&&!now.leaving)news.push({kind:'joined',light:now});
-    else if(now?.joined&&!now.leaving&&l.city&&now.city!==l.city)news.push({kind:'moved',light:now,before:l.city});
-   }));
-   onChange(news);
-  }
-  // Asked during a round, another one follows, so a new lamp never waits for the next beat.
-  function refresh(){again=true;return busy??=(async()=>{while(again){again=false;await round();}})().finally(()=>{busy=null;});}
-  return {
-   list:()=>list().filter(l=>!l.leaving),has:secret=>list().some(l=>l.secret===secret&&!l.leaving),full:()=>list().filter(l=>!l.leaving).length>=MAX,refresh,
-   // Called when the page comes back into view; asks again only after a minute.
-   returned(){if(Date.now()-last>=MINUTE)return refresh();},
-   // The link must be ready at once: phones only share during the tap itself.
-   invite(mine){const l={secret:random(),key:random(),side:'a',mine,at:Date.now()};save([...list(),l]);return l;},
-   async join({secret,name,city},mine){
-    // Kept before asking: if the answer gets lost, the next round asks again with the same key.
-    const l={secret,key:random(),side:'b',mine,name,city};save([...list(),l]);const reply=await ask(l,'join');
-    if(reply.status===409||reply.status===404||reply.status===400){drop(secret);return reply.status===409?'taken':'gone';}
-    if(reply.status!==200)return 'later';
-    await take(l,reply);onChange([]);return 'ok';
-   },
-   carry({secret,key,side,name,city,mine}){save([...list().filter(l=>l.secret!==secret),{secret,key,side,name,city,mine,made:true,joined:true}]);return refresh();},
-   async leave(secret){const l=find(secret);if(!l)return;patch(secret,{leaving:true});onChange([]);const {status}=await ask(l,'leave');if(status===200||status===404)drop(secret);},
-   moved(mine){save(list().map(l=>({...l,mine})));return refresh();}
-  };
- }
- return Object.freeze({MAX,EVERY,supported,parse,inviteLink,carryLink,seal,open,address,state,create});
+ const meeting=hash=>Meeting.unpack(new URLSearchParams((hash||'').replace(/^#/,'')).get('meet'));
+ return Object.freeze({MAX,clean,title,load,save,link,sender,meeting});
 })();
 
 /* One window: a city's paintings, its weather, and the label in the sky.
@@ -1325,26 +1471,26 @@ globalThis.SceneWindow=(()=>{
  const drops=Array.from({length:46},()=>({x:rand(),y:rand(),speed:.002+rand()*.010,size:1+rand()*2}));
  const flakes=Array.from({length:190},()=>({x:rand(),y:rand(),speed:.035+rand()*.05,size:1.1+rand()*2.3,sway:rand()*6.28,alpha:.4+rand()*.45}));
  // Where the painting sits: it fills half a screen, or is shown whole for a single city.
- function layout(cw,ch,{fx=.5,fy=.5,whole=false}={}){
-  const pick=whole?Math.min:Math.max,w=pick(cw,ch*RATIO),h=pick(ch,cw/RATIO);
+ function layout(cw,ch,{fx=.5,fy=.5,whole=false,ratio=RATIO}={}){
+  const pick=whole?Math.min:Math.max,w=pick(cw,ch*ratio),h=pick(ch,cw/ratio);
   return {w,h,x:(.5-fx)*Math.max(0,w-cw),y:(.5-fy)*Math.max(0,h-ch)};
  }
- const widthFor=(w,ratio=1)=>{const [small,large]=SceneArt.widths;return w*ratio>small*1.03?large:small;};
+ const widthFor=(w,ratio=1,widths=SceneArt.widths)=>{const [small,large]=widths;return w*ratio>small*1.03?large:small;};
  const clock=minute=>{const n=Math.floor(minute)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
  function trace(ctx,points,w,h){points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x*w,y*h));ctx.closePath();}
  function clip(ctx,regions,w,h){ctx.beginPath();for(const points of regions)trace(ctx,points,w,h);ctx.clip();}
 
- function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>'',lampOf=()=>null}={}){
+ function create(root,{base='',whole=false,reduced=()=>false,onChange=()=>{},onPick=()=>{},nameOf=()=>'',lineOf=()=>'',together=false}={}){
   const parts={},part=name=>parts[name]??=root.querySelector('[data-part="'+name+'"]');
   const setText=(name,value)=>{if(part(name).textContent!==value)part(name).textContent=value;};
   let city=null,daily=false,scenes=[],masks=null,dateFormat,timeFormat;
   let instant=Date.now(),sunUp=null,minute=0,index=0,held=false,wanted=null,visiting=null,request=0,weatherMode='auto';
   let current=null,previous=null,effectTime=0,weather={rain:0,cloud:0,snow:0,fog:0},moving=true;
-  let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
+  let fire=0,told='';let reading=null,weatherFailed=false,weatherNote='',weatherTimer,retryTimer,shownState='',built=null;
   const images=new Map();
 
   // The same names the earlier pages used, so kept scenes and weather carry over.
-  const storageKey=()=>'quiet-hours.'+city+'-eight.v2'+(whole?'':daily?'.daily':'.paired');
+  const storageKey=()=>'quiet-hours.'+city+'-eight.v2'+(whole?'':together?'.together':daily?'.daily':'.paired');
   function save(){try{localStorage.setItem(storageKey(),JSON.stringify({held,index,weatherMode,keep:1}));}catch{}}
   function restore(){
    held=false;weatherMode='auto';let saved=null;try{saved=JSON.parse(localStorage.getItem(storageKey()));}catch{}
@@ -1356,12 +1502,23 @@ globalThis.SceneWindow=(()=>{
   const indexNow=()=>segments().find(s=>minute>=s.start&&minute<s.end).index;
   const nextIndex=(from=index)=>{const plan=segments();const at=plan.findIndex(s=>s.index===from);return plan[((at<0?plan.findIndex(s=>minute>=s.start&&minute<s.end):at)+1)%plan.length].index;};
 
+  // Around midnight on New Year's Eve the window shows the city's widest night sky.
+  const tonight=()=>NewYear.scene(city,instant)??indexNow();
   const size=()=>[root.clientWidth,root.clientHeight];
-  const place=scene=>layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
-  const neededWidth=scene=>widthFor(place(scene).w,devicePixelRatio||1);
+  // On the day two people meet one painting fills the whole screen, moved so that its cat stays in view.
+  // Its own paintings come wide and tall; a city's painting has one shape.
+  const formOf=scene=>{if(!scene.masks)return '';const [w,h]=size();return w>=h?'wide':'tall';};
+  const maskOf=(scene,form=formOf(scene))=>scene.masks?scene.masks[form]:masks[scene.id];
+  function around(scene,name=formOf(scene)){
+   const form=SceneArt.meeting?.forms[name],ratio=form?form.size[0]/form.size[1]:RATIO,[cw,ch]=size(),{w,h}=layout(cw,ch,{ratio}),[x0,y0,x1,y1]=maskOf(scene,name).cat,at=(middle,full,view,spot)=>full-view<1?.5:Math.max(0,Math.min(1,(middle*full-view*spot)/(full-view)));
+   return layout(cw,ch,{ratio,fx:at((x0+x1)/2,w,cw,.5),fy:at((y0+y1)/2,h,ch,.68)});
+  }
+  const place=(scene,form)=>together?around(scene,form):layout(...size(),{fx:scene.portraitFocusX,fy:scene.portraitFocusY,whole});
+  const neededWidth=scene=>widthFor(place(scene).w,devicePixelRatio||1,SceneArt.meeting?.forms[formOf(scene)]?.widths);
+  const urlOf=scene=>scene.masks?SceneArt.meetingUrl(scene.id,formOf(scene),neededWidth(scene)):SceneArt.url(city,scene.id,neededWidth(scene));
   function loadImage(i){
-   const scene=scenes[i],key=city+'/'+scene.id+'/'+neededWidth(scene);if(images.has(key))return images.get(key);
-   const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const done=()=>resolve(image);image.decode?image.decode().then(done,done):done();};image.onerror=()=>{images.delete(key);reject(new Error('Image unavailable: '+key));};image.src=base+SceneArt.url(city,scene.id,neededWidth(scene));});
+   const scene=scenes[i],key=city+'/'+scene.id+'/'+formOf(scene)+neededWidth(scene);if(images.has(key))return images.get(key);
+   const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const done=()=>resolve(image);image.decode?image.decode().then(done,done):done();};image.onerror=()=>{images.delete(key);reject(new Error('Image unavailable: '+key));};image.src=base+urlOf(scene);});
    images.set(key,promise);return promise;
   }
   const element=(tag,name)=>{const node=document.createElement(tag);if(name)node.className=name;return node;};
@@ -1369,10 +1526,10 @@ globalThis.SceneWindow=(()=>{
    const scene=scenes[i],node=element('div','view'),world=element('div','world'),shade=element('div','atmosphere'),canvas=element('canvas');node.dataset.scene=scene.id;
    image.alt=scene.place+'，'+scene.cat;image.draggable=false;canvas.setAttribute('aria-hidden','true');
    world.append(image,shade,canvas);node.append(world);part('scenery').append(node);
-   const view={city,index:i,scene,mask:masks[scene.id],image,imageWidth:neededWidth(scene),node,world,shade,canvas,ctx:canvas.getContext('2d')};arrange(view);return view;
+   const view={city,index:i,scene,mask:maskOf(scene),form:formOf(scene),image,imageWidth:neededWidth(scene),node,world,shade,canvas,ctx:canvas.getContext('2d')};arrange(view);return view;
   }
   function arrange(view){
-   const {w,h,x,y}=place(view.scene),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null});
+   const {w,h,x,y}=place(view.scene,view.form),ratio=Math.min(devicePixelRatio||1,1.5);Object.assign(view,{w,h,haze:null,night:null});
    Object.assign(view.world.style,{width:w+'px',height:h+'px',left:'calc(50% + '+(x-w/2)+'px)',top:'calc(50% + '+(y-h/2)+'px)'});
    view.canvas.width=Math.round(w*ratio);view.canvas.height=Math.round(h*ratio);view.ctx.setTransform(ratio,0,0,ratio,0,0);
   }
@@ -1389,7 +1546,7 @@ globalThis.SceneWindow=(()=>{
     }
     const box=part('story').getBoundingClientRect(),{image}=current,sample=element('canvas'),ctx=sample.getContext('2d',{willReadFrequently:true});sample.width=60;sample.height=20;
     const kx=image.naturalWidth/art.width,ky=image.naturalHeight/art.height;ctx.drawImage(image,(box.left-art.left)*kx,(box.top-art.top)*ky,Math.max(root.classList.contains('tucked')?0:260,box.width)*kx,Math.max(56,box.height)*ky,0,0,60,20);
-    found=WindowLabel.choose(ctx.getImageData(0,0,60,20).data);
+    found=WindowLabel.choose(ctx.getImageData(0,0,60,20).data,current.scene.label);
    }catch{}
    root.classList.toggle('ink',found.ink);root.style.setProperty('--veil',found.veil.toFixed(2));
   }
@@ -1411,7 +1568,7 @@ globalThis.SceneWindow=(()=>{
 
   // A window named after someone shows that name, with the city in the line beside it.
   const cityLabel=()=>nameOf(city)||CityCatalog[city].name;
-  function relabel(){if(!city)return;const lamp=lampOf(city);part('lamp').hidden=!lamp;setText('lamp-text',lamp?.text||'');root.classList.toggle('lit',lamp?.on===true);setText('city',cityLabel());root.setAttribute('aria-label',cityLabel()+' · '+scenes.length+' 景');paint();if(current)label();}
+  function relabel(){if(!city)return;setText('city',cityLabel());root.setAttribute('aria-label',cityLabel()+' · '+scenes.length+' 景');paint();if(current)label();}
 
   // The weather is always today's, but sun or moon follows the moment on the clock.
   const isDay=()=>sunUp??reading.isDay;
@@ -1438,6 +1595,10 @@ globalThis.SceneWindow=(()=>{
    }
    if(mask.river){ctx.save();clip(ctx,typeof mask.river[0][0]==='number'?[mask.river]:mask.river,w,h);if(scene.kind==='window')clip(ctx,mask.rain,w,h);ctx.lineWidth=Math.max(.6,w/1800);for(let i=0;i<27;i++){const x=w*(.40+((i*.087+effectTime*.009)%.61)),y=h*(.43+(i*.031)%.44);ctx.strokeStyle=`rgba(255,218,157,${.04+.035*Math.sin(effectTime*.8+i)})`;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w*(.01+(i%3)*.005),y);ctx.stroke();}ctx.restore();}
    if(mask.steam){const [sx,sy]=mask.steam;ctx.save();ctx.lineWidth=Math.max(1,w*.0009);for(let i=0;i<3;i++){const phase=(effectTime*.19+i*.3)%1;ctx.strokeStyle=`rgba(255,246,222,${Math.sin(phase*Math.PI)*.15})`;ctx.beginPath();ctx.moveTo(w*(sx+i*.008),h*(sy-phase*.035));ctx.bezierCurveTo(w*(sx-.008),h*(sy-.025-phase*.04),w*(sx+.014),h*(sy-.04-phase*.04),w*sx,h*(sy-.065-phase*.035));ctx.stroke();}ctx.restore();}
+   if(night&&fire>=0&&fire<NewYear.SHOW+3&&(NewYear.since(view.city,instant)??-1)>=0){
+    try{view.night??=NewYear.sky(view.image,mask,view,Math.min(1,900/w));}catch{view.night={spots:[]};}
+    NewYear.paint(ctx,view.city,moving?fire:9.4,view.night,0,0,w,h);
+   }
    if(weather.fog>.005){ctx.save();ctx.globalAlpha=weather.fog;ctx.drawImage(view.haze??=Postcard.haze(mask,scene,w*.5,h*.5),0,0,w,h);ctx.restore();}
    if(weather.snow>.005){ctx.save();clip(ctx,mask.rain,w,h);
     for(const f of flakes){const y=(f.y+effectTime*f.speed)%1,x=f.x+Math.sin(effectTime*.5+f.sway)*.012;ctx.fillStyle=`rgba(246,249,250,${f.alpha*weather.snow})`;ctx.beginPath();ctx.arc(x*w,y*h,f.size*Math.max(1,w/900),0,6.283);ctx.fill();}ctx.restore();}
@@ -1450,7 +1611,10 @@ globalThis.SceneWindow=(()=>{
   function paint(){
    if(!city)return;const seen=current?.city===city?current:null,scene=scenes[seen?.index??index],now=condition();
    setText('clock',clock(minute));setText('date',(nameOf(city)?CityCatalog[city].name+' · ':'')+dateFormat.format(new Date(instant))+(daily?' · 遠方的窗':'')+(held?' · 固定風景':''));
-   setText('title',scene.title);setText('place',scene.place);setText('caption',scene.caption);
+   const eve=NewYear.words(city,instant);root.classList.toggle('eve',Boolean(eve));part('big').hidden=!eve?.big;if(eve?.big){setText('big-text',eve.big);setText('big-note',eve.note||'');part('big').classList.toggle('year',Boolean(eve.note));}
+   const line=eve?'':lineOf(city,root.classList.contains('compact'));root.classList.toggle('told',Boolean(line));setText('title',eve?.title||line||scene.title);
+   // A longer sentence covers more of the painting, so its backing is chosen again.
+   if(line!==told){told=line;if(seen)label();}setText('place',scene.place);setText('caption',scene.caption);
    const night=scene.light==='night',icon=weatherMode==='auto'?now?.icon||'unavailable':weatherMode==='sun'&&night?'moon':weatherMode;
    if(part('icon').dataset.icon!==icon){part('icon').dataset.icon=icon;part('icon').innerHTML=WeatherNow.icon(icon);}
    setText('weather',weatherMode!=='auto'?'示範 · '+{sun:night?'晴夜':'晴天',cloud:'多雲',rain:'下雨'}[weatherMode]:reading?(reading.stale?'舊資料 · ':'')+Math.round(reading.temperature)+'° · '+now.label:weatherFailed?'天氣暫不可用':'天氣連線中…');
@@ -1478,23 +1642,27 @@ globalThis.SceneWindow=(()=>{
    // What is really on screen; null while a new city is still loading.
    status(){if(!city||current?.city!==city)return null;const fresh=reading&&!reading.stale;return {index:current.index,held,effect:effect(),weather:fresh?{t:Math.round(reading.temperature),code:reading.code,day:reading.isDay}:null};},
    load(next,options={}){
-    city=next;daily=options.daily===true;scenes=CityCatalog[city].scenes;masks=PortraitArt[city];const timeZone=CityCatalog[city].zone;
+    city=next;daily=options.daily===true;scenes=together&&SceneArt.meeting?[...CityCatalog[city].scenes,...SceneArt.meeting.scenes]:CityCatalog[city].scenes;masks=PortraitArt[city];const timeZone=CityCatalog[city].zone;
     dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'long',day:'numeric',weekday:'short'});timeFormat=new Intl.DateTimeFormat('zh-TW',{timeZone,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
     openPanel(false);built=null;wanted=visiting=null;request++;reading=null;weatherFailed=false;images.clear();index=0;restore();if(!moving)settle();
     relabel();refreshWeather();
    },
-   update(at,{select=null,release=false}={}){
+   update(at,{select=null,release=false,painting=null}={}){
     // A scene chosen from another season stays until the time moves elsewhere.
     if(release||Math.abs(at-instant)>5000||Math.abs(at-Date.now())<1000)visiting=null;
     instant=at;minute=PairedDay.minute(city,at);sunUp=Math.abs(at-Date.now())>600000?DayPlan.daylight(city,at):null;if(release&&held){held=false;save();}
     if(scenes[select])visiting=segments().some(s=>s.index===select)?null:select;
-    index=scenes[select]?select:held?index:visiting??indexNow();if(select!==null)save();if(wanted!==index)show(index);paint();
+    index=scenes[select]?select:held?index:visiting??tonight();if(select!==null)save();
+    // A painting of the meeting day comes before the city's own, except around midnight on New Year's Eve.
+    if(painting&&NewYear.since(city,at)===null){const own=scenes.findIndex(s=>s.masks&&s.id===painting);if(own>=0)index=own;}
+    const since=NewYear.since(city,at)??-1,begins=!moving&&(since>=0)!==(fire>=0);if(Math.abs(since-fire)>.5||since<0)fire=since;if(begins&&current)draw(current);
+    if(wanted!==index)show(index);paint();
    },
-   hold(){held=!held;if(!held)index=indexNow();save();if(wanted!==index)show(index);paint();},
-   resize(){const [w,h]=size();root.classList.toggle('compact',w<=560||h<=470);if(!current)return;arrange(current);if(previous)arrange(previous);draw(current);label();if(current.city===city&&neededWidth(current.scene)>current.imageWidth)show(index);},
+   hold(){held=!held;if(!held)index=tonight();save();if(wanted!==index)show(index);paint();},
+   resize(){const [w,h]=size();root.classList.toggle('compact',w<=560||h<=470);if(!current)return;arrange(current);if(previous)arrange(previous);draw(current);label();if(current.city===city&&(neededWidth(current.scene)>current.imageWidth||formOf(current.scene)!==current.form))show(index);},
    retry(){if(!part('error').hidden)show(index);refreshWeather();},
    setMotion(on){moving=on;if(!on)settle();},
-   tick(dt){if(!moving)return;effectTime+=dt;const blend=1-Math.exp(-dt);for(const kind of ['rain','snow','fog'])weather[kind]+=(target(kind)-weather[kind])*blend;weather.cloud+=(cloudTarget()-weather.cloud)*blend;if(current)draw(current);if(previous)draw(previous);}
+   tick(dt){if(!moving)return;effectTime+=dt;if(fire>=0)fire+=dt;const blend=1-Math.exp(-dt);for(const kind of ['rain','snow','fog'])weather[kind]+=(target(kind)-weather[kind])*blend;weather.cloud+=(cloudTarget()-weather.cloud)*blend;if(current)draw(current);if(previous)draw(previous);}
   };
  }
  return Object.freeze({create,layout,widthFor,clock});
@@ -1506,7 +1674,7 @@ globalThis.SceneWindow=(()=>{
  const params=new URLSearchParams(location.search),only=cityOf(params.get('city')),keys=only?['left']:['left','right'],other=slot=>slot==='left'?'right':'left';
  const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}},write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
  const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;},attr=(id,key,value)=>{value=String(value);if($(id).getAttribute(key)!==value)$(id).setAttribute(key,value);};
- document.body.classList.toggle('single',Boolean(only));if(only)$('right').remove();
+ document.body.classList.toggle('single',Boolean(only));if(only){$('right').remove();$('together').remove();}
 
  // Which two cities. daily: one window shows a random city, another one on every visit and every midnight. pinned: the visitor chose both.
  // link: the address names a pair, shown for this visit without changing a choice.
@@ -1514,10 +1682,7 @@ globalThis.SceneWindow=(()=>{
  const samePair=(a,b)=>Boolean(a&&b&&a.left===b.left&&a.right===b.right),oldPair=pairOf(read('quiet-hours.pair.v2')),asked={left:cityOf(params.get('left')),right:cityOf(params.get('right'))};
  // Names given to cities, and a window someone sent with this link (see names.js).
  const names=WindowNames.load(),from=only?'':WindowNames.sender(location.hash);let gift=null;
- // Lamps shared with someone (see lights.js), and what this link brings of them.
- const SIGN='quiet-hours.signature.v1',lights=only||!Lights.supported()?null:Lights.create({base,me:()=>WindowNames.clean(read(SIGN)),onChange:news=>showLights(news)}),brought=lights&&Lights.parse(location.hash);let lit=lights?.list()||[];
- const invited=brought?.kind==='invite'&&!lights.has(brought.secret)?brought.secret:null;
- let kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
+ let following=false,parked=null,kind='daily',host=DayPlan.home(),dailySlot='left',today=DayPlan.calendarDay(),bookmark=null,slots,swapped=false;
  if(saved?.mode==='daily'){host=cityOf(saved.host)||host;dailySlot=saved.side==='right'?'right':'left';bookmark=pairOf(saved.bookmark);}
  const savedPair=saved?.mode==='pinned'?pairOf(saved):saved?null:oldPair,dailyPair=()=>({[dailySlot]:DayPlan.guest(host),[other(dailySlot)]:host});
  if(only){kind='single';slots={left:only};}
@@ -1528,31 +1693,68 @@ globalThis.SceneWindow=(()=>{
   if(slots.left===slots.right){const free=asked.right?'left':'right';slots[free]=DayPlan.guest(slots[other(free)]);}
   kind=samePair(slots,savedPair)?'pinned':'link';
  }else if(savedPair){kind='pinned';slots=savedPair;}else slots=dailyPair();
- if(from&&asked.left&&Object.values(slots).includes(asked.left)&&brought?.kind!=='carry'&&!(brought&&!invited)&&(invited||!(kind==='pinned'&&names[asked.left]===from)))gift={city:asked.left,name:from};
+ if(from&&asked.left&&Object.values(slots).includes(asked.left)&&!(kind==='pinned'&&names[asked.left]===from))gift={city:asked.left,name:from,meet:WindowNames.meeting(location.hash)};
+ let meeting=only?null:Meeting.load();const meet=()=>gift?.meet||meeting;
  const nameOf=city=>WindowNames.title(gift?.city===city?gift.name:names[city]);
  const shown=()=>swapped?['right','left']:keys,sideOf=slot=>keys[shown().indexOf(slot)],shownPair=()=>({left:slots[shown()[0]],right:slots[shown()[1]]});
  function showPair(){if(only)return;const pair=shownPair(),side=sideOf(dailySlot);
-  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);url.searchParams.delete('openExternalBrowser');if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
+  try{const url=new URL(location.href);for(const key of keys)if(kind==='daily')url.searchParams.delete(key);else url.searchParams.set(key,pair[key]);if(parked){for(const key of keys)url.searchParams.delete(key);url.searchParams.set('relay','1');}else url.searchParams.delete('relay');if(!gift)url.hash='';history.replaceState(null,'',url);}catch{}
   for(const key of keys)$(key+'-city').value=kind==='daily'&&key===side?'daily':pair[key];}
  function savePair(){dropGift();if(kind==='daily')write(PREF,{mode:'daily',host,side:sideOf(dailySlot),...(bookmark?{bookmark}:{})});else if(kind==='pinned')write(PREF,{mode:'pinned',...shownPair()});showPair();}
 
  // Time: live follows the clock, tour passes a day in two minutes, preview is a glance.
- let instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
+ let rehearsalEnd=0,instant=Date.now(),mode='live',previous=0,uiBudget=0,drawBudget=0,idleTimer,aboutTimer,returnTimer,scrubTimer,care=null,cards=null,active='left';
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)'),windows={};
- for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf,lampOf});
- function lampOf(city){
-  const here=lit.filter(l=>l.city===city).map(l=>({l,now:Lights.state(l,Date.now())})).filter(x=>x.now).sort((a,b)=>b.now.on-a.now.on||b.l.seen-a.l.seen)[0];
-  return here?{on:here.now.on,text:nameOf(city)&&!crowded(here.l)?here.now.text:who(here.l)+here.now.text}:null;
+ for(const slot of keys)windows[slot]=SceneWindow.create($(slot),{base,whole:Boolean(only),reduced:()=>reducedMotion.matches,onChange:()=>{if(windows[slot])ui();},onPick:index=>jump(slot,index),nameOf,lineOf:(city,short)=>farLine(slot,city,short)});
+ // The person on the other side: a named window first, else the other half of a chosen pair. A random city has nobody to call.
+ let farKept='',farText='';
+ function farLine(slot,city,short){
+  if(only||mode!=='live'||following)return '';const home=DayPlan.home(),known=c=>gift?.city===c?gift.name:names[c],away=keys.map(k=>slots[k]).filter(c=>c!==home&&(known(c)||kind!=='daily')),far=away.find(known)||away[0];
+  if(city!==far)return '';const now=new Date(instant),weather=windows[slot]?.status()?.weather||null,key=[city,known(city),short,Math.floor(instant/60000),JSON.stringify(weather)].join();if(key===farKept)return farText;
+  const day=DayPlan.dayIn(city,instant),sun=DayPlan.sun(day,C[city].point),at=v=>v===undefined?null:M.minute(city,v);farKept=key;
+  return farText=FarLine.say({name:known(city)||C[city].name,here:now.getHours()*60+now.getMinutes(),there:Math.floor(M.minute(city,instant)),rise:at(sun?.rise),set:at(sun?.set),weather,short});
  }
- const crowded=l=>lit.filter(x=>x.joined&&x.city===l.city).length>1,who=l=>(!crowded(l)&&names[l.city])||l.name||C[l.city]?.name||'對方';
+ // The day two people meet: a third window fades in over both, and the line between them is gone.
+ let joined=null,apart=false,peekUntil=0;
+ const phase=()=>{const m=only?null:meet();return m?Meeting.state(m,Date.now()).phase:'';};
+ const placeToMeet=()=>cityOf($('meet-city').value)||meet()?.city||mine();
+ function joinWindows(){
+  if(only)return;const peek=Date.now()<peekUntil,want=peek||(phase()==='now'&&!apart),city=peek?placeToMeet():meet()?.city;if(!want&&!joined)return;
+  if(want&&!joined){joined=SceneWindow.create($('together'),{base,together:true,reduced:()=>reducedMotion.matches});joined.setMotion($('motion').checked);}
+  if(want){if($('together').hidden){$('together').hidden=false;joined.resize();}if(joined.city!==city)joined.load(city,{});joined.update(instant,{painting:Meeting.painting({city,peek,day:peek?1:Meeting.state(meet(),Date.now()).day,minute:M.minute(city,instant),open:joinedAt?Date.now()-joinedAt:0})});}
+  if(document.body.classList.contains('together')!==want){$('together').getBoundingClientRect?.();document.body.classList.toggle('together',want);joinedAt=want?Date.now():0;if(!want)setTimeout(()=>{if(!document.body.classList.contains('together'))$('together').hidden=true;},reducedMotion.matches?0:2600);}
+ }
+ // Once the third window has fully covered the others there is no need to paint them.
+ let joinedAt=0;const settled=()=>{if(!joinedAt)joinedAt=Date.now();return Date.now()-joinedAt>4000;};
+ const isJoined=()=>document.body.classList.contains('together');
+ function separate(){peekUntil=0;if(phase()==='now')apart=true;joinWindows();}
+ function meetUi(){
+  if(only)return;const m=meet(),said=m?Meeting.words(m,Date.now()):'',now=phase()==='now';$('meet-chip').hidden=$('meet-line').hidden=!said;text('meet-chip',now&&apart?said+' · 合成一扇窗':now?said+' · 看兩扇窗':said);text('meet-line',said);
+  if($('about').hidden)return;const old=m&&!said;$('meet-clear').hidden=!m||Boolean(old);$('meet-share').hidden=!said;
+  text('meet-text',!m?'填一個日期，兩扇窗會陪你們數日子。到了那天，中間的線會消失，變成同一扇窗。':old?'上次在'+C[m.city].name+'見面，是 '+Meeting.dateText(m)+'。下次是什麼時候？':Meeting.dateText(m)+'，在'+C[m.city].name+'。'+said+'。');
+ }
+ function fillMeet(){if(only)return;const m=meet(),live=m&&Meeting.words(m,Date.now()),city=live?m.city:mine();$('meet-from').value=live?m.from:'';$('meet-to').value=live&&m.to!==m.from?m.to:'';$('meet-city').value=city;$('meet-from').min=$('meet-to').min=Meeting.today(city,Date.now());}
  const each=fn=>{for(const slot of keys)fn(windows[slot],slot);};
- function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));}
+ function sync(selected=null,select=null,release=false){each((w,slot)=>w.update(instant,{select:slot===selected?select:null,release}));joinWindows();}
  function loadSlot(slot){windows[slot].load(slots[slot],{daily:kind==='daily'&&slot===dailySlot});}
  function setSlot(slot,city){if(slots[slot]===city)return;slots[slot]=city;loadSlot(slot);}
  function startDaily(slot,nextHost){const stay=kind==='daily'&&slots[slot]!==nextHost;kind='daily';dailySlot=slot;host=nextHost;today=DayPlan.calendarDay();setSlot(other(slot),host);
   // Choosing a new city for the other window leaves the random one as it is.
   if(!stay){slots[slot]=DayPlan.guest(host);loadSlot(slot);}savePair();}
- function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily')setSlot(dailySlot,DayPlan.guest(host));}
+ // New Year's Eve: the far window travels with the new year, stop by stop. The random window does so by
+ // itself; a chosen pair only when asked, and it comes back afterwards.
+ function relayMove(){
+  if(!following)return;const now=NewYear.relay(Date.now());if(!now){relayFollow(false);return;}
+  const slot=parked?parked.slot:dailySlot,own=slots[other(slot)],cities=now.show.cities.filter(c=>c!==own);
+  if(cities.length&&!cities.includes(slots[slot])){setSlot(slot,cities[Math.floor(Math.random()*cities.length)]);if(windows[slot].city)showPair();}
+ }
+ function relayFollow(on){
+  if(on===following)return;
+  if(on){if(kind!=='daily'){const own=mine();parked={kind,slots:{...slots},slot:keys.find(k=>slots[k]!==own)};kind='link';dropGift();}following=true;relayMove();}
+  else{following=false;if(parked){const back=parked;parked=null;kind=back.kind;for(const key of keys)setSlot(key,back.slots[key]);}}
+  showPair();
+ }
+ function newDay(){const day=DayPlan.calendarDay();if(day===today)return;today=day;if(kind==='daily'&&!following)setSlot(dailySlot,DayPlan.guest(host));}
  function jump(slot,index){instant=M.nextInstant(slots[slot],instant,index);mode='preview';sync(slot,index);ui();wake();}
  const next=slot=>jump(slot,windows[slot].nextIndex());
  function goLive(release){instant=Date.now();mode='live';sync(null,null,release);ui();}
@@ -1563,13 +1765,21 @@ globalThis.SceneWindow=(()=>{
  const panelOpen=()=>!$('about').hidden||keys.some(slot=>windows[slot].isPanelOpen());
  function wake(){care?.activity();armReturn();clearTimeout(aboutTimer);if(panelOpen())aboutTimer=setTimeout(()=>{closePanels();setAbout(false);},20000);
   document.body.classList.remove('quiet-idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(panelOpen()||cards?.isOpen()||document.querySelector(':focus-visible'))return;document.body.classList.add('quiet-idle');},4500);}
- function setAbout(open){if(open)fillNames();if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){if(lit.length)listLights();ui();$('close-about').focus();}else $('about-button').focus();wake();}
+ function setAbout(open){if(open){fillNames();fillMeet();}if(open===!$('about').hidden)return;if(open){cards?.close();closePanels();}$('about').hidden=!open;attr('about-button','aria-expanded',open);if(open){ui();$('close-about').focus();}else $('about-button').focus();wake();}
  function ui(){
-  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':'')+(gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
-  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live');
-  const away=lit.find(l=>l.city&&!Object.values(slots).includes(l.city)&&lampOf(l.city));$('light-chip').hidden=!away;if(away){const {text:t}=lampOf(away.city);text('light-chip',t.startsWith(who(away))?t:who(away)+t);}
+  if(!only){const [a,b]=Object.values(shownPair()),gap=M.differenceBetween(a,b,instant);text('difference',(mode==='preview'?'預覽中 · ':mode==='rehearse'?'彩排中 · ':'')+(isJoined()&&mode==='live'?'今天不用算時差':gap===0?'兩地同時區':C[gap>0?b:a].name+'快 '+Math.abs(gap)+' 小時'));}
+  text('mode',mode==='live'?'同一時刻 · 跟隨當下':mode==='tour'?'同一時刻 · 兩分鐘漫遊':mode==='rehearse'?'跨年倒數彩排':'同一時刻 · 場景預覽，一分鐘後回到此刻');text('tour',mode==='tour'?'停止':'兩分鐘看完一天');attr('tour','aria-pressed',mode==='tour');$('live').hidden=mode==='live';document.body.classList.toggle('previewing',mode!=='live'&&mode!=='rehearse');relayUi();meetUi();
   each((w,slot)=>{const side=sideOf(slot);if(!only)text(side+'-name-city',C[slots[slot]].name);text(side+'-hold',w.held?'恢復換景':'固定此景');attr(side+'-hold','aria-pressed',w.held);});
   const local=new Date(instant),minutes=local.getHours()*60+local.getMinutes();if(!scrubTimer&&!$('about').hidden)$('scrub').value=minutes;text('scrub-time',mode==='live'?'此刻':SceneWindow.clock(minutes));
+ }
+ const near=!only&&NewYear.near(Date.now());let stopsShown='';
+ function relayUi(){
+  const now=only?null:NewYear.relay(Date.now()),chip=now&&(now.here||now.next);$('relay-chip').hidden=!chip;
+  if(chip){const seen=Object.values(slots).find(c=>chip.cities.includes(c))||chip.cities[0];text('relay-chip',now.here?C[seen].name+' · '+now.year+' 到了':'下一站 '+C[seen].name+' · '+NewYear.left(chip.at-Date.now()));}
+  if(!near||$('about').hidden)return;const year=NewYear.yearAt(Date.now()),stops=NewYear.route(year),place=s=>s.cities.map(c=>C[c].name).join('、'),clock=at=>new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(at);
+  $('relay').hidden=false;text('relay-text',!now?'新年會從'+place(stops[0])+'開始，一站一站走過 '+stops.length+' 個時區，最後才到'+place(stops.at(-1))+'。第一站是你這裡的 '+clock(stops[0].at)+'。':now.next?(now.passed?'新年已經走過 '+now.passed+' 站。':'新年還沒出發。')+'下一站 '+place(now.next)+'，還有 '+NewYear.left(now.next.at-Date.now())+'。':'新年走完了一圈，'+stops.length+' 站都是 '+year+' 了。');
+  $('relay-follow').hidden=!now?.next;attr('relay-follow','aria-pressed',following);text('relay-summary',stops.length+' 站的時間（你這裡的時間）');
+  const state=year+':'+(now?.passed??0);if(state===stopsShown)return;stopsShown=state;$('relay-stops').innerHTML=stops.map((s,i)=>'<li'+(now&&i<now.passed?' class="passed"':'')+'><time>'+clock(s.at)+'</time> '+place(s)+'</li>').join('');
  }
  // What each window shows right now, for cards and for cats met in real time.
  const scene=slot=>{const v=windows[slot].status();return v?{city:slots[slot],scene:C[slots[slot]].scenes[v.index].id,...(v.weather?{weather:v.weather}:{})}:null;};
@@ -1577,21 +1787,32 @@ globalThis.SceneWindow=(()=>{
 
  for(const side of keys){const slot=()=>shown()[keys.indexOf(side)];
   $(side+'-city').addEventListener('change',()=>{const physical=slot(),value=$(side+'-city').value,picked=cityOf(value);
+   // Choosing a city for the travelling window ends the journey there.
+   if(isJoined())separate();if(following&&(parked||physical===dailySlot))relayFollow(false);
    if(value==='daily')startDaily(physical,slots[other(physical)]);
    else if(!picked)return;
    else if(kind==='daily'&&physical!==dailySlot)startDaily(dailySlot,picked);
    else{const before=slots[physical],changed=kind==='daily';kind='pinned';slots[physical]=picked;if(slots[other(physical)]===picked)setSlot(other(physical),before);if(changed||before!==picked)loadSlot(physical);savePair();}
    closeOffer();sync();ui();wake();});
-  $(side+'-next').addEventListener('click',()=>next(slot()));
+  $(side+'-next').addEventListener('click',()=>{if(isJoined())separate();next(slot());});
   $(side+'-hold').addEventListener('click',()=>{windows[slot()].hold();ui();wake();});
-  $(side+'-scenes').addEventListener('click',()=>{setAbout(false);closePanels();windows[slot()].openPanel(true);wake();});
+  $(side+'-scenes').addEventListener('click',()=>{if(isJoined())separate();setAbout(false);closePanels();windows[slot()].openPanel(true);wake();});
   for(const type of ['pointerover','focusin'])$(side).addEventListener(type,()=>{active=side;});}
  $('scrub').addEventListener('input',()=>{const date=new Date(),value=Number($('scrub').value);date.setHours(Math.floor(value/60),value%60,0,0);instant=date.getTime();mode='preview';$('about').classList.add('scrubbing');clearTimeout(scrubTimer);scrubTimer=setTimeout(()=>{scrubTimer=null;$('about').classList.remove('scrubbing');},1200);sync();ui();wake();});
  $('tour').addEventListener('click',()=>{mode=mode==='tour'?'preview':'tour';sync();ui();wake();});
+ $('relay-chip').addEventListener('click',()=>{setAbout($('about').hidden);$('about').scrollTop=0;});
+ $('relay-follow').addEventListener('click',()=>{relayFollow(!following);closeOffer();sync();ui();wake();});
+ // Fifteen seconds before midnight in your own city, then a minute of fireworks, then back to now.
+ $('relay-try').addEventListener('click',()=>{const city=mine();instant=NewYear.midnight(city,NewYear.yearAt(Date.now()))-15000;rehearsalEnd=instant+80000;mode='rehearse';setAbout(false);closePanels();sync();ui();wake();});
+ $('relay-share').addEventListener('click',async()=>{
+  const url=new URL(base||'./',location.href);url.search='?relay=1';url.hash='';const words='新年從皇后鎮出發，一站一站走過全世界的窗。';wake();
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'跨年接力 · 兩地之間',text:words,url:String(url)});return;}catch(error){if(error?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(words+' '+url);text('relay-note','連結已複製，貼給朋友就可以。');}catch{text('relay-note','請複製這個連結：'+url);}
+ });
  $('live').addEventListener('click',()=>{goLive(true);wake();});
  $('swap').addEventListener('click',()=>{swapped=!swapped;$('cities').classList.toggle('swapped',swapped);savePair();ui();wake();});
  $('about-button').addEventListener('click',()=>setAbout($('about').hidden));$('close-about').addEventListener('click',()=>setAbout(false));
- $('motion').checked=!reducedMotion.matches;const setMotion=()=>each(w=>w.setMotion($('motion').checked));$('motion').addEventListener('change',()=>{setMotion();wake();});reducedMotion.addEventListener('change',event=>{$('motion').checked=!event.matches;setMotion();});
+ $('motion').checked=!reducedMotion.matches;const setMotion=()=>{each(w=>w.setMotion($('motion').checked));joined?.setMotion($('motion').checked);};$('motion').addEventListener('change',()=>{setMotion();wake();});reducedMotion.addEventListener('change',event=>{$('motion').checked=!event.matches;setMotion();});
  // iPhone has no full screen for pages, so there the button explains the home-screen way; opened from there, it is already full.
  const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,canFill=Boolean(document.documentElement.requestFullscreen);
  $('fullscreen').hidden=installed&&!canFill;if(!canFill)attr('fullscreen','aria-expanded',false);
@@ -1604,8 +1825,8 @@ globalThis.SceneWindow=(()=>{
   if(event.ctrlKey||event.metaKey||event.altKey||event.target?.closest?.('button,a,input,select,summary'))return;const key=event.key.toLowerCase();
   if(key==='arrowright'){event.preventDefault();next(active);}else if(key==='h'){windows[active].hold();ui();}else if(key==='f')fullscreen();});
  document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('pointerdown',wake,{passive:true});document.addEventListener('focusin',wake);
- document.addEventListener('visibilitychange',()=>{previous=0;awake.update();if(document.hidden)cards.flush();else{each(w=>w.refreshWeather());if(lit.length)lights.returned();}});
- window.addEventListener('online',()=>{each(w=>w.retry());if(lit.length)lights.refresh();});const measure=()=>each(w=>w.resize());window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
+ document.addEventListener('visibilitychange',()=>{previous=0;awake.update();if(document.hidden)cards.flush();else each(w=>w.refreshWeather());});
+ window.addEventListener('online',()=>each(w=>w.retry()));const measure=()=>{each(w=>w.resize());if(isJoined())joined.resize();};window.addEventListener('resize',measure);if(globalThis.ResizeObserver)new ResizeObserver(measure).observe($('cities'));
 
  // Visitors from before the daily window keep their pair and are asked, never switched.
  let offerTimer;function closeOffer(){clearTimeout(offerTimer);$('daily-offer').hidden=true;}
@@ -1616,73 +1837,32 @@ globalThis.SceneWindow=(()=>{
  function fillNames(){if(only)return;for(const side of keys)$(side+'-name').value=names[slots[shown()[keys.indexOf(side)]]]||'';}
  if(!only)for(const side of keys)$(side+'-name').addEventListener('change',()=>{const city=slots[shown()[keys.indexOf(side)]],name=WindowNames.clean($(side+'-name').value);if(name)names[city]=name;else delete names[city];WindowNames.save(names);fillNames();each(w=>w.relabel());wake();});
  const mine=()=>{const home=DayPlan.home();return kind==='daily'?host:Object.values(slots).includes(home)?home:shownPair().right;};
- $('share-name').value=WindowNames.clean(read(SIGN));
- function prepareShare(){$('share-city').value=lit[0]?.mine||mine();}prepareShare();
- async function shareWindow(withLight=false){
+ // The day itself: written here, or brought by a link and kept together with the window.
+ function keepMeeting(){const m=Meeting.clean({from:$('meet-from').value,to:$('meet-to').value,city:$('meet-city').value});if(!m)return;meeting=m;if(gift)gift.meet=null;apart=false;peekUntil=0;Meeting.save(m);$('meet-to').min=m.from;text('meet-note',Meeting.state(m,Date.now()).phase==='after'?'這一天已經過了，換一個日期看看。':'');sync();ui();wake();}
+ if(!only){for(const id of ['meet-from','meet-to','meet-city'])$(id).addEventListener('change',keepMeeting);
+  $('meet-clear').addEventListener('click',()=>{meeting=null;if(gift)gift.meet=null;Meeting.save(null);apart=false;text('meet-note','');sync();fillMeet();ui();wake();});
+  $('meet-try').addEventListener('click',()=>{peekUntil=Date.now()+20000;if(mode!=='live')goLive(false);setAbout(false);closePanels();sync();ui();wake();});
+  $('meet-share').addEventListener('click',()=>shareWindow('meet-note'));
+  $('meet-chip').addEventListener('click',()=>{if(phase()==='now'){apart=!apart;peekUntil=0;sync();ui();wake();return;}setAbout($('about').hidden);if(!$('about').hidden)$('meet').scrollIntoView?.({block:'start'});});}
+ const SIGN='quiet-hours.signature.v1';$('share-name').value=WindowNames.clean(read(SIGN));
+ function prepareShare(){$('share-city').value=mine();}prepareShare();
+ async function shareWindow(note='share-note'){
   const name=WindowNames.clean($('share-name').value),city=cityOf($('share-city').value);wake();
-  if(!name){text('share-note','先寫下你的名字，對方才知道是誰的窗。');$('share-name').focus();return;}
+  if(!name){$('names').open=true;text('share-note','先寫下你的名字，對方才知道是誰的窗。');$('share-name').focus();return;}
   write(SIGN,name);const pair=Object.values(slots),theirs=kind!=='daily'&&pair.includes(city)?pair.find(c=>c!==city):null;
-  let url=WindowNames.link(new URL(base||'./',location.href),{mine:city,theirs,from:name}),lamp=null;
-  if(withLight&&!lights){text('share-note','這個瀏覽器還不能互相亮燈，可以先只傳窗。');return;}
-  if(withLight&&lights.full()){text('share-note','最多 '+Lights.MAX+' 盞燈，先收掉一盞。');return;}
-  if(withLight){lamp=lights.invite(city);url=Lights.inviteLink(url,lamp.secret);lights.refresh();}
-  const sent=lamp?'對方收下後，燈就接上了。':'';
-  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'兩地之間',text:WindowNames.title(name)+'，看得見'+C[city].name+'此刻的天色。',url});text('share-note',sent);return;}catch(error){if(error?.name==='AbortError'){if(lamp)lights.leave(lamp.secret);return;}}}
-  try{await navigator.clipboard.writeText(url);text('share-note',sent?'連結已複製，貼給對方。'+sent:'連結已複製，貼給對方就可以。');}catch{text('share-note','請複製這個連結：'+url);}
+  const url=WindowNames.link(new URL(base||'./',location.href),{mine:city,theirs,from:name,meet:phase()&&phase()!=='after'?meet():null});
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({title:'兩地之間',text:WindowNames.title(name)+'，看得見'+C[city].name+'此刻的天色。',url});text(note,'');return;}catch(error){if(error?.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);text(note,'連結已複製，貼給對方就可以。');}catch{text(note,'請複製這個連結：'+url);}
  }
- $('share-window').addEventListener('click',()=>shareWindow());$('share-light').addEventListener('click',()=>shareWindow(true));
- // A new name or a move to another city follows to the other side by itself.
- function tellThem(){text('share-note',lit.some(l=>l.joined)?'對方那邊也會跟著改。':'');}
- $('share-name').addEventListener('change',()=>{write(SIGN,WindowNames.clean($('share-name').value));if(lit.length){lights.refresh();tellThem();}});
- $('share-city').addEventListener('change',()=>{const city=cityOf($('share-city').value);if(city&&lit.length){lights.moved(city);tellThem();}});
+ $('share-window').addEventListener('click',()=>shareWindow());
  function dropGift(){if(!gift)return;gift=null;$('gift').hidden=true;each(w=>w.relabel());}
  let giftKept=false;
- function showGift(){if(!gift)return;text('gift-text',gift.name+'把'+C[gift.city].name+'的窗傳給你。那裡現在是 '+SceneWindow.clock(M.minute(gift.city,Date.now()))+'。'+(invited?'也想和你互相亮燈：你們誰打開窗，對方那邊就亮起一盞燈，也看得到今天或昨天來過。隨時可以收掉。':''));$('gift-light').hidden=!invited;if(invited)text('gift-keep','只留下窗');$('gift').hidden=false;}
- function keepGift(){giftKept=true;names[gift.city]=gift.name;WindowNames.save(names);kind='pinned';savePair();$('gift').hidden=false;$('gift-light').hidden=true;sync();ui();wake();}
- $('gift-light').addEventListener('click',async()=>{
-  const {name,city}=gift;keepGift();$('gift-keep').hidden=true;$('gift-later').hidden=true;text('gift-text','正在點燈…');
-  const home=mine(),how=await lights.join({secret:invited,name,city},home),signed=Boolean(WindowNames.clean(read(SIGN)));
-  text('gift-text',how==='ok'?'燈接上了，'+name+'看得到你在'+C[home].name+'的窗。'+(signed?'':'留個名字，對方就知道是你。'):how==='later'?'窗留下了。燈暫時點不亮，稍後會自己再試。':how==='taken'?'窗留下了，但這盞燈已經有人點了。請'+name+'再傳一次連結。':'窗留下了，但這盞燈還沒準備好，或已經收掉。請'+name+'再傳一次連結。');
-  $('gift-later').hidden=false;if(how==='ok'&&!signed){$('gift-keep').hidden=false;text('gift-keep','寫名字');text('gift-later','先不用');}else text('gift-later','好');wake();});
+ function showGift(){if(!gift)return;text('gift-text',gift.name+'把'+C[gift.city].name+'的窗傳給你。那裡現在是 '+SceneWindow.clock(M.minute(gift.city,Date.now()))+'。'+(gift.meet&&phase()!=='after'?Meeting.words(gift.meet,Date.now())+'，在'+C[gift.meet.city].name+'。':''));$('gift').hidden=false;}
  $('gift-keep').addEventListener('click',()=>{
   if(giftKept){$('gift').hidden=true;setAbout(true);$('names').open=true;prepareShare();$('share-name').focus();return;}
-  keepGift();text('gift-text','留下了，以後打開都看得見。也把你的窗傳回去嗎？');text('gift-keep','傳回去');text('gift-later','先不用');});
- $('gift-later').addEventListener('click',()=>{$('gift').hidden=true;if(!giftKept){gift=null;giftSeen();}tell();wake();});
+  giftKept=true;if(gift.meet){meeting=gift.meet;Meeting.save(meeting);}names[gift.city]=gift.name;WindowNames.save(names);kind='pinned';savePair();$('gift').hidden=false;text('gift-text','留下了，以後打開都看得見。也把你的窗傳回去嗎？');text('gift-keep','傳回去');text('gift-later','先不用');sync();ui();wake();});
+ $('gift-later').addEventListener('click',()=>{$('gift').hidden=true;if(!giftKept){gift=null;giftSeen();}wake();});
  function giftSeen(){showPair();each(w=>w.relabel());}
-
- // One small box says what happened to a lamp; the next one waits its turn.
- const notes=[];let note=null;
- function tell(next){if(next)notes.push(next);if(note||!$('gift').hidden||!notes.length)return;note=notes.shift();text('light-text',note.text);text('light-yes',note.yes||'好');$('light-no').hidden=!note.no;text('light-no',note.no||'');$('light-note').hidden=false;}
- function closeNote(act){const done=note;note=null;$('light-note').hidden=true;if(act)done?.act?.();tell();wake();}
- $('light-yes').addEventListener('click',()=>closeNote(true));$('light-no').addEventListener('click',()=>closeNote(false));
- // Puts someone's city in the window that is not your own.
- function openWindow(l){if(!l.city||Object.values(slots).includes(l.city))return;const own=Object.values(slots).includes(l.mine)?l.mine:mine(),slot=keys.find(k=>slots[k]!==own);kind='pinned';setSlot(slot,l.city);savePair();closeOffer();sync();ui();wake();}
- $('light-chip').addEventListener('click',()=>{const l=lit.find(x=>x.city&&!Object.values(slots).includes(x.city)&&lampOf(x.city));if(l)openWindow(l);});
- function showLights(news=[]){
-  lit=lights.list();for(const {kind:what,light:l,before} of news){
-   if(what==='gone')tell({text:'和'+who(l)+'的燈已經收起來了。窗還在。'});
-   else{const moved=what==='moved';
-    // Their name moves along, unless someone else you share a lamp with lives there.
-    if(moved&&names[before]&&!lit.some(x=>x.city===before)){names[l.city]??=names[before];delete names[before];WindowNames.save(names);if(!$('about').hidden)fillNames();}
-    if(l.city&&l.name&&!names[l.city]){names[l.city]=l.name;WindowNames.save(names);if(!$('about').hidden)fillNames();}
-    const shownNow=!l.city||Object.values(slots).includes(l.city);tell({text:who(l)+(moved?'現在在'+C[l.city].name+'。':'收下了你的窗，燈接上了。'),...(shownNow?{}:{yes:'打開'+C[l.city].name+'的窗',no:'先不用',act:()=>openWindow(l)})});}
-  }
-  each(w=>w.relabel());listLights();ui();
- }
- function listLights(){
-  const box=$('lights');box.hidden=!lit.length;if(!lit.length||$('about').hidden)return;
-  const make=(tag,words)=>{const node=document.createElement(tag);node.textContent=words;return node;};
-  box.replaceChildren(...lit.map(l=>{
-   const row=make('li',''),now=Lights.state(l,Date.now()),end=make('button',l.joined?'收掉':'取消');end.type='button';
-   row.append(make('span',l.joined?[who(l),C[l.city]?.name,now?.text].filter((x,i,all)=>x&&all.indexOf(x)===i).join(' · '):l.side==='b'?'等著接上…':'等對方收下'+(l.at?' · '+new Intl.DateTimeFormat('zh-TW',{month:'long',day:'numeric'}).format(l.at)+'傳出':'')));
-   if(l.joined){const move=make('button','另一個裝置');move.type='button';move.title='複製連結，在你的另一個瀏覽器也看得到這盞燈';
-    move.addEventListener('click',async()=>{const url=Lights.carryLink(new URL(base||'./',location.href),l,WindowNames.clean(read(SIGN)));wake();try{await navigator.clipboard.writeText(url);text('share-note','連結已複製。請只在你自己的另一個裝置打開。');}catch{text('share-note','請只在你自己的另一個裝置打開：'+url);}});row.append(move);}
-   let sure=false;end.addEventListener('click',()=>{wake();if(l.joined&&!sure){sure=true;end.textContent='確定收掉？';return;}lights.leave(l.secret);});
-   row.append(end);return row;}));
- }
- if(brought?.kind==='carry'&&!lights.has(brought.secret))tell({text:'要在這個瀏覽器也亮起和'+(brought.name||'對方')+'的燈嗎？只有這是你自己傳給自己的連結，才按「好」。',no:'先不用',act(){
-  if(brought.from&&!read(SIGN)){write(SIGN,brought.from);$('share-name').value=brought.from;}if(brought.name&&brought.city&&!names[brought.city]){names[brought.city]=brought.name;WindowNames.save(names);}
-  lit=[...lit,brought];openWindow(brought);lights.carry(brought);}});
 
  // Music, the sound outside the windows, and one timer that may lower both.
  const sound=(()=>{let player=null,share=1;const outside=Surround.create(),OUT='quiet-hours.outside.v1',kept=read(OUT);
@@ -1694,7 +1874,10 @@ globalThis.SceneWindow=(()=>{
   $('outside').checked=kept?.on===true;if(Number.isFinite(kept?.volume))$('outside-volume').value=Math.max(0,Math.min(100,kept.volume));
   const keep=()=>write(OUT,{on:$('outside').checked,volume:Number($('outside-volume').value)});
   function begin(){if(!$('outside').checked||outside.isPlaying())return;listen();outside.setVolume(outsideLevel());text('outside-note',outside.play()?'':'這個瀏覽器無法播放');}
-  function listen(){if(!$('outside').checked)return;for(const slot of keys){const v=windows[slot].status();if(v)outside.hear(keys.indexOf(slot),Surround.mix(C[slots[slot]].scenes[v.index],v.effect,v.weather?.t??null),only?0:sideOf(slot)==='left'?-1:1);}}
+  const bursts={};
+  function listen(){if(!$('outside').checked)return;
+   for(const slot of keys){const s=(NewYear.since(slots[slot],instant)??-1)-.55;if(s<0||s>=NewYear.SHOW||NewYear.QUIET[slots[slot]]){delete bursts[slot];continue;}const n=Math.floor(s/NewYear.every(s));if(bursts[slot]!==undefined&&bursts[slot]!==n)outside.thud(only?0:sideOf(slot)==='left'?-1:1,.5+n*7%5/10);bursts[slot]=n;}
+   for(const slot of keys){const v=windows[slot].status();if(v)outside.hear(keys.indexOf(slot),Surround.mix(C[slots[slot]].scenes[v.index],v.effect,v.weather?.t??null),only?0:sideOf(slot)==='left'?-1:1);}}
   $('outside').addEventListener('change',()=>{keep();if($('outside').checked)begin();else outside.stop();wake();});
   $('outside-volume').addEventListener('input',()=>{keep();outside.setVolume(outsideLevel());wake();});
   // Browsers allow sound only after a touch or a key, so a remembered choice waits for one.
@@ -1723,16 +1906,18 @@ globalThis.SceneWindow=(()=>{
   box.addEventListener('change',()=>{write('quiet-hours.keep-awake',box.checked);update();wake();});return {update};})();
 
  function frame(stamp){requestAnimationFrame(frame);if(document.hidden||timer.isAsleep()){previous=0;return;}if(!previous)previous=stamp;const dt=Math.min((stamp-previous)/1000,.15);previous=stamp;
-  instant=M.advance(instant,dt,mode,Date.now());drawBudget+=dt;uiBudget+=dt;
-  if(drawBudget>=1/24){const passed=drawBudget;drawBudget=0;each(w=>w.tick(passed));}
+  instant=M.advance(instant,dt,mode,Date.now());if(mode==='rehearse'&&instant>=rehearsalEnd)goLive(false);drawBudget+=dt;uiBudget+=dt;
+  if(drawBudget>=1/24){const passed=drawBudget;drawBudget=0;if(isJoined())joined.tick(passed);if(!isJoined()||!settled())each(w=>w.tick(passed));}
   if(uiBudget<.2)return;const passed=uiBudget;uiBudget=0;
-  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}sync();sound.listen();ui();}
+  if(mode==='live'){newDay();if(!only)cards.tick(passed,keys.filter(slot=>!windows[slot].held).map(scene).filter(Boolean));}relayMove();sync();sound.listen();ui();}
 
  care=globalThis.ScreenCare?.attach()||null;
  cards=Postcard.attach({base,today:()=>DayPlan.calendarDay(),snapshot,isLive:()=>mode==='live',wake,onOpen(){setAboutQuietly();closePanels();closeOffer();}});
  function setAboutQuietly(){$('about').hidden=true;attr('about-button','aria-expanded',false);}
+ // Before the first paint, so the visit starts at the right stop.
+ const invitedAlong=!only&&params.get('relay')==='1'&&near;if(!only&&!gift&&NewYear.relay(Date.now())&&(kind==='daily'||invitedAlong))relayFollow(true);
+ $('card-text').placeholder=phase()==='now'?'今天見面了，寫一句話':$('card-text').placeholder;
  setMotion();each((w,slot)=>{w.resize();loadSlot(slot);});sync();showPair();offerDaily();showGift();awake.update();
- if(lights){if(lit.length)lights.refresh();setInterval(()=>{if(lit.length&&!document.hidden&&!timer.isAsleep())lights.refresh();},Lights.EVERY);}
  Visit.send(Visit.record(today,{existing:Boolean(saved||oldPair)}));
  ui();wake();requestAnimationFrame(frame);
 })();

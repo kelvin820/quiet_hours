@@ -93,8 +93,15 @@ globalThis.Surround=(()=>{
    if(!open())return;resume();const now=context.currentTime+.05;
    for(const [i,f] of [523.25,783.99,1046.5].entries()){const o=context.createOscillator(),g=context.createGain(),at=now+i*.35;o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.13/(i+1),at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+3.5);o.connect(g).connect(context.destination);o.start(at);o.stop(at+3.6);}
   }
+  // One firework far away: a soft low thud, only while the sound outside is on.
+  function thud(side=0,strength=1){
+   if(!on||!context)return;const now=context.currentTime+.02,source=context.createBufferSource(),low=context.createBiquadFilter(),gain=context.createGain(),pan=context.createStereoPanner?.();
+   let buffer=buffers.thud;if(!buffer){const data=render('wind');buffer=buffers.thud=context.createBuffer(1,data.length,RATE);buffer.getChannelData(0).set(data);}
+   source.buffer=buffer;low.type='lowpass';low.frequency.setValueAtTime(420,now);low.frequency.exponentialRampToValueAtTime(70,now+.8);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(2.2*strength,now+.03);gain.gain.exponentialRampToValueAtTime(.0001,now+1.3);
+   source.connect(low).connect(gain);if(pan){pan.pan.value=side*.4;gain.connect(pan).connect(master);}else gain.connect(master);source.start(now,strength*3%1);source.stop(now+1.4);
+  }
   globalThis.document?.addEventListener?.('visibilitychange',()=>{if(context&&(on||held)&&!document.hidden)resume();});
-  return {play,stop,hear,hold,chime,isPlaying:()=>on,setVolume(value){volume=Math.max(0,Math.min(1,value));if(on)glide(master.gain,volume,.4);}};
+  return {play,stop,hear,hold,chime,thud,isPlaying:()=>on,setVolume(value){volume=Math.max(0,Math.min(1,value));if(on)glide(master.gain,volume,.4);}};
  }
  return Object.freeze({KINDS,RATE,mix,render,create});
 })();

@@ -1,19 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir,stat} from 'node:fs/promises';
-import {render,WIDTHS} from '../scripts/make-site.mjs';
+import {createHash} from 'node:crypto';
+import {filesOf,render,WIDTHS} from '../scripts/make-site.mjs';
 const dist=path=>new URL('../dist/'+path,import.meta.url),{cities,art,files}=await render();
 const tree=async folder=>(await readdir(dist(folder),{recursive:true,withFileTypes:true})).filter(e=>e.isFile()).map(e=>e.name);
 
 test('the published files are exactly what the city files and sources produce',async()=>{
  for(const [file,content] of Object.entries(files))assert.ok((await readFile(dist(file),'utf8')).replaceAll('\r\n','\n')===content,file+' is out of date: run "npm run site"');
- assert.equal((await tree('next')).length,Object.keys(files).filter(f=>f.startsWith('next/')).length);
+ // Besides these, only the styles and programs of the last two published versions, unchanged.
+ const extra=(await readdir(dist('next'))).filter(f=>f.startsWith('app.')&&!('next/'+f in files));assert.ok(extra.length<=4,extra.join());
+ for(const file of extra)assert.equal(file.split('.')[1],createHash('sha256').update((await readFile(dist('next/'+file),'utf8')).replaceAll('\r\n','\n')).digest('hex').slice(0,10),file);
+ assert.equal((await tree('next')).length-extra.length,Object.keys(files).filter(f=>f.startsWith('next/')).length);
+});
+test('a published page names every file it needs, so a release can keep them for visitors still on it',()=>{
+ const needed=filesOf(files['index.html'],files['two-cities/scene-art.js']);
+ assert.deepEqual([...needed].filter(f=>f.startsWith('next/')).sort(),Object.keys(files).filter(f=>/^next\/app\./.test(f)).sort());
+ assert.equal(needed.size,2+1+art.meeting.files.length+art.jobs.length*WIDTHS.length);assert.ok(needed.has(art.sheet));
+ const {city,scene,mark}=art.jobs[0];assert.ok(needed.has(`art/${city.id}/${scene.id}-960.${mark}.webp`));
 });
 test('every scene has WebP artwork in both widths, and the cats share one sheet',async()=>{
  const size=async file=>{const b=await readFile(dist(file));assert.equal(b.toString('latin1',0,4)+b.toString('latin1',8,16),'RIFFWEBPVP8 ',file);return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff];};
- assert.equal((await tree('art')).length,art.jobs.length*WIDTHS.length+1);
+ assert.ok((await tree('art')).length>=art.jobs.length*WIDTHS.length+1);assert.ok((await tree('art')).every(f=>/^[\w-]+\.[0-9a-f]{10}\.webp$/.test(f)));
  for(const {city,scene,mark} of art.jobs)for(const width of WIDTHS)assert.deepEqual(await size(`art/${city.id}/${scene.id}-${width}.${mark}.webp`),[width,Math.round(width*9/8)]);
  assert.deepEqual(await size(art.sheet),[11*144,Math.ceil(art.jobs.length/11)*144]);
+});
+test('the day two people meet has every painting wide and tall, with both cats inside',async()=>{
+ const {jobs,data,files:list}=art.meeting;assert.equal(jobs.length,6);await Promise.all(list.map(f=>stat(dist(f))));
+ for(const s of data.scenes){assert.ok(s.title&&s.place&&s.caption&&s.cat);for(const form of ['wide','tall']){const [x0,y0,x1,y1]=s.masks[form].cat;assert.ok(x0>0&&y0>0&&x1<1&&y1<1&&x0<x1&&y0<y1);assert.equal(s.masks[form].rain.length>0,s.id!=='door');}}
 });
 test('each city file is complete, so a new city needs no other edits',()=>{
  for(const city of cities){
@@ -21,16 +35,16 @@ test('each city file is complete, so a new city needs no other edits',()=>{
   assert.equal(new Set(city.scenes.map(s=>s.id)).size,city.scenes.length);const periods=[0,300,420,540,720,840,1020,1140,1440];
   // All eight periods, or the four a new city starts with. Seasonal scenes come last, so saved scene numbers stay right.
   const base=city.scenes.filter(s=>!s.season),filled=periods.slice(1).filter((end,i)=>base.some(s=>s.start>=periods[i]&&s.end<=end));assert.ok(filled.length===8||filled.join()==='720,1020,1140,1440',city.id+' has scenes only until '+filled);
-  assert.ok(city.scenes.slice(0,base.length).every(s=>!s.season),city.id);for(const s of city.scenes)assert.ok(s.season===undefined||['spring','summer','autumn','winter','newyear'].includes(s.season),s.id);
+  assert.ok(city.scenes.slice(0,base.length).every(s=>!s.season),city.id);for(const s of city.scenes)assert.ok(s.season===undefined||['spring','summer','autumn','winter','newyear','christmas','yearend','valentine','lantern','dragonboat','midautumn','solstice'].includes(s.season),s.id);
   for(const s of city.scenes)assert.ok(periods.slice(1).some((end,i)=>s.start>=periods[i]&&s.start<s.end&&s.end<=end),city.id+'/'+s.id);
   for(const s of city.scenes){assert.ok(s.title&&s.place&&s.caption&&s.cat&&['night','dawn','morning','day','afternoon','sunset'].includes(s.light),city.id+'/'+s.id);assert.equal(s.mask.cat.length,4);assert.ok(s.mask.rain.length&&s.mask.sky.length||s.id==='midnight-newyear',city.id+'/'+s.id);}
  }
 });
 test('the page offers every city and only loads files that exist',async()=>{
- const page=files['next/index.html'];for(const {id} of cities){  for(const p of [page,files['index.html'],files['two-cities/index.html']])assert.equal(p.split('<option value="'+id+'">').length,4);assert.ok(page.includes('href="?city='+id+'"'));}
+ const page=files['next/index.html'];for(const {id} of cities){  for(const p of [page,files['index.html'],files['two-cities/index.html']])assert.equal(p.split('<option value="'+id+'">').length,5);assert.ok(page.includes('href="?city='+id+'"'));}
  for(const [html,at] of [[page,'next/'],[files['index.html'],''],[files['two-cities/index.html'],'two-cities/']]){assert.doesNotMatch(html,/\{\{|iframe/);assert.equal(html.includes('noindex'),at!=='');for(const [,link] of html.matchAll(/(?:src|href)="([^"?#:]+(?:\.\w+|gallery\/))"/g))await stat(new URL(link,dist(at)));}
  // Parts the window component asks for must exist in both windows.
- const source=await readFile(new URL('../src/scene.js',import.meta.url),'utf8');for(const [,name] of source.matchAll(/(?:part|setText)\('([\w-]+)'/g))assert.equal(page.split('data-part="'+name+'"').length,3,name);
+ const source=await readFile(new URL('../src/scene.js',import.meta.url),'utf8');for(const [,name] of source.matchAll(/(?:part|setText)\('([\w-]+)'/g))assert.equal(page.split('data-part="'+name+'"').length,4,name);
  const player=await readFile(new URL('../src/player.js',import.meta.url),'utf8');for(const [,id] of player.matchAll(/(?:\$|text|attr)\('([\w-]+)'/g))assert.equal(page.split('id="'+id+'"').length,2,id);
 });
 test('old city and airport names still lead to the right city',async()=>{

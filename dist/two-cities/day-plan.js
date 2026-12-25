@@ -7,18 +7,27 @@ globalThis.DayPlan=(()=>{
  const PERIODS=Object.fromEntries(Object.entries(C).map(([city,{scenes}])=>[city,FIXED.slice(1).map((end,slot)=>scenes.flatMap((s,i)=>s.start>=FIXED[slot]&&s.start<end?[i]:[]))]));
  // Scenes painted for a season ("season" in the city file) only come up in that season.
  // A set of four or more takes the place of the leafy outdoor scenes; fewer, or an evergreen city, share the day with them.
- const NAMES={spring:'春',summer:'夏',autumn:'秋',winter:'冬',newyear:'過年'},ORDER=['winter','spring','summer','autumn'];
+ const NAMES={spring:'春',summer:'夏',autumn:'秋',winter:'冬',newyear:'過年',christmas:'聖誕',yearend:'跨年',valentine:'情人節',lantern:'元宵',dragonboat:'端午',midautumn:'中秋',solstice:'冬至'},ORDER=['winter','spring','summer','autumn'];
  const NEW_YEAR={2027:[1,6],2028:[0,26],2029:[1,13],2030:[1,3],2031:[0,23],2032:[1,11]};
+ // Written out, because browsers' own lunar calendars miss new moons close to midnight (2027 and 2030).
+ const DRAGON_BOAT={2027:[5,9],2028:[4,28],2029:[5,16],2030:[5,5],2031:[5,24],2032:[5,12]},MID_AUTUMN={2027:[8,15],2028:[9,3],2029:[8,22],2030:[8,12],2031:[9,1],2032:[8,19]};
+ // Each feast: its day, the days around it on which its scenes come up, and the days that belong to them alone.
+ const FEASTS={newyear:[NEW_YEAR,-14,15,-1,2],lantern:[NEW_YEAR,12,15,14,14],christmas:[[11,25],-24,11,-1,0],yearend:[[0,1],-3,0,-1,-1],valentine:[[1,14],-4,0,0,0],dragonboat:[DRAGON_BOAT,-7,0,0,0],midautumn:[MID_AUTUMN,-4,1,0,0],solstice:[[11,22],-3,0,-1,0]};
+ function feasts(day){
+  const year=new Date(day*DAY).getUTCFullYear(),away=when=>[year-1,year,year+1].map(y=>[y,Array.isArray(when)?when:when[y]]).filter(v=>v[1]).map(([y,date])=>day-Date.UTC(y,...date)/DAY);
+  return Object.entries(FEASTS).flatMap(([key,[when,from,to,first,last]])=>{const d=away(when).find(n=>n>=from&&n<=to);return d===undefined?[]:[{key,main:d>=first&&d<=last}];});
+ }
  function seasons(city,day){
-  const date=new Date(day*DAY),year=NEW_YEAR[date.getUTCFullYear()],turn=C[city].point[0]<0?2:0,found=[ORDER[(Math.floor((date.getUTCMonth()+1)%12/3)+turn)%4]];
-  if(year){const days=day-Date.UTC(date.getUTCFullYear(),...year)/DAY;if(days>=-14&&days<=15)found.push('newyear');}
-  return found;
+  const turn=C[city].point[0]<0?2:0;
+  return [ORDER[(Math.floor((new Date(day*DAY).getUTCMonth()+1)%12/3)+turn)%4],...feasts(day).map(f=>f.key)];
  }
  // A city may start with a few scenes: an empty period borrows from the one whose light is closest.
  const BORROW=[[7,1,6],[2,3,0],[3,1,4],[2,4,5],[5,3,2],[4,3,6],[5,7,4],[0,6,5]];
  function scenesFor(city,day){
   const now=seasons(city,day),{scenes,evergreen}=C[city],dressed=!evergreen&&scenes.filter(s=>now.includes(s.season)).length>=4;
   const own=PERIODS[city].map(list=>list.filter(i=>scenes[i].season?now.includes(scenes[i].season):!dressed||scenes[i].kind==='window'));
+  // On the day itself its own scenes do not share their hours.
+  const today=feasts(day).filter(f=>f.main).map(f=>f.key);own.forEach((list,slot)=>{const mine=list.filter(i=>today.includes(scenes[i].season));if(mine.length)own[slot]=mine;});
   return own.map((list,slot)=>list.length?list:BORROW[slot].concat(own.map((_,n)=>n)).map(n=>own[n]).find(l=>l.length)||[]);
  }
  const formatters={},days=new Map(),recent=new Map();
@@ -51,14 +60,18 @@ globalThis.DayPlan=(()=>{
   const key=city+day;if(days.has(key))return days.get(key);
   const edges=cuts(city,day),plan=[];
   // Scenes that share a period take turns daily, so the same hour shows a
-  // different scene tomorrow while a whole day still contains them all.
-  scenesFor(city,day).forEach((list,slot)=>list.forEach((_,part)=>{
-   const cut=n=>Math.round(edges[slot]+(edges[slot+1]-edges[slot])*n/list.length);
-   const index=list[(part+day)%list.length],last=plan.at(-1);
-   if(last?.index===index)last.end=cut(part+1);else plan.push({index,start:cut(part),end:cut(part+1)});
-  }));
+  // different scene tomorrow while a whole day still contains them all. Where
+  // that would leave under 20 minutes each, one of them waits until tomorrow.
+  scenesFor(city,day).forEach((list,slot)=>{
+   const span=edges[slot+1]-edges[slot],parts=Math.max(1,Math.min(list.length,Math.floor(span/20))),cut=n=>Math.round(edges[slot]+span*n/parts);
+   for(let part=0;part<parts;part++){
+    const index=list[(part+day)%list.length],last=plan.at(-1);
+    if(last?.index===index)last.end=cut(part+1);else plan.push({index,start:cut(part),end:cut(part+1)});
+   }
+  });
   if(days.size>40)days.clear();plan.forEach(Object.freeze);days.set(key,Object.freeze(plan));return days.get(key);
  }
+ const dayIn=(city,instant)=>local(city,instant).day;
  const has=(city,count)=>Boolean(C[city])&&(count===undefined||C[city].scenes.length===count);
  function segments(city,instant){
   const minute=Math.floor(instant/60000),last=recent.get(city);if(last?.minute===minute)return last.plan;
@@ -78,5 +91,5 @@ globalThis.DayPlan=(()=>{
  function guest(host){let seen=[];try{const saved=JSON.parse(localStorage.getItem(SEEN));if(Array.isArray(saved))seen=saved;}catch{}
   const next=draw(host,seen);try{localStorage.setItem(SEEN,JSON.stringify(next.seen));}catch{}return next.city;}
  const home=(zone=Intl.DateTimeFormat().resolvedOptions().timeZone)=>Object.keys(C).find(c=>C[c].zone===zone)||'taipei';
- return Object.freeze({FIXED,has,sun,daylight,segments,at,seasons,seasonName:key=>NAMES[key]||'',calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
+ return Object.freeze({FIXED,has,sun,dayIn,daylight,segments,at,seasons,seasonName:key=>NAMES[key]||'',calendarDay,byPeriod:city=>PERIODS[city].flat(),draw,guest,home});
 })();
